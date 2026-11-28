@@ -1,0 +1,57 @@
+{
+  "setId": "eval-agent-tools",
+  "generatedAt": "2026-11-27T18:30:00Z",
+  "sampleSize": 312,
+  "rows": [
+    {
+      "engineId": "jev",
+      "accuracy": 0.936,
+      "top3Recall": 0.981,
+      "p50LatencyMs": 142,
+      "p95LatencyMs": 310,
+      "costPer1kKrw": 380,
+      "sendsDataExternally": true,
+      "note": "외부 전송 — 가상 데이터로만 평가"
+    },
+    {
+      "engineId": "karpo-31b",
+      "accuracy": 0.921,
+      "top3Recall": 0.974,
+      "p50LatencyMs": 388,
+      "p95LatencyMs": 820,
+      "costPer1kKrw": 160,
+      "sendsDataExternally": false,
+      "note": "GPU 2장 필요"
+    },
+    {
+      "engineId": "kanana-decide",
+      "accuracy": 0.912,
+      "top3Recall": 0.968,
+      "p50LatencyMs": 205,
+      "p95LatencyMs": 470,
+      "costPer1kKrw": 90,
+      "sendsDataExternally": false,
+      "note": "사내 적용 권장"
+    },
+    {
+      "engineId": "llm-internal",
+      "accuracy": 0.887,
+      "top3Recall": 0.944,
+      "p50LatencyMs": 4210,
+      "p95LatencyMs": 9800,
+      "costPer1kKrw": 36000,
+      "sendsDataExternally": false,
+      "note": "요청마다 ~18K tokens 프롬프트, 확률 없음"
+    },
+    {
+      "engineId": "embedding-bge",
+      "accuracy": 0.801,
+      "top3Recall": 0.912,
+      "p50LatencyMs": 44,
+      "p95LatencyMs": 90,
+      "costPer1kKrw": 25,
+      "sendsDataExternally": false,
+      "note": "\"해당 없음\" 판정 불가, 유사도 임계값 튜닝 필요"
+    }
+  ]
+}

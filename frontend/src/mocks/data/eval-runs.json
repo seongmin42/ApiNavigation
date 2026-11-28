@@ -1,0 +1,824 @@
+{
+  "items": [
+    {
+      "id": "er-agent-tools-1",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.4.1",
+      "trigger": "ci",
+      "at": "2026-10-31T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.874,
+        "top3Recall": 0.917,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 293,
+        "p95LatencyMs": 543,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-2",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.4.2",
+      "trigger": "ci",
+      "at": "2026-11-03T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.882,
+        "top3Recall": 0.925,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 277,
+        "p95LatencyMs": 683,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-3",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.4.3",
+      "trigger": "schedule",
+      "at": "2026-11-05T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.887,
+        "top3Recall": 0.929,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 293,
+        "p95LatencyMs": 688,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-4",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.5.0",
+      "trigger": "ci",
+      "at": "2026-11-08T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.89,
+        "top3Recall": 0.927,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 260,
+        "p95LatencyMs": 778,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-5",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.5.1",
+      "trigger": "ci",
+      "at": "2026-11-10T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.901,
+        "top3Recall": 0.944,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 272,
+        "p95LatencyMs": 682,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-6",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.5.2",
+      "trigger": "schedule",
+      "at": "2026-11-13T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.906,
+        "top3Recall": 0.954,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 265,
+        "p95LatencyMs": 652,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-7",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.5.3",
+      "trigger": "ci",
+      "at": "2026-11-15T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.909,
+        "top3Recall": 0.952,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 242,
+        "p95LatencyMs": 702,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-8",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.6.0",
+      "trigger": "ci",
+      "at": "2026-11-18T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.913,
+        "top3Recall": 0.957,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 256,
+        "p95LatencyMs": 626,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-9",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.6.1",
+      "trigger": "schedule",
+      "at": "2026-11-20T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.918,
+        "top3Recall": 0.954,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 232,
+        "p95LatencyMs": 560,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-10",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.6.2",
+      "trigger": "ci",
+      "at": "2026-11-23T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.923,
+        "top3Recall": 0.966,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 299,
+        "p95LatencyMs": 764,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-agent-tools-11",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.6.3",
+      "trigger": "ci",
+      "pipelineRunId": "run-141",
+      "at": "2026-11-25T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.891,
+        "top3Recall": 0.938,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 290,
+        "p95LatencyMs": 658,
+        "costPer1kKrw": 380
+      },
+      "passed": false
+    },
+    {
+      "id": "er-agent-tools-12",
+      "setId": "eval-agent-tools",
+      "engineId": "jev",
+      "specVersion": "1.7.0",
+      "trigger": "schedule",
+      "at": "2026-11-28T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.936,
+        "top3Recall": 0.967,
+        "ambiguousPairs": 5,
+        "p50LatencyMs": 294,
+        "p95LatencyMs": 637,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-1",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.4.1",
+      "trigger": "ci",
+      "at": "2026-10-31T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.824,
+        "top3Recall": 0.856,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 246,
+        "p95LatencyMs": 626,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-2",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.4.2",
+      "trigger": "ci",
+      "at": "2026-11-03T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.831,
+        "top3Recall": 0.877,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 231,
+        "p95LatencyMs": 547,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-3",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.4.3",
+      "trigger": "schedule",
+      "at": "2026-11-05T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.831,
+        "top3Recall": 0.874,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 310,
+        "p95LatencyMs": 758,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-4",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.0",
+      "trigger": "ci",
+      "at": "2026-11-08T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.838,
+        "top3Recall": 0.884,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 289,
+        "p95LatencyMs": 531,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-5",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.1",
+      "trigger": "ci",
+      "at": "2026-11-10T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.843,
+        "top3Recall": 0.887,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 246,
+        "p95LatencyMs": 637,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-6",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.2",
+      "trigger": "schedule",
+      "at": "2026-11-13T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.85,
+        "top3Recall": 0.882,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 278,
+        "p95LatencyMs": 746,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-7",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.3",
+      "trigger": "ci",
+      "at": "2026-11-15T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.853,
+        "top3Recall": 0.89,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 283,
+        "p95LatencyMs": 665,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-8",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.0",
+      "trigger": "ci",
+      "at": "2026-11-18T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.863,
+        "top3Recall": 0.902,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 281,
+        "p95LatencyMs": 661,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-9",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.1",
+      "trigger": "schedule",
+      "at": "2026-11-20T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.865,
+        "top3Recall": 0.904,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 257,
+        "p95LatencyMs": 554,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-10",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.2",
+      "trigger": "ci",
+      "at": "2026-11-23T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.872,
+        "top3Recall": 0.917,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 280,
+        "p95LatencyMs": 597,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-11",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.3",
+      "trigger": "ci",
+      "at": "2026-11-25T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.879,
+        "top3Recall": 0.916,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 271,
+        "p95LatencyMs": 590,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-cr-impact-12",
+      "setId": "eval-cr-impact",
+      "engineId": "kanana-decide",
+      "specVersion": "1.7.0",
+      "trigger": "schedule",
+      "at": "2026-11-28T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.882,
+        "top3Recall": 0.925,
+        "ambiguousPairs": 5,
+        "p50LatencyMs": 302,
+        "p95LatencyMs": 580,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-1",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.4.1",
+      "trigger": "ci",
+      "at": "2026-10-31T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.845,
+        "top3Recall": 0.889,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 260,
+        "p95LatencyMs": 554,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-2",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.4.2",
+      "trigger": "ci",
+      "at": "2026-11-03T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.851,
+        "top3Recall": 0.883,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 230,
+        "p95LatencyMs": 649,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-3",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.4.3",
+      "trigger": "schedule",
+      "at": "2026-11-05T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.852,
+        "top3Recall": 0.888,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 255,
+        "p95LatencyMs": 535,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-4",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.0",
+      "trigger": "ci",
+      "at": "2026-11-08T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.861,
+        "top3Recall": 0.898,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 273,
+        "p95LatencyMs": 643,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-5",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.1",
+      "trigger": "ci",
+      "at": "2026-11-10T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.864,
+        "top3Recall": 0.902,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 307,
+        "p95LatencyMs": 752,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-6",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.2",
+      "trigger": "schedule",
+      "at": "2026-11-13T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.87,
+        "top3Recall": 0.903,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 251,
+        "p95LatencyMs": 731,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-7",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.5.3",
+      "trigger": "ci",
+      "at": "2026-11-15T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.876,
+        "top3Recall": 0.921,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 269,
+        "p95LatencyMs": 681,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-8",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.0",
+      "trigger": "ci",
+      "at": "2026-11-18T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.884,
+        "top3Recall": 0.932,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 288,
+        "p95LatencyMs": 766,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-9",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.1",
+      "trigger": "schedule",
+      "at": "2026-11-20T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.889,
+        "top3Recall": 0.928,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 248,
+        "p95LatencyMs": 574,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-10",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.2",
+      "trigger": "ci",
+      "at": "2026-11-23T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.893,
+        "top3Recall": 0.925,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 293,
+        "p95LatencyMs": 524,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-11",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.6.3",
+      "trigger": "ci",
+      "at": "2026-11-25T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.898,
+        "top3Recall": 0.945,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 239,
+        "p95LatencyMs": 718,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-if-mapping-12",
+      "setId": "eval-if-mapping",
+      "engineId": "kanana-decide",
+      "specVersion": "1.7.0",
+      "trigger": "schedule",
+      "at": "2026-11-28T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.903,
+        "top3Recall": 0.948,
+        "ambiguousPairs": 5,
+        "p50LatencyMs": 246,
+        "p95LatencyMs": 649,
+        "costPer1kKrw": 90
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-1",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.4.1",
+      "trigger": "ci",
+      "at": "2026-10-31T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.861,
+        "top3Recall": 0.902,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 300,
+        "p95LatencyMs": 586,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-2",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.4.2",
+      "trigger": "ci",
+      "at": "2026-11-03T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.862,
+        "top3Recall": 0.892,
+        "ambiguousPairs": 9,
+        "p50LatencyMs": 256,
+        "p95LatencyMs": 672,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-3",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.4.3",
+      "trigger": "schedule",
+      "at": "2026-11-05T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.869,
+        "top3Recall": 0.914,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 273,
+        "p95LatencyMs": 756,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-4",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.5.0",
+      "trigger": "ci",
+      "at": "2026-11-08T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.874,
+        "top3Recall": 0.914,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 257,
+        "p95LatencyMs": 722,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-5",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.5.1",
+      "trigger": "ci",
+      "at": "2026-11-10T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.88,
+        "top3Recall": 0.912,
+        "ambiguousPairs": 8,
+        "p50LatencyMs": 288,
+        "p95LatencyMs": 531,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-6",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.5.2",
+      "trigger": "schedule",
+      "at": "2026-11-13T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.888,
+        "top3Recall": 0.93,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 308,
+        "p95LatencyMs": 572,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-7",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.5.3",
+      "trigger": "ci",
+      "at": "2026-11-15T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.889,
+        "top3Recall": 0.929,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 234,
+        "p95LatencyMs": 729,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-8",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.6.0",
+      "trigger": "ci",
+      "at": "2026-11-18T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.892,
+        "top3Recall": 0.935,
+        "ambiguousPairs": 7,
+        "p50LatencyMs": 236,
+        "p95LatencyMs": 539,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-9",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.6.1",
+      "trigger": "schedule",
+      "at": "2026-11-20T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.903,
+        "top3Recall": 0.945,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 248,
+        "p95LatencyMs": 633,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-10",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.6.2",
+      "trigger": "ci",
+      "at": "2026-11-23T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.904,
+        "top3Recall": 0.936,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 309,
+        "p95LatencyMs": 689,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-11",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.6.3",
+      "trigger": "ci",
+      "at": "2026-11-25T12:30:00Z",
+      "metrics": {
+        "accuracy": 0.913,
+        "top3Recall": 0.961,
+        "ambiguousPairs": 6,
+        "p50LatencyMs": 263,
+        "p95LatencyMs": 674,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    },
+    {
+      "id": "er-voc-12",
+      "setId": "eval-voc",
+      "engineId": "jev",
+      "specVersion": "1.7.0",
+      "trigger": "schedule",
+      "at": "2026-11-28T00:30:00Z",
+      "metrics": {
+        "accuracy": 0.917,
+        "top3Recall": 0.951,
+        "ambiguousPairs": 5,
+        "p50LatencyMs": 242,
+        "p95LatencyMs": 611,
+        "costPer1kKrw": 380
+      },
+      "passed": true
+    }
+  ],
+  "total": 48,
+  "page": 0,
+  "size": 48
+}

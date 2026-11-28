@@ -1,0 +1,211 @@
+{
+  "range": "7d",
+  "totals": {
+    "requests": 12480,
+    "auto": 10695,
+    "handoff": 1398,
+    "none": 387
+  },
+  "threshold": 0.65,
+  "confidenceHistogram": [
+    {
+      "bin": 0,
+      "auto": 0,
+      "handoff": 12
+    },
+    {
+      "bin": 0.05,
+      "auto": 0,
+      "handoff": 21
+    },
+    {
+      "bin": 0.1,
+      "auto": 0,
+      "handoff": 11
+    },
+    {
+      "bin": 0.15,
+      "auto": 0,
+      "handoff": 19
+    },
+    {
+      "bin": 0.2,
+      "auto": 0,
+      "handoff": 30
+    },
+    {
+      "bin": 0.25,
+      "auto": 0,
+      "handoff": 41
+    },
+    {
+      "bin": 0.3,
+      "auto": 0,
+      "handoff": 71
+    },
+    {
+      "bin": 0.35,
+      "auto": 0,
+      "handoff": 94
+    },
+    {
+      "bin": 0.4,
+      "auto": 0,
+      "handoff": 113
+    },
+    {
+      "bin": 0.45,
+      "auto": 0,
+      "handoff": 126
+    },
+    {
+      "bin": 0.5,
+      "auto": 0,
+      "handoff": 119
+    },
+    {
+      "bin": 0.55,
+      "auto": 0,
+      "handoff": 84
+    },
+    {
+      "bin": 0.6,
+      "auto": 0,
+      "handoff": 68
+    },
+    {
+      "bin": 0.65,
+      "auto": 56,
+      "handoff": 0
+    },
+    {
+      "bin": 0.7,
+      "auto": 65,
+      "handoff": 0
+    },
+    {
+      "bin": 0.75,
+      "auto": 92,
+      "handoff": 0
+    },
+    {
+      "bin": 0.8,
+      "auto": 141,
+      "handoff": 0
+    },
+    {
+      "bin": 0.85,
+      "auto": 189,
+      "handoff": 0
+    },
+    {
+      "bin": 0.9,
+      "auto": 285,
+      "handoff": 0
+    },
+    {
+      "bin": 0.95,
+      "auto": 407,
+      "handoff": 0
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-22",
+      "requests": 480,
+      "autoRate": 0.832
+    },
+    {
+      "date": "2026-11-23",
+      "requests": 2347,
+      "autoRate": 0.847
+    },
+    {
+      "date": "2026-11-24",
+      "requests": 2336,
+      "autoRate": 0.856
+    },
+    {
+      "date": "2026-11-25",
+      "requests": 2214,
+      "autoRate": 0.825
+    },
+    {
+      "date": "2026-11-26",
+      "requests": 2216,
+      "autoRate": 0.861
+    },
+    {
+      "date": "2026-11-27",
+      "requests": 2135,
+      "autoRate": 0.872
+    },
+    {
+      "date": "2026-11-28",
+      "requests": 524,
+      "autoRate": 0.882
+    }
+  ],
+  "misclassTrend": [
+    {
+      "week": "2026-09-12",
+      "rate": 0.097,
+      "corrected": 35
+    },
+    {
+      "week": "2026-09-19",
+      "rate": 0.093,
+      "corrected": 15
+    },
+    {
+      "week": "2026-09-26",
+      "rate": 0.084,
+      "corrected": 34
+    },
+    {
+      "week": "2026-10-03",
+      "rate": 0.072,
+      "corrected": 33
+    },
+    {
+      "week": "2026-10-10",
+      "rate": 0.075,
+      "corrected": 41
+    },
+    {
+      "week": "2026-10-17",
+      "rate": 0.062,
+      "corrected": 19
+    },
+    {
+      "week": "2026-10-24",
+      "rate": 0.06,
+      "corrected": 20
+    },
+    {
+      "week": "2026-10-31",
+      "rate": 0.051,
+      "corrected": 34
+    },
+    {
+      "week": "2026-11-07",
+      "rate": 0.042,
+      "corrected": 31
+    },
+    {
+      "week": "2026-11-14",
+      "rate": 0.04,
+      "corrected": 29
+    },
+    {
+      "week": "2026-11-21",
+      "rate": 0.03,
+      "corrected": 35
+    },
+    {
+      "week": "2026-11-28",
+      "rate": 0.031,
+      "corrected": 35
+    }
+  ]
+}

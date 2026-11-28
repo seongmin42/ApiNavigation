@@ -1,0 +1,250 @@
+[
+  {
+    "id": "agent-tools",
+    "name": "AI 에이전트 도구 라우팅",
+    "useCase": "agent-tools",
+    "description": "요청마다 필요한 operation 만 골라 에이전트(MCP)에 도구로 노출한다. 도구 수가 늘어도 에이전트 컨텍스트가 커지지 않는다.",
+    "inputType": "natural-language",
+    "scope": {
+      "serviceIds": [
+        "order-service",
+        "settlement-service",
+        "hr-service",
+        "asset-service",
+        "approval-service"
+      ],
+      "tagMode": "domain"
+    },
+    "questions": {
+      "tag": "다음 요청을 처리하려면 어떤 업무 영역의 API 가 필요한가?",
+      "operation": "이 요청을 처리하는 데 필요한 API 를 모두 고르시오."
+    },
+    "selection": "multi",
+    "maxSelections": 5,
+    "thresholds": {
+      "tag": 0.5,
+      "operation": 0.55,
+      "ambiguityGap": 0.12
+    },
+    "engineId": "jev",
+    "masking": true,
+    "fewShot": {
+      "enabled": true,
+      "count": 4
+    },
+    "actions": [
+      {
+        "type": "mcp-expose",
+        "label": "선택된 operation 을 MCP 도구로 노출",
+        "on": "auto",
+        "config": {
+          "server": "specroute-mcp",
+          "ttlSec": "300"
+        }
+      },
+      {
+        "type": "handoff",
+        "label": "도구 미선정 시 사용자에게 되묻기",
+        "on": "handoff",
+        "config": {
+          "mode": "clarify"
+        }
+      }
+    ],
+    "status": "active",
+    "stats": {
+      "requests7d": 6920,
+      "autoRate": 0.91,
+      "handoffRate": 0.09,
+      "accuracy": 0.936,
+      "p50LatencyMs": 290
+    },
+    "createdAt": "2026-09-29T00:30:00Z",
+    "updatedAt": "2026-11-26T00:30:00Z"
+  },
+  {
+    "id": "cr-impact",
+    "name": "CR 영향 분석",
+    "useCase": "cr-impact",
+    "description": "변경요청서(CR)를 받아 수정 대상 operation 을 다중 선택하고, 코드 경로 규모로 공수 산정을 보조한다.",
+    "inputType": "change-request",
+    "scope": {
+      "serviceIds": [
+        "order-service",
+        "settlement-service",
+        "hr-service",
+        "asset-service",
+        "approval-service"
+      ],
+      "tagMode": "domain"
+    },
+    "questions": {
+      "tag": "이 변경요청을 반영하려면 어떤 업무 영역을 수정해야 하는가?",
+      "operation": "이 변경요청으로 수정이 필요한 API 를 모두 고르시오."
+    },
+    "selection": "multi",
+    "maxSelections": 8,
+    "thresholds": {
+      "tag": 0.45,
+      "operation": 0.6,
+      "ambiguityGap": 0.1
+    },
+    "engineId": "kanana-decide",
+    "masking": false,
+    "fewShot": {
+      "enabled": true,
+      "count": 3
+    },
+    "actions": [
+      {
+        "type": "report",
+        "label": "영향 operation · 코드 경로 · 추정 공수 리포트",
+        "on": "always",
+        "config": {
+          "format": "html"
+        }
+      },
+      {
+        "type": "ticket",
+        "label": "이슈 트래커에 하위 작업 생성",
+        "on": "auto",
+        "config": {
+          "project": "CR",
+          "issueType": "Sub-task"
+        }
+      }
+    ],
+    "status": "active",
+    "stats": {
+      "requests7d": 184,
+      "autoRate": 0.72,
+      "handoffRate": 0.28,
+      "accuracy": 0.882,
+      "p50LatencyMs": 520
+    },
+    "createdAt": "2026-10-14T00:30:00Z",
+    "updatedAt": "2026-11-22T00:30:00Z"
+  },
+  {
+    "id": "if-mapping",
+    "name": "연계 인터페이스 매핑",
+    "useCase": "interface-mapping",
+    "description": "외부 시스템 전문·필드 설명을 받아 우리 측 대응 API 를 찾는다. 연계 설계서 초안 작성을 돕는다.",
+    "inputType": "interface-spec",
+    "scope": {
+      "serviceIds": [
+        "order-service",
+        "settlement-service",
+        "asset-service"
+      ],
+      "tagMode": "domain"
+    },
+    "questions": {
+      "tag": "이 외부 전문을 수신/처리하는 업무 영역은?",
+      "operation": "이 외부 전문에 대응하는 우리 측 API 는?"
+    },
+    "selection": "single",
+    "maxSelections": 1,
+    "thresholds": {
+      "tag": 0.6,
+      "operation": 0.7,
+      "ambiguityGap": 0.15
+    },
+    "engineId": "kanana-decide",
+    "masking": false,
+    "fewShot": {
+      "enabled": false,
+      "count": 0
+    },
+    "actions": [
+      {
+        "type": "webhook",
+        "label": "연계 설계서 초안 생성 웹훅",
+        "on": "auto",
+        "config": {
+          "url": "http://docgen.internal/hooks/if-mapping"
+        }
+      },
+      {
+        "type": "handoff",
+        "label": "연계 담당자 검토 큐",
+        "on": "handoff",
+        "config": {
+          "queue": "if-review"
+        }
+      }
+    ],
+    "status": "active",
+    "stats": {
+      "requests7d": 96,
+      "autoRate": 0.78,
+      "handoffRate": 0.22,
+      "accuracy": 0.903,
+      "p50LatencyMs": 330
+    },
+    "createdAt": "2026-10-29T00:30:00Z",
+    "updatedAt": "2026-11-19T00:30:00Z"
+  },
+  {
+    "id": "voc",
+    "name": "VOC/문의 라우팅",
+    "useCase": "voc",
+    "description": "사내 문의를 담당 API(셀프서비스)로 연결한다. API 와 무관한 문의는 \"해당 없음\"으로 판정해 담당자에게 이관한다.",
+    "inputType": "inquiry",
+    "scope": {
+      "serviceIds": [
+        "order-service",
+        "settlement-service",
+        "hr-service",
+        "asset-service",
+        "approval-service"
+      ],
+      "tagMode": "domain"
+    },
+    "questions": {
+      "tag": "이 문의는 어떤 업무 영역에 해당하는가?",
+      "operation": "이 문의를 해결할 수 있는 API 는?"
+    },
+    "selection": "single",
+    "maxSelections": 1,
+    "thresholds": {
+      "tag": 0.6,
+      "operation": 0.65,
+      "ambiguityGap": 0.15
+    },
+    "engineId": "jev",
+    "masking": true,
+    "fewShot": {
+      "enabled": true,
+      "count": 5
+    },
+    "actions": [
+      {
+        "type": "webhook",
+        "label": "셀프서비스 링크 회신",
+        "on": "auto",
+        "config": {
+          "url": "http://helpdesk.internal/hooks/reply"
+        }
+      },
+      {
+        "type": "ticket",
+        "label": "헬프데스크 티켓 생성(이관)",
+        "on": "handoff",
+        "config": {
+          "queue": "helpdesk-general"
+        }
+      }
+    ],
+    "status": "active",
+    "stats": {
+      "requests7d": 5280,
+      "autoRate": 0.81,
+      "handoffRate": 0.19,
+      "accuracy": 0.917,
+      "p50LatencyMs": 260
+    },
+    "createdAt": "2026-10-07T00:30:00Z",
+    "updatedAt": "2026-11-24T00:30:00Z"
+  }
+]

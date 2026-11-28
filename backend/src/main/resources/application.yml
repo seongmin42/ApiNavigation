@@ -1,0 +1,98 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # 연결 서비스 등록 저장소. 운영은 PostgreSQL URL 로만 바꾼다 (schema.sql 은 양쪽에서 돈다)
+    url: jdbc:h2:file:${specroute.data-dir}/specroute;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+
+specroute:
+  data-dir: ./data            # specroute.mv.db(서비스·보강 LLM·코드 분석 보고서) + state.json(힌트·보강 제안·설정·라우팅 기록)
+  # CI 가 분석 보고서를 보낼 때 쓰는 토큰의 환경변수 이름. 그 환경변수가 비어 있으면 토큰 없이 받는다(로컬 데모)
+  ingest-token-env: SPECROUTE_INGEST_TOKEN
+  enrichment:
+    memo-threshold-chars: 4000   # 이보다 긴 코드 조각은 요약 메모(코드 해시로 캐시)로 바꿔 넣는다
+  spec-poll-minutes: 5           # 명세 해시 주기 확인(롤백·수동 배포 대비). 0 이면 끔
+  # 연결 서비스는 화면(명세 관리 > 연결 서비스)에서 등록하고 DB 에 둔다.
+  # 아래는 DB 가 처음 만들어질 때 한 번만 들어가는 초기값이다. 이후 여기를 고쳐도 반영되지 않는다.
+  seed-services:
+    - id: mes-service
+      key: mes
+      display-name: 생산관리
+      base-url: http://localhost:8081
+      spec-url: http://localhost:8081/v3/api-docs     # 환경별로 둔다 (R5)
+      # 소스 경로는 두지 않는다 — 코드 분석은 서비스의 CI(Jenkins)가 돌려 POST /services/{id}/analysis 로 보낸다
+  # 판단 엔진 — 화면(설정 > 판단 엔진)에서 관리하고 DB 에 둔다. 아래는 DB 최초 생성 때 한 번만 들어가는 초기값.
+  seed-engines:
+    - id: mock-kanana
+      name: Kanana 대체 mock
+      vendor: SpecRoute (로컬)
+      kind: systemone
+      protocol: systemone-v1
+      endpoint: http://127.0.0.1:8090/v1/systemone
+      network: internal
+      sends-data-externally: false
+      context-tokens: 20480
+      license: 내장
+      status: active
+      spec-verified: true
+      cost-per1k-calls-krw: 0
+      p50-latency-ms: 5
+      note: Kanana-2-v-decide 와 같은 /v1/systemone 형식. 2-gram 기반이라 의미 이해는 없다.
+    - id: kanana-decide
+      name: Kanana-2-v-decide 3B
+      vendor: Kakao (오픈 모델)
+      kind: systemone
+      protocol: systemone-v1
+      endpoint: http://gpu-host:8000/v1/systemone
+      network: internal
+      sends-data-externally: false
+      context-tokens: 20480
+      license: Kanana Open License (원문 확인 필요)
+      status: standby
+      spec-verified: true
+      cost-per1k-calls-krw: 0
+      p50-latency-ms: 60
+      note: GPU 환경에서 공식 server_kanana_v_decide.py 를 띄우면 endpoint 만 바꿔 교체
+  # 명세 보강 LLM — 화면(설정 > 보강 LLM)에서 관리하고 DB 에 둔다. 아래는 DB 최초 생성 때 한 번만 들어가는 초기값.
+  # 운영은 사내 vLLM(OpenAI 호환 /v1). 로컬 데모는 GPU 가 없어 Gemini(외부)를 기본으로 쓴다 — 가상 MES 코드만 보낸다.
+  seed-llms:
+    - id: gemini-flash-lite
+      name: Gemini 3.1 Flash-Lite
+      vendor: Google (외부 · 로컬 데모용)
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      model: gemini-3.1-flash-lite
+      api-key-env: GOOGLE_GEMINI_KEY
+      network: external
+      temperature: 0.2
+      max-tokens: 1024
+      parallelism: 4
+      structured-output: true
+      note: 로컬 데모용. 가상 데이터(demo/mes-service)만 보낸다
+    - id: vllm-gpt-oss
+      name: gpt-oss-120b
+      vendor: 사내 vLLM
+      base-url: http://gpu-host:8000/v1
+      model: gpt-oss-120b
+      network: internal
+      temperature: 0.2
+      max-tokens: 4096          # 추론 모델은 reasoning 토큰을 먼저 쓰므로 넉넉히
+      parallelism: 8
+      structured-output: true
+      note: GPU 환경에서 vllm serve openai/gpt-oss-120b --served-model-name gpt-oss-120b
+    - id: vllm-glm
+      name: GLM-4.6 (AWQ)
+      vendor: 사내 vLLM
+      base-url: http://gpu-host:8001/v1
+      model: glm-4.6-awq
+      network: internal
+      temperature: 0.2
+      max-tokens: 4096
+      parallelism: 8
+      structured-output: true
+      note: served-model-name 은 배포 설정에 맞춘다

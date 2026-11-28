@@ -1,0 +1,310 @@
+{
+  "generatedAt": "2026-11-28T00:30:00Z",
+  "kpis": {
+    "services": 5,
+    "operations": 53,
+    "avgQuality": 88,
+    "avgQualityBefore": 32,
+    "requests7d": 12480,
+    "autoRate": 0.857,
+    "handoffRate": 0.112,
+    "noneRate": 0.031
+  },
+  "activeEngine": {
+    "id": "jev",
+    "sendsDataExternally": true
+  },
+  "profileThroughput": [
+    {
+      "profileId": "agent-tools",
+      "name": "AI 에이전트 도구 라우팅",
+      "requests7d": 6920,
+      "autoRate": 0.91
+    },
+    {
+      "profileId": "cr-impact",
+      "name": "CR 영향 분석",
+      "requests7d": 184,
+      "autoRate": 0.72
+    },
+    {
+      "profileId": "if-mapping",
+      "name": "연계 인터페이스 매핑",
+      "requests7d": 96,
+      "autoRate": 0.78
+    },
+    {
+      "profileId": "voc",
+      "name": "VOC/문의 라우팅",
+      "requests7d": 5280,
+      "autoRate": 0.81
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-10-30",
+      "requests": 2220,
+      "decisionCalls": 4287,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-10-31",
+      "requests": 502,
+      "decisionCalls": 1002,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-01",
+      "requests": 495,
+      "decisionCalls": 921,
+      "llmCalls": 3,
+      "changedEndpoints": 3
+    },
+    {
+      "date": "2026-11-02",
+      "requests": 1825,
+      "decisionCalls": 3665,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-03",
+      "requests": 1983,
+      "decisionCalls": 3805,
+      "llmCalls": 2,
+      "changedEndpoints": 1
+    },
+    {
+      "date": "2026-11-04",
+      "requests": 1734,
+      "decisionCalls": 3256,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-05",
+      "requests": 2140,
+      "decisionCalls": 4190,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-06",
+      "requests": 2141,
+      "decisionCalls": 4136,
+      "llmCalls": 6,
+      "changedEndpoints": 6
+    },
+    {
+      "date": "2026-11-07",
+      "requests": 414,
+      "decisionCalls": 770,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-08",
+      "requests": 465,
+      "decisionCalls": 923,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-09",
+      "requests": 1838,
+      "decisionCalls": 3443,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-10",
+      "requests": 2183,
+      "decisionCalls": 4130,
+      "llmCalls": 2,
+      "changedEndpoints": 2
+    },
+    {
+      "date": "2026-11-11",
+      "requests": 2272,
+      "decisionCalls": 4460,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-12",
+      "requests": 1950,
+      "decisionCalls": 3799,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-13",
+      "requests": 1794,
+      "decisionCalls": 3373,
+      "llmCalls": 5,
+      "changedEndpoints": 4
+    },
+    {
+      "date": "2026-11-14",
+      "requests": 532,
+      "decisionCalls": 1090,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-15",
+      "requests": 387,
+      "decisionCalls": 725,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-16",
+      "requests": 2213,
+      "decisionCalls": 4411,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-17",
+      "requests": 2153,
+      "decisionCalls": 4175,
+      "llmCalls": 2,
+      "changedEndpoints": 1
+    },
+    {
+      "date": "2026-11-18",
+      "requests": 2450,
+      "decisionCalls": 4633,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-19",
+      "requests": 2363,
+      "decisionCalls": 4809,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-20",
+      "requests": 1990,
+      "decisionCalls": 3894,
+      "llmCalls": 6,
+      "changedEndpoints": 5
+    },
+    {
+      "date": "2026-11-21",
+      "requests": 451,
+      "decisionCalls": 909,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-22",
+      "requests": 513,
+      "decisionCalls": 990,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-23",
+      "requests": 1895,
+      "decisionCalls": 3839,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-24",
+      "requests": 1962,
+      "decisionCalls": 3704,
+      "llmCalls": 2,
+      "changedEndpoints": 2
+    },
+    {
+      "date": "2026-11-25",
+      "requests": 1924,
+      "decisionCalls": 3775,
+      "llmCalls": 0,
+      "changedEndpoints": 0
+    },
+    {
+      "date": "2026-11-26",
+      "requests": 2237,
+      "decisionCalls": 4143,
+      "llmCalls": 1,
+      "changedEndpoints": 1
+    },
+    {
+      "date": "2026-11-27",
+      "requests": 2517,
+      "decisionCalls": 5155,
+      "llmCalls": 4,
+      "changedEndpoints": 3
+    },
+    {
+      "date": "2026-11-28",
+      "requests": 387,
+      "decisionCalls": 756,
+      "llmCalls": 4,
+      "changedEndpoints": 4
+    }
+  ],
+  "cost": {
+    "decisionCalls30d": 93168,
+    "llmCalls30d": 37,
+    "llmTokens30d": 109150,
+    "actualCostKrw": 35622,
+    "llmOnlyEstimateKrw": 1725480,
+    "assumption": "판단 모델 ₩0.38/호출, 사내 LLM GPU 환산 ₩2/1K tokens, LLM 직접 라우팅 시 요청당 약 18K tokens(전체 operation 명세 포함) 가정. 모든 수치는 가상 데이터."
+  },
+  "recentPipelines": [
+    {
+      "id": "run-142",
+      "buildNumber": 142,
+      "serviceId": "order-service",
+      "mrTitle": "부분 취소 및 환불 배송비 차감",
+      "status": "awaiting-approval",
+      "startedAt": "2026-11-27T21:30:00Z",
+      "affectedOperations": 3
+    },
+    {
+      "id": "run-141",
+      "buildNumber": 141,
+      "serviceId": "settlement-service",
+      "mrTitle": "정산 다운로드 반품 차감액 컬럼",
+      "status": "failed",
+      "startedAt": "2026-11-27T02:30:00Z",
+      "affectedOperations": 2
+    },
+    {
+      "id": "run-140",
+      "buildNumber": 140,
+      "serviceId": "asset-service",
+      "mrTitle": "정기 실사 API 추가",
+      "status": "success",
+      "startedAt": "2026-11-26T07:30:00Z",
+      "affectedOperations": 1
+    },
+    {
+      "id": "run-139",
+      "buildNumber": 139,
+      "serviceId": "settlement-service",
+      "mrTitle": "정산 조정 사유 코드화",
+      "status": "success",
+      "startedAt": "2026-11-25T12:30:00Z",
+      "affectedOperations": 1
+    },
+    {
+      "id": "run-138",
+      "buildNumber": 138,
+      "serviceId": "hr-service",
+      "mrTitle": "로깅 라이브러리 버전 업",
+      "status": "success",
+      "startedAt": "2026-11-24T17:30:00Z",
+      "affectedOperations": 0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specroute.example/schemas/analysis-report-v1.json",
+  "title": "SpecRoute 코드 분석 보고서 v1",
+  "description": "서비스 CI 의 분석기가 만들어 POST /api/v1/services/{id}/analysis 로 보낸다. SpecRoute 는 저장소를 읽지 않고 이 보고서만 쓴다. 언어별 분석기는 이 형식만 맞추면 된다.",
+  "type": "object",
+  "required": ["schemaVersion", "commit", "operations"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "serviceId": { "type": "string", "description": "SpecRoute 에 등록된 서비스 ID. 있으면 주소의 {id} 와 같아야 한다" },
+    "commit": { "type": "string", "description": "분석한 커밋. 명세의 info.x-specroute-build.commit 과 비교해 시점 불일치를 경고한다(R6)" },
+    "branch": { "type": "string" },
+    "repoUrl": { "type": "string" },
+    "analyzer": { "type": "string", "description": "예: specroute-analyzer/0.1.0 (java-spring-mybatis)" },
+    "analyzedAt": { "type": "string", "format": "date-time" },
+    "framework": { "type": "string" },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["operationId", "sourceHash", "nodes"],
+        "properties": {
+          "operationId": { "type": "string", "description": "명세의 operationId 와 맞추는 1차 키 (Spring: 컨트롤러 메서드 이름)" },
+          "httpMethod": { "type": "string", "description": "보조 키. 대문자 (GET, POST …)" },
+          "path": { "type": "string", "description": "보조 키. 명세 paths 의 키와 같은 형식 (/api/work-orders/{woNo})" },
+          "sourceHash": { "type": "string", "description": "호출 경로 코드의 해시. 바뀌면 그 operation 의 힌트가 stale 이 된다(R1)" },
+          "nodes": {
+            "type": "array",
+            "description": "호출 경로 순서대로. snippet 은 보강 LLM 프롬프트에 들어간다",
+            "items": {
+              "type": "object",
+              "required": ["layer", "symbol", "snippet"],
+              "properties": {
+                "layer": { "enum": ["controller", "service", "repository", "mapper", "sql"] },
+                "symbol": { "type": "string", "description": "예: WorkOrderServiceImpl#cancelWorkOrder" },
+                "file": { "type": "string", "description": "저장소 루트 기준 상대 경로" },
+                "line": { "type": "integer" },
+                "snippet": { "type": "string" }
+              }
+            }
+          },
+          "tables": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

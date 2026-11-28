@@ -1,0 +1,3 @@
+[submodule "demo/mes-service"]
+	path = demo/mes-service
+	url = https://github.com/seongmin42/specroute-demo-mes.git

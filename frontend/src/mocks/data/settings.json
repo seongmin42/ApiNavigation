@@ -1,0 +1,140 @@
+{
+  "decisionEngine": {
+    "activeEngineId": "jev",
+    "allowProfileOverride": true,
+    "multiSelectMode": "independent"
+  },
+  "enrichment": {
+    "activeLlmId": "vllm-gpt-oss",
+    "promptVersion": "hint-v3"
+  },
+  "thresholds": {
+    "tag": 0.55,
+    "operation": 0.65,
+    "ambiguityGap": 0.15
+  },
+  "externalPolicy": {
+    "allowExternal": true,
+    "allowedDataClasses": [
+      "synthetic",
+      "public"
+    ],
+    "requireMasking": true
+  },
+  "masking": {
+    "applyTo": "external-only",
+    "rules": [
+      {
+        "id": "rrn",
+        "name": "주민등록번호",
+        "pattern": "\\d{6}-?[1-4]\\d{6}",
+        "replacement": "[RRN]",
+        "enabled": true,
+        "sample": "900101-1234567"
+      },
+      {
+        "id": "phone",
+        "name": "휴대전화번호",
+        "pattern": "01[016789]-?\\d{3,4}-?\\d{4}",
+        "replacement": "[PHONE]",
+        "enabled": true,
+        "sample": "010-1234-5678"
+      },
+      {
+        "id": "email",
+        "name": "이메일",
+        "pattern": "[\\w.+-]+@[\\w-]+\\.[\\w.]+",
+        "replacement": "[EMAIL]",
+        "enabled": true,
+        "sample": "user@example.com"
+      },
+      {
+        "id": "empno",
+        "name": "사번",
+        "pattern": "EMP-\\d{6}",
+        "replacement": "[EMP_NO]",
+        "enabled": true,
+        "sample": "EMP-104233"
+      },
+      {
+        "id": "card",
+        "name": "카드번호",
+        "pattern": "\\d{4}-?\\d{4}-?\\d{4}-?\\d{4}",
+        "replacement": "[CARD]",
+        "enabled": true,
+        "sample": "1234-5678-9012-3456"
+      },
+      {
+        "id": "account",
+        "name": "계좌번호",
+        "pattern": "\\d{3}-\\d{2,6}-\\d{2,6}(-\\d{1,3})?",
+        "replacement": "[ACCOUNT]",
+        "enabled": false,
+        "sample": "110-123-456789"
+      }
+    ]
+  },
+  "roles": [
+    {
+      "id": "admin",
+      "name": "관리자",
+      "description": "전체 설정, 엔진 교체, 외부 엔진 사용 승인",
+      "members": 2,
+      "permissions": [
+        "catalog.read",
+        "catalog.write",
+        "enrichment.approve",
+        "profile.write",
+        "route.feedback",
+        "eval.write",
+        "pipeline.approve",
+        "settings.write",
+        "engine.external"
+      ]
+    },
+    {
+      "id": "api-owner",
+      "name": "API 오너",
+      "description": "담당 서비스 명세 보강·힌트 갱신 승인",
+      "members": 9,
+      "permissions": [
+        "catalog.read",
+        "catalog.write",
+        "enrichment.approve",
+        "eval.write",
+        "pipeline.approve"
+      ]
+    },
+    {
+      "id": "operator",
+      "name": "운영자",
+      "description": "이관 큐 처리, 정답 지정(피드백)",
+      "members": 14,
+      "permissions": [
+        "catalog.read",
+        "route.feedback"
+      ]
+    },
+    {
+      "id": "profile-manager",
+      "name": "프로파일 관리자",
+      "description": "활용 프로파일 생성·수정, 평가셋 관리",
+      "members": 4,
+      "permissions": [
+        "catalog.read",
+        "profile.write",
+        "eval.write",
+        "route.feedback"
+      ]
+    },
+    {
+      "id": "viewer",
+      "name": "조회자",
+      "description": "대시보드·카탈로그 조회",
+      "members": 63,
+      "permissions": [
+        "catalog.read"
+      ]
+    }
+  ]
+}

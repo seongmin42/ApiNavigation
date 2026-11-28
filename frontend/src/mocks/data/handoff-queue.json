@@ -1,0 +1,581 @@
+{
+  "items": [
+    {
+      "id": "ho-700",
+      "routeId": "rt-1xg0",
+      "createdAt": "2026-11-28T00:30:00Z",
+      "profileId": "voc",
+      "input": "계산서 국세청 전송 확인",
+      "reason": "ambiguous",
+      "candidates": [
+        {
+          "op": {
+            "id": "settlement.getInvoice",
+            "serviceId": "settlement-service",
+            "method": "GET",
+            "path": "/api/invoices/{invoiceNo}",
+            "summary": "세금계산서 조회"
+          },
+          "p": 0.62
+        },
+        {
+          "op": {
+            "id": "order.getOrder",
+            "serviceId": "order-service",
+            "method": "GET",
+            "path": "/api/orders/{orderId}",
+            "summary": "주문 조회"
+          },
+          "p": 0.478
+        },
+        {
+          "op": {
+            "id": "asset.searchAssets",
+            "serviceId": "asset-service",
+            "method": "GET",
+            "path": "/api/assets",
+            "summary": "자산 목록"
+          },
+          "p": 0.056
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-701",
+      "routeId": "rt-1xfu",
+      "createdAt": "2026-11-27T21:12:00Z",
+      "profileId": "voc",
+      "input": "휴대폰 번호 변경",
+      "reason": "below-threshold",
+      "candidates": [
+        {
+          "op": {
+            "id": "hr.updateContact",
+            "serviceId": "hr-service",
+            "method": "PUT",
+            "path": "/api/employees/{empNo}/contact",
+            "summary": "연락처 변경"
+          },
+          "p": 0.497
+        },
+        {
+          "op": {
+            "id": "order.requestRefund",
+            "serviceId": "order-service",
+            "method": "POST",
+            "path": "/api/claims/refund",
+            "summary": "환불 요청"
+          },
+          "p": 0.163
+        },
+        {
+          "op": {
+            "id": "order.createOrder",
+            "serviceId": "order-service",
+            "method": "POST",
+            "path": "/api/orders",
+            "summary": "주문 등록"
+          },
+          "p": 0.066
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-702",
+      "routeId": "rt-1xfs",
+      "createdAt": "2026-11-27T19:50:00Z",
+      "profileId": "voc",
+      "input": "카드 결제 취소하고 싶어요",
+      "reason": "below-threshold",
+      "candidates": [
+        {
+          "op": {
+            "id": "order.requestRefund",
+            "serviceId": "order-service",
+            "method": "POST",
+            "path": "/api/claims/refund",
+            "summary": "환불 요청"
+          },
+          "p": 0.432
+        },
+        {
+          "op": {
+            "id": "order.cancelOrder",
+            "serviceId": "order-service",
+            "method": "POST",
+            "path": "/api/claims/cancel",
+            "summary": "주문 취소"
+          },
+          "p": 0.281
+        },
+        {
+          "op": {
+            "id": "order.getDelivery",
+            "serviceId": "order-service",
+            "method": "GET",
+            "path": "/api/deliveries/{orderId}",
+            "summary": "배송 조회"
+          },
+          "p": 0.018
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-703",
+      "routeId": "rt-1xfl",
+      "createdAt": "2026-11-27T15:00:00Z",
+      "profileId": "voc",
+      "input": "노트북 반납 어떻게 해요?",
+      "reason": "below-threshold",
+      "candidates": [
+        {
+          "op": {
+            "id": "asset.returnAsset",
+            "serviceId": "asset-service",
+            "method": "POST",
+            "path": "/api/rentals/{rentalId}/return",
+            "summary": "자산 반납"
+          },
+          "p": 0.391
+        },
+        {
+          "op": {
+            "id": "asset.disposeAsset",
+            "serviceId": "asset-service",
+            "method": "POST",
+            "path": "/api/disposals",
+            "summary": "자산 폐기 신청"
+          },
+          "p": 0.152
+        },
+        {
+          "op": {
+            "id": "approval.withdrawDraft",
+            "serviceId": "approval-service",
+            "method": "POST",
+            "path": "/api/drafts/{draftId}/withdraw",
+            "summary": "상신 회수"
+          },
+          "p": 0.041
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-704",
+      "routeId": "rt-1xfk",
+      "createdAt": "2026-11-27T14:54:00Z",
+      "profileId": "voc",
+      "input": "회사 주차 등록 문의",
+      "reason": "none-selected",
+      "candidates": [
+        {
+          "op": {
+            "id": "order.updateOrder",
+            "serviceId": "order-service",
+            "method": "PUT",
+            "path": "/api/orders/{orderId}",
+            "summary": "주문 수정"
+          },
+          "p": 0.26
+        },
+        {
+          "op": {
+            "id": "order.changeDeliveryAddress",
+            "serviceId": "order-service",
+            "method": "PUT",
+            "path": "/api/deliveries/{orderId}/address",
+            "summary": "배송지 변경"
+          },
+          "p": 0.227
+        },
+        {
+          "op": {
+            "id": "hr.requestLeave",
+            "serviceId": "hr-service",
+            "method": "POST",
+            "path": "/api/leaves",
+            "summary": "휴가 신청"
+          },
+          "p": 0.062
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-705",
+      "routeId": "rt-1xf5",
+      "createdAt": "2026-11-27T01:15:00Z",
+      "profileId": "agent-tools",
+      "input": "내가 결재할 문서 보여줘",
+      "reason": "below-threshold",
+      "candidates": [
+        {
+          "op": {
+            "id": "approval.getPendingApprovals",
+            "serviceId": "approval-service",
+            "method": "GET",
+            "path": "/api/approvals/pending",
+            "summary": "결재 대기 목록"
+          },
+          "p": 0.426
+        },
+        {
+          "op": {
+            "id": "asset.rentAsset",
+            "serviceId": "asset-service",
+            "method": "POST",
+            "path": "/api/rentals",
+            "summary": "자산 대여"
+          },
+          "p": 0.289
+        },
+        {
+          "op": {
+            "id": "settlement.searchPayouts",
+            "serviceId": "settlement-service",
+            "method": "GET",
+            "path": "/api/payouts",
+            "summary": "지급 내역 조회"
+          },
+          "p": 0.073
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-706",
+      "routeId": "rt-1xf0",
+      "createdAt": "2026-11-27T04:06:00Z",
+      "profileId": "agent-tools",
+      "input": "주문 정보 중에 주소 좀 바꿔줘",
+      "reason": "ambiguous",
+      "candidates": [
+        {
+          "op": {
+            "id": "order.changeDeliveryAddress",
+            "serviceId": "order-service",
+            "method": "PUT",
+            "path": "/api/deliveries/{orderId}/address",
+            "summary": "배송지 변경"
+          },
+          "p": 0.473
+        },
+        {
+          "op": {
+            "id": "order.updateOrder",
+            "serviceId": "order-service",
+            "method": "PUT",
+            "path": "/api/orders/{orderId}",
+            "summary": "주문 수정"
+          },
+          "p": 0.408
+        },
+        {
+          "op": {
+            "id": "approval.approveDocument",
+            "serviceId": "approval-service",
+            "method": "POST",
+            "path": "/api/approvals/{docId}/approve",
+            "summary": "승인"
+          },
+          "p": 0.019
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-707",
+      "routeId": "rt-1xey",
+      "createdAt": "2026-11-26T23:10:00Z",
+      "profileId": "voc",
+      "input": "회사 주차 등록 문의",
+      "reason": "none-selected",
+      "candidates": [
+        {
+          "op": {
+            "id": "asset.registerAsset",
+            "serviceId": "asset-service",
+            "method": "POST",
+            "path": "/api/assets",
+            "summary": "자산 등록"
+          },
+          "p": 0.131
+        },
+        {
+          "op": {
+            "id": "asset.startAudit",
+            "serviceId": "asset-service",
+            "method": "POST",
+            "path": "/api/audits",
+            "summary": "자산 실사 시작"
+          },
+          "p": 0.111
+        },
+        {
+          "op": {
+            "id": "asset.searchAssets",
+            "serviceId": "asset-service",
+            "method": "GET",
+            "path": "/api/assets",
+            "summary": "자산 목록"
+          },
+          "p": 0.026
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-708",
+      "routeId": "rt-1xev",
+      "createdAt": "2026-11-26T23:13:00Z",
+      "profileId": "agent-tools",
+      "input": "지급 보류된 건 있어?",
+      "reason": "ambiguous",
+      "candidates": [
+        {
+          "op": {
+            "id": "settlement.searchPayouts",
+            "serviceId": "settlement-service",
+            "method": "GET",
+            "path": "/api/payouts",
+            "summary": "지급 내역 조회"
+          },
+          "p": 0.367
+        },
+        {
+          "op": {
+            "id": "order.getOrderHistory",
+            "serviceId": "order-service",
+            "method": "GET",
+            "path": "/api/orders/{orderId}/history",
+            "summary": "주문 이력 조회"
+          },
+          "p": 0.248
+        },
+        {
+          "op": {
+            "id": "hr.cancelLeave",
+            "serviceId": "hr-service",
+            "method": "DELETE",
+            "path": "/api/leaves/{leaveId}",
+            "summary": "휴가 취소"
+          },
+          "p": 0.011
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-709",
+      "routeId": "rt-1xet",
+      "createdAt": "2026-11-26T14:49:00Z",
+      "profileId": "cr-impact",
+      "input": "[CR] 공통 로그 포맷 변경",
+      "reason": "none-selected",
+      "candidates": [
+        {
+          "op": {
+            "id": "hr.getOrgMembers",
+            "serviceId": "hr-service",
+            "method": "GET",
+            "path": "/api/org/units/{unitId}/members",
+            "summary": "부서원 조회"
+          },
+          "p": 0.286
+        },
+        {
+          "op": {
+            "id": "approval.setDelegate",
+            "serviceId": "approval-service",
+            "method": "POST",
+            "path": "/api/approval-lines/delegate",
+            "summary": "대결자 지정"
+          },
+          "p": 0.266
+        },
+        {
+          "op": {
+            "id": "hr.getOrgMembers",
+            "serviceId": "hr-service",
+            "method": "GET",
+            "path": "/api/org/units/{unitId}/members",
+            "summary": "부서원 조회"
+          },
+          "p": 0.046
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-710",
+      "routeId": "rt-1xem",
+      "createdAt": "2026-11-27T06:10:00Z",
+      "profileId": "voc",
+      "input": "회사 주차 등록 문의",
+      "reason": "none-selected",
+      "candidates": [
+        {
+          "op": {
+            "id": "settlement.cancelInvoice",
+            "serviceId": "settlement-service",
+            "method": "POST",
+            "path": "/api/invoices/{invoiceNo}/cancel",
+            "summary": "세금계산서 취소"
+          },
+          "p": 0.239
+        },
+        {
+          "op": {
+            "id": "hr.getLeaveBalance",
+            "serviceId": "hr-service",
+            "method": "GET",
+            "path": "/api/leaves/balance",
+            "summary": "잔여 휴가 조회"
+          },
+          "p": 0.219
+        },
+        {
+          "op": {
+            "id": "settlement.adjustSettlement",
+            "serviceId": "settlement-service",
+            "method": "POST",
+            "path": "/api/settlements/{stlId}/adjust",
+            "summary": "정산 조정"
+          },
+          "p": 0.032
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-711",
+      "routeId": "rt-1xeh",
+      "createdAt": "2026-11-27T03:25:00Z",
+      "profileId": "voc",
+      "input": "사내 식당 운영시간",
+      "reason": "none-selected",
+      "candidates": [
+        {
+          "op": {
+            "id": "asset.getAsset",
+            "serviceId": "asset-service",
+            "method": "GET",
+            "path": "/api/assets/{assetNo}",
+            "summary": "자산 조회"
+          },
+          "p": 0.244
+        },
+        {
+          "op": {
+            "id": "approval.getPendingApprovals",
+            "serviceId": "approval-service",
+            "method": "GET",
+            "path": "/api/approvals/pending",
+            "summary": "결재 대기 목록"
+          },
+          "p": 0.224
+        },
+        {
+          "op": {
+            "id": "settlement.exportSettlements",
+            "serviceId": "settlement-service",
+            "method": "GET",
+            "path": "/api/settlements/export",
+            "summary": "정산 내역 다운로드"
+          },
+          "p": 0.043
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-712",
+      "routeId": "rt-1xeg",
+      "createdAt": "2026-11-26T02:46:00Z",
+      "profileId": "cr-impact",
+      "input": "[CR] 공통 로그 포맷 변경",
+      "reason": "none-selected",
+      "candidates": [
+        {
+          "op": {
+            "id": "settlement.getInvoice",
+            "serviceId": "settlement-service",
+            "method": "GET",
+            "path": "/api/invoices/{invoiceNo}",
+            "summary": "세금계산서 조회"
+          },
+          "p": 0.4
+        },
+        {
+          "op": {
+            "id": "hr.cancelLeave",
+            "serviceId": "hr-service",
+            "method": "DELETE",
+            "path": "/api/leaves/{leaveId}",
+            "summary": "휴가 취소"
+          },
+          "p": 0.267
+        },
+        {
+          "op": {
+            "id": "settlement.cancelInvoice",
+            "serviceId": "settlement-service",
+            "method": "POST",
+            "path": "/api/invoices/{invoiceNo}/cancel",
+            "summary": "세금계산서 취소"
+          },
+          "p": 0.07
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ho-713",
+      "routeId": "rt-1xed",
+      "createdAt": "2026-11-26T22:56:00Z",
+      "profileId": "agent-tools",
+      "input": "주문 정보 중에 주소 좀 바꿔줘",
+      "reason": "below-threshold",
+      "candidates": [
+        {
+          "op": {
+            "id": "order.changeDeliveryAddress",
+            "serviceId": "order-service",
+            "method": "PUT",
+            "path": "/api/deliveries/{orderId}/address",
+            "summary": "배송지 변경"
+          },
+          "p": 0.389
+        },
+        {
+          "op": {
+            "id": "order.updateOrder",
+            "serviceId": "order-service",
+            "method": "PUT",
+            "path": "/api/orders/{orderId}",
+            "summary": "주문 수정"
+          },
+          "p": 0.156
+        },
+        {
+          "op": {
+            "id": "settlement.adjustSettlement",
+            "serviceId": "settlement-service",
+            "method": "POST",
+            "path": "/api/settlements/{stlId}/adjust",
+            "summary": "정산 조정"
+          },
+          "p": 0.03
+        }
+      ],
+      "status": "open"
+    }
+  ],
+  "total": 14,
+  "page": 0,
+  "size": 14
+}

@@ -1,0 +1,1273 @@
+{
+  "services": [
+    {
+      "id": "order-service",
+      "key": "order",
+      "displayName": "주문",
+      "baseUrl": "http://order.svc.internal:8080",
+      "spec": {
+        "source": "springdoc",
+        "url": "http://order.svc.internal:8080/v3/api-docs",
+        "version": "1.3.10",
+        "hash": "a39c1722d210",
+        "lastSyncedAt": "2026-11-27T15:30:00Z"
+      },
+      "repo": {
+        "url": "https://git.internal.example/demo/order-service.git",
+        "branch": "main",
+        "framework": "spring-boot-mybatis"
+      },
+      "counts": {
+        "tags": 4,
+        "domainTags": 3,
+        "operations": 12,
+        "enriched": 12,
+        "pendingReview": 3
+      },
+      "avgQuality": 90,
+      "avgQualityBefore": 35,
+      "tags": [
+        {
+          "id": "order.tag.order-controller",
+          "name": "order-controller",
+          "kind": "controller",
+          "description": "OrderController (springdoc 기본 tag)",
+          "operationIds": [
+            "order.getOrder",
+            "order.searchOrders",
+            "order.createOrder",
+            "order.updateOrder",
+            "order.getOrderHistory"
+          ]
+        },
+        {
+          "id": "order.tag.order-item-controller",
+          "name": "order-item-controller",
+          "kind": "controller",
+          "description": "OrderItemController (springdoc 기본 tag)",
+          "operationIds": [
+            "order.addOrderItem",
+            "order.removeOrderItem"
+          ]
+        },
+        {
+          "id": "order.tag.delivery-controller",
+          "name": "delivery-controller",
+          "kind": "controller",
+          "description": "DeliveryController (springdoc 기본 tag)",
+          "operationIds": [
+            "order.getDelivery",
+            "order.changeDeliveryAddress"
+          ]
+        },
+        {
+          "id": "order.tag.claim-controller",
+          "name": "claim-controller",
+          "kind": "controller",
+          "description": "ClaimController (springdoc 기본 tag)",
+          "operationIds": [
+            "order.cancelOrder",
+            "order.requestReturn",
+            "order.requestRefund"
+          ]
+        }
+      ],
+      "domainTags": [
+        {
+          "id": "order.domain.intake",
+          "name": "주문 접수·조회",
+          "kind": "domain",
+          "description": "주문 생성, 수정, 단건/목록 조회와 이력",
+          "operationIds": [
+            "order.getOrder",
+            "order.searchOrders",
+            "order.createOrder",
+            "order.updateOrder",
+            "order.getOrderHistory",
+            "order.addOrderItem",
+            "order.removeOrderItem"
+          ]
+        },
+        {
+          "id": "order.domain.delivery",
+          "name": "배송",
+          "kind": "domain",
+          "description": "배송 현황 조회, 배송지 변경",
+          "operationIds": [
+            "order.getDelivery",
+            "order.changeDeliveryAddress"
+          ]
+        },
+        {
+          "id": "order.domain.claim",
+          "name": "취소·반품·환불",
+          "kind": "domain",
+          "description": "주문 취소, 반품 신청, 환불 요청 등 클레임",
+          "operationIds": [
+            "order.cancelOrder",
+            "order.requestReturn",
+            "order.requestRefund"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settlement-service",
+      "key": "settlement",
+      "displayName": "정산",
+      "baseUrl": "http://settlement.svc.internal:8080",
+      "spec": {
+        "source": "springdoc",
+        "url": "http://settlement.svc.internal:8080/v3/api-docs",
+        "version": "1.6.4",
+        "hash": "e7164c6f0234",
+        "lastSyncedAt": "2026-11-27T05:30:00Z"
+      },
+      "repo": {
+        "url": "https://git.internal.example/demo/settlement-service.git",
+        "branch": "main",
+        "framework": "spring-boot-mybatis"
+      },
+      "counts": {
+        "tags": 3,
+        "domainTags": 3,
+        "operations": 10,
+        "enriched": 10,
+        "pendingReview": 1
+      },
+      "avgQuality": 89,
+      "avgQualityBefore": 33,
+      "tags": [
+        {
+          "id": "settlement.tag.settlement-controller",
+          "name": "settlement-controller",
+          "kind": "controller",
+          "description": "SettlementController (springdoc 기본 tag)",
+          "operationIds": [
+            "settlement.searchSettlements",
+            "settlement.getSettlement",
+            "settlement.runSettlement",
+            "settlement.exportSettlements",
+            "settlement.adjustSettlement"
+          ]
+        },
+        {
+          "id": "settlement.tag.invoice-controller",
+          "name": "invoice-controller",
+          "kind": "controller",
+          "description": "InvoiceController (springdoc 기본 tag)",
+          "operationIds": [
+            "settlement.issueInvoice",
+            "settlement.getInvoice",
+            "settlement.cancelInvoice"
+          ]
+        },
+        {
+          "id": "settlement.tag.payment-controller",
+          "name": "payment-controller",
+          "kind": "controller",
+          "description": "PaymentController (springdoc 기본 tag)",
+          "operationIds": [
+            "settlement.searchPayouts",
+            "settlement.holdPayout"
+          ]
+        }
+      ],
+      "domainTags": [
+        {
+          "id": "settlement.domain.calc",
+          "name": "정산 집계",
+          "kind": "domain",
+          "description": "정산 조회·실행·조정·다운로드",
+          "operationIds": [
+            "settlement.searchSettlements",
+            "settlement.getSettlement",
+            "settlement.runSettlement",
+            "settlement.exportSettlements",
+            "settlement.adjustSettlement"
+          ]
+        },
+        {
+          "id": "settlement.domain.invoice",
+          "name": "세금계산서",
+          "kind": "domain",
+          "description": "세금계산서 발행·조회·취소",
+          "operationIds": [
+            "settlement.issueInvoice",
+            "settlement.getInvoice",
+            "settlement.cancelInvoice"
+          ]
+        },
+        {
+          "id": "settlement.domain.payout",
+          "name": "지급",
+          "kind": "domain",
+          "description": "대금 지급 내역과 지급 보류",
+          "operationIds": [
+            "settlement.searchPayouts",
+            "settlement.holdPayout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-service",
+      "key": "hr",
+      "displayName": "인사",
+      "baseUrl": "http://hr.svc.internal:8080",
+      "spec": {
+        "source": "springdoc",
+        "url": "http://hr.svc.internal:8080/v3/api-docs",
+        "version": "1.5.9",
+        "hash": "ac0600607a79",
+        "lastSyncedAt": "2026-11-27T22:30:00Z"
+      },
+      "repo": {
+        "url": "https://git.internal.example/demo/hr-service.git",
+        "branch": "main",
+        "framework": "spring-boot-mybatis"
+      },
+      "counts": {
+        "tags": 4,
+        "domainTags": 3,
+        "operations": 11,
+        "enriched": 11,
+        "pendingReview": 1
+      },
+      "avgQuality": 90,
+      "avgQualityBefore": 32,
+      "tags": [
+        {
+          "id": "hr.tag.employee-controller",
+          "name": "employee-controller",
+          "kind": "controller",
+          "description": "EmployeeController (springdoc 기본 tag)",
+          "operationIds": [
+            "hr.getEmployee",
+            "hr.searchEmployees",
+            "hr.updateContact",
+            "hr.transferEmployee"
+          ]
+        },
+        {
+          "id": "hr.tag.leave-controller",
+          "name": "leave-controller",
+          "kind": "controller",
+          "description": "LeaveController (springdoc 기본 tag)",
+          "operationIds": [
+            "hr.requestLeave",
+            "hr.getLeaveBalance",
+            "hr.cancelLeave"
+          ]
+        },
+        {
+          "id": "hr.tag.attendance-controller",
+          "name": "attendance-controller",
+          "kind": "controller",
+          "description": "AttendanceController (springdoc 기본 tag)",
+          "operationIds": [
+            "hr.getAttendance",
+            "hr.requestAttendanceCorrection"
+          ]
+        },
+        {
+          "id": "hr.tag.org-controller",
+          "name": "org-controller",
+          "kind": "controller",
+          "description": "OrgController (springdoc 기본 tag)",
+          "operationIds": [
+            "hr.getOrgTree",
+            "hr.getOrgMembers"
+          ]
+        }
+      ],
+      "domainTags": [
+        {
+          "id": "hr.domain.employee",
+          "name": "인사정보",
+          "kind": "domain",
+          "description": "사원 정보 조회·변경, 발령",
+          "operationIds": [
+            "hr.getEmployee",
+            "hr.searchEmployees",
+            "hr.updateContact",
+            "hr.transferEmployee"
+          ]
+        },
+        {
+          "id": "hr.domain.attendance",
+          "name": "근태·휴가",
+          "kind": "domain",
+          "description": "휴가 신청/취소, 잔여 휴가, 근태 조회와 정정",
+          "operationIds": [
+            "hr.requestLeave",
+            "hr.getLeaveBalance",
+            "hr.cancelLeave",
+            "hr.getAttendance",
+            "hr.requestAttendanceCorrection"
+          ]
+        },
+        {
+          "id": "hr.domain.org",
+          "name": "조직",
+          "kind": "domain",
+          "description": "조직도와 부서원 조회",
+          "operationIds": [
+            "hr.getOrgTree",
+            "hr.getOrgMembers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asset-service",
+      "key": "asset",
+      "displayName": "자산관리",
+      "baseUrl": "http://asset.svc.internal:8080",
+      "spec": {
+        "source": "springdoc",
+        "url": "http://asset.svc.internal:8080/v3/api-docs",
+        "version": "1.8.10",
+        "hash": "5c800d7995ee",
+        "lastSyncedAt": "2026-11-27T15:30:00Z"
+      },
+      "repo": {
+        "url": "https://git.internal.example/demo/asset-service.git",
+        "branch": "main",
+        "framework": "spring-boot-mybatis"
+      },
+      "counts": {
+        "tags": 3,
+        "domainTags": 3,
+        "operations": 10,
+        "enriched": 9,
+        "pendingReview": 1
+      },
+      "avgQuality": 83,
+      "avgQualityBefore": 30,
+      "tags": [
+        {
+          "id": "asset.tag.asset-controller",
+          "name": "asset-controller",
+          "kind": "controller",
+          "description": "AssetController (springdoc 기본 tag)",
+          "operationIds": [
+            "asset.getAsset",
+            "asset.searchAssets",
+            "asset.registerAsset",
+            "asset.moveAsset",
+            "asset.getDepreciation"
+          ]
+        },
+        {
+          "id": "asset.tag.asset-rental-controller",
+          "name": "asset-rental-controller",
+          "kind": "controller",
+          "description": "AssetRentalController (springdoc 기본 tag)",
+          "operationIds": [
+            "asset.rentAsset",
+            "asset.returnAsset",
+            "asset.getMyRentals"
+          ]
+        },
+        {
+          "id": "asset.tag.asset-disposal-controller",
+          "name": "asset-disposal-controller",
+          "kind": "controller",
+          "description": "AssetDisposalController (springdoc 기본 tag)",
+          "operationIds": [
+            "asset.disposeAsset",
+            "asset.startAudit"
+          ]
+        }
+      ],
+      "domainTags": [
+        {
+          "id": "asset.domain.registry",
+          "name": "자산 등록·조회",
+          "kind": "domain",
+          "description": "자산 등록, 조회, 위치 변경, 감가상각",
+          "operationIds": [
+            "asset.getAsset",
+            "asset.searchAssets",
+            "asset.registerAsset",
+            "asset.moveAsset",
+            "asset.getDepreciation"
+          ]
+        },
+        {
+          "id": "asset.domain.rental",
+          "name": "대여·반납",
+          "kind": "domain",
+          "description": "장비 대여, 반납, 내 대여 현황",
+          "operationIds": [
+            "asset.rentAsset",
+            "asset.returnAsset",
+            "asset.getMyRentals"
+          ]
+        },
+        {
+          "id": "asset.domain.lifecycle",
+          "name": "폐기·실사",
+          "kind": "domain",
+          "description": "자산 폐기 신청과 정기 실사",
+          "operationIds": [
+            "asset.disposeAsset",
+            "asset.startAudit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "approval-service",
+      "key": "approval",
+      "displayName": "전자결재",
+      "baseUrl": "http://approval.svc.internal:8080",
+      "spec": {
+        "source": "springdoc",
+        "url": "http://approval.svc.internal:8080/v3/api-docs",
+        "version": "1.8.6",
+        "hash": "721b1ff2753e",
+        "lastSyncedAt": "2026-11-27T20:30:00Z"
+      },
+      "repo": {
+        "url": "https://git.internal.example/demo/approval-service.git",
+        "branch": "main",
+        "framework": "spring-boot-mybatis"
+      },
+      "counts": {
+        "tags": 4,
+        "domainTags": 3,
+        "operations": 10,
+        "enriched": 10,
+        "pendingReview": 0
+      },
+      "avgQuality": 89,
+      "avgQualityBefore": 31,
+      "tags": [
+        {
+          "id": "approval.tag.draft-controller",
+          "name": "draft-controller",
+          "kind": "controller",
+          "description": "DraftController (springdoc 기본 tag)",
+          "operationIds": [
+            "approval.createDraft",
+            "approval.submitDraft",
+            "approval.withdrawDraft"
+          ]
+        },
+        {
+          "id": "approval.tag.approval-controller",
+          "name": "approval-controller",
+          "kind": "controller",
+          "description": "ApprovalController (springdoc 기본 tag)",
+          "operationIds": [
+            "approval.getPendingApprovals",
+            "approval.approveDocument",
+            "approval.rejectDocument"
+          ]
+        },
+        {
+          "id": "approval.tag.approval-line-controller",
+          "name": "approval-line-controller",
+          "kind": "controller",
+          "description": "ApprovalLineController (springdoc 기본 tag)",
+          "operationIds": [
+            "approval.updateApprovalLine",
+            "approval.setDelegate"
+          ]
+        },
+        {
+          "id": "approval.tag.document-controller",
+          "name": "document-controller",
+          "kind": "controller",
+          "description": "DocumentController (springdoc 기본 tag)",
+          "operationIds": [
+            "approval.getDocument",
+            "approval.searchDocuments"
+          ]
+        }
+      ],
+      "domainTags": [
+        {
+          "id": "approval.domain.draft",
+          "name": "기안·상신",
+          "kind": "domain",
+          "description": "기안 작성, 결재 상신, 상신 회수",
+          "operationIds": [
+            "approval.createDraft",
+            "approval.submitDraft",
+            "approval.withdrawDraft"
+          ]
+        },
+        {
+          "id": "approval.domain.process",
+          "name": "결재 처리",
+          "kind": "domain",
+          "description": "결재 대기, 승인, 반려, 결재선/대결",
+          "operationIds": [
+            "approval.getPendingApprovals",
+            "approval.approveDocument",
+            "approval.rejectDocument",
+            "approval.updateApprovalLine",
+            "approval.setDelegate"
+          ]
+        },
+        {
+          "id": "approval.domain.docs",
+          "name": "문서함",
+          "kind": "domain",
+          "description": "결재 문서 조회·검색",
+          "operationIds": [
+            "approval.getDocument",
+            "approval.searchDocuments"
+          ]
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "order.getOrder",
+      "serviceId": "order-service",
+      "operationId": "getOrder",
+      "method": "GET",
+      "path": "/api/orders/{orderId}",
+      "summary": "주문 조회",
+      "tagId": "order.tag.order-controller",
+      "domainTagId": "order.domain.intake",
+      "quality": 94,
+      "qualityBefore": 44,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.searchOrders",
+      "serviceId": "order-service",
+      "operationId": "searchOrders",
+      "method": "GET",
+      "path": "/api/orders",
+      "summary": "주문 목록 조회",
+      "tagId": "order.tag.order-controller",
+      "domainTagId": "order.domain.intake",
+      "quality": 94,
+      "qualityBefore": 23,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.createOrder",
+      "serviceId": "order-service",
+      "operationId": "createOrder",
+      "method": "POST",
+      "path": "/api/orders",
+      "summary": "주문 등록",
+      "tagId": "order.tag.order-controller",
+      "domainTagId": "order.domain.intake",
+      "quality": 87,
+      "qualityBefore": 25,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.updateOrder",
+      "serviceId": "order-service",
+      "operationId": "updateOrder",
+      "method": "PUT",
+      "path": "/api/orders/{orderId}",
+      "summary": "주문 수정",
+      "tagId": "order.tag.order-controller",
+      "domainTagId": "order.domain.intake",
+      "quality": 83,
+      "qualityBefore": 49,
+      "hintStatus": "approved",
+      "confusableCount": 1
+    },
+    {
+      "id": "order.getOrderHistory",
+      "serviceId": "order-service",
+      "operationId": "getOrderHistory",
+      "method": "GET",
+      "path": "/api/orders/{orderId}/history",
+      "summary": "주문 이력 조회",
+      "tagId": "order.tag.order-controller",
+      "domainTagId": "order.domain.intake",
+      "quality": 95,
+      "qualityBefore": 33,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.addOrderItem",
+      "serviceId": "order-service",
+      "operationId": "addOrderItem",
+      "method": "POST",
+      "path": "/api/orders/{orderId}/items",
+      "summary": "주문 품목 추가",
+      "tagId": "order.tag.order-item-controller",
+      "domainTagId": "order.domain.intake",
+      "quality": 94,
+      "qualityBefore": 26,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.removeOrderItem",
+      "serviceId": "order-service",
+      "operationId": "removeOrderItem",
+      "method": "DELETE",
+      "path": "/api/orders/{orderId}/items/{itemId}",
+      "summary": "주문 품목 삭제",
+      "tagId": "order.tag.order-item-controller",
+      "domainTagId": "order.domain.intake",
+      "quality": 92,
+      "qualityBefore": 33,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.getDelivery",
+      "serviceId": "order-service",
+      "operationId": "getDelivery",
+      "method": "GET",
+      "path": "/api/deliveries/{orderId}",
+      "summary": "배송 조회",
+      "tagId": "order.tag.delivery-controller",
+      "domainTagId": "order.domain.delivery",
+      "quality": 91,
+      "qualityBefore": 46,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.changeDeliveryAddress",
+      "serviceId": "order-service",
+      "operationId": "changeDeliveryAddress",
+      "method": "PUT",
+      "path": "/api/deliveries/{orderId}/address",
+      "summary": "배송지 변경",
+      "tagId": "order.tag.delivery-controller",
+      "domainTagId": "order.domain.delivery",
+      "quality": 87,
+      "qualityBefore": 34,
+      "hintStatus": "approved",
+      "confusableCount": 1
+    },
+    {
+      "id": "order.cancelOrder",
+      "serviceId": "order-service",
+      "operationId": "cancelOrder",
+      "method": "POST",
+      "path": "/api/claims/cancel",
+      "summary": "주문 취소",
+      "tagId": "order.tag.claim-controller",
+      "domainTagId": "order.domain.claim",
+      "quality": 89,
+      "qualityBefore": 27,
+      "hintStatus": "pending",
+      "confusableCount": 1
+    },
+    {
+      "id": "order.requestReturn",
+      "serviceId": "order-service",
+      "operationId": "requestReturn",
+      "method": "POST",
+      "path": "/api/claims/return",
+      "summary": "반품 신청",
+      "tagId": "order.tag.claim-controller",
+      "domainTagId": "order.domain.claim",
+      "quality": 90,
+      "qualityBefore": 55,
+      "hintStatus": "pending",
+      "confusableCount": 0
+    },
+    {
+      "id": "order.requestRefund",
+      "serviceId": "order-service",
+      "operationId": "requestRefund",
+      "method": "POST",
+      "path": "/api/claims/refund",
+      "summary": "환불 요청",
+      "tagId": "order.tag.claim-controller",
+      "domainTagId": "order.domain.claim",
+      "quality": 86,
+      "qualityBefore": 24,
+      "hintStatus": "pending",
+      "confusableCount": 1
+    },
+    {
+      "id": "settlement.searchSettlements",
+      "serviceId": "settlement-service",
+      "operationId": "searchSettlements",
+      "method": "GET",
+      "path": "/api/settlements",
+      "summary": "정산 조회",
+      "tagId": "settlement.tag.settlement-controller",
+      "domainTagId": "settlement.domain.calc",
+      "quality": 83,
+      "qualityBefore": 57,
+      "hintStatus": "approved",
+      "confusableCount": 1
+    },
+    {
+      "id": "settlement.getSettlement",
+      "serviceId": "settlement-service",
+      "operationId": "getSettlement",
+      "method": "GET",
+      "path": "/api/settlements/{stlId}",
+      "summary": "정산 상세",
+      "tagId": "settlement.tag.settlement-controller",
+      "domainTagId": "settlement.domain.calc",
+      "quality": 93,
+      "qualityBefore": 24,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "settlement.runSettlement",
+      "serviceId": "settlement-service",
+      "operationId": "runSettlement",
+      "method": "POST",
+      "path": "/api/settlements/run",
+      "summary": "정산 실행",
+      "tagId": "settlement.tag.settlement-controller",
+      "domainTagId": "settlement.domain.calc",
+      "quality": 88,
+      "qualityBefore": 51,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "settlement.exportSettlements",
+      "serviceId": "settlement-service",
+      "operationId": "exportSettlements",
+      "method": "GET",
+      "path": "/api/settlements/export",
+      "summary": "정산 내역 다운로드",
+      "tagId": "settlement.tag.settlement-controller",
+      "domainTagId": "settlement.domain.calc",
+      "quality": 77,
+      "qualityBefore": 31,
+      "hintStatus": "pending",
+      "confusableCount": 1
+    },
+    {
+      "id": "settlement.adjustSettlement",
+      "serviceId": "settlement-service",
+      "operationId": "adjustSettlement",
+      "method": "POST",
+      "path": "/api/settlements/{stlId}/adjust",
+      "summary": "정산 조정",
+      "tagId": "settlement.tag.settlement-controller",
+      "domainTagId": "settlement.domain.calc",
+      "quality": 96,
+      "qualityBefore": 22,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "settlement.issueInvoice",
+      "serviceId": "settlement-service",
+      "operationId": "issueInvoice",
+      "method": "POST",
+      "path": "/api/invoices",
+      "summary": "세금계산서 발행",
+      "tagId": "settlement.tag.invoice-controller",
+      "domainTagId": "settlement.domain.invoice",
+      "quality": 93,
+      "qualityBefore": 22,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "settlement.getInvoice",
+      "serviceId": "settlement-service",
+      "operationId": "getInvoice",
+      "method": "GET",
+      "path": "/api/invoices/{invoiceNo}",
+      "summary": "세금계산서 조회",
+      "tagId": "settlement.tag.invoice-controller",
+      "domainTagId": "settlement.domain.invoice",
+      "quality": 89,
+      "qualityBefore": 29,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "settlement.cancelInvoice",
+      "serviceId": "settlement-service",
+      "operationId": "cancelInvoice",
+      "method": "POST",
+      "path": "/api/invoices/{invoiceNo}/cancel",
+      "summary": "세금계산서 취소",
+      "tagId": "settlement.tag.invoice-controller",
+      "domainTagId": "settlement.domain.invoice",
+      "quality": 96,
+      "qualityBefore": 36,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "settlement.searchPayouts",
+      "serviceId": "settlement-service",
+      "operationId": "searchPayouts",
+      "method": "GET",
+      "path": "/api/payouts",
+      "summary": "지급 내역 조회",
+      "tagId": "settlement.tag.payment-controller",
+      "domainTagId": "settlement.domain.payout",
+      "quality": 86,
+      "qualityBefore": 36,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "settlement.holdPayout",
+      "serviceId": "settlement-service",
+      "operationId": "holdPayout",
+      "method": "POST",
+      "path": "/api/payouts/{payoutId}/hold",
+      "summary": "지급 보류",
+      "tagId": "settlement.tag.payment-controller",
+      "domainTagId": "settlement.domain.payout",
+      "quality": 86,
+      "qualityBefore": 24,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.getEmployee",
+      "serviceId": "hr-service",
+      "operationId": "getEmployee",
+      "method": "GET",
+      "path": "/api/employees/{empNo}",
+      "summary": "사원 조회",
+      "tagId": "hr.tag.employee-controller",
+      "domainTagId": "hr.domain.employee",
+      "quality": 92,
+      "qualityBefore": 26,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.searchEmployees",
+      "serviceId": "hr-service",
+      "operationId": "searchEmployees",
+      "method": "GET",
+      "path": "/api/employees",
+      "summary": "사원 검색",
+      "tagId": "hr.tag.employee-controller",
+      "domainTagId": "hr.domain.employee",
+      "quality": 93,
+      "qualityBefore": 37,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.updateContact",
+      "serviceId": "hr-service",
+      "operationId": "updateContact",
+      "method": "PUT",
+      "path": "/api/employees/{empNo}/contact",
+      "summary": "연락처 변경",
+      "tagId": "hr.tag.employee-controller",
+      "domainTagId": "hr.domain.employee",
+      "quality": 87,
+      "qualityBefore": 32,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.requestLeave",
+      "serviceId": "hr-service",
+      "operationId": "requestLeave",
+      "method": "POST",
+      "path": "/api/leaves",
+      "summary": "휴가 신청",
+      "tagId": "hr.tag.leave-controller",
+      "domainTagId": "hr.domain.attendance",
+      "quality": 82,
+      "qualityBefore": 48,
+      "hintStatus": "approved",
+      "confusableCount": 1
+    },
+    {
+      "id": "hr.getLeaveBalance",
+      "serviceId": "hr-service",
+      "operationId": "getLeaveBalance",
+      "method": "GET",
+      "path": "/api/leaves/balance",
+      "summary": "잔여 휴가 조회",
+      "tagId": "hr.tag.leave-controller",
+      "domainTagId": "hr.domain.attendance",
+      "quality": 91,
+      "qualityBefore": 22,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.cancelLeave",
+      "serviceId": "hr-service",
+      "operationId": "cancelLeave",
+      "method": "DELETE",
+      "path": "/api/leaves/{leaveId}",
+      "summary": "휴가 취소",
+      "tagId": "hr.tag.leave-controller",
+      "domainTagId": "hr.domain.attendance",
+      "quality": 89,
+      "qualityBefore": 31,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.getAttendance",
+      "serviceId": "hr-service",
+      "operationId": "getAttendance",
+      "method": "GET",
+      "path": "/api/attendance/{empNo}",
+      "summary": "근태 조회",
+      "tagId": "hr.tag.attendance-controller",
+      "domainTagId": "hr.domain.attendance",
+      "quality": 86,
+      "qualityBefore": 35,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.requestAttendanceCorrection",
+      "serviceId": "hr-service",
+      "operationId": "requestAttendanceCorrection",
+      "method": "POST",
+      "path": "/api/attendance/correction",
+      "summary": "근태 정정 요청",
+      "tagId": "hr.tag.attendance-controller",
+      "domainTagId": "hr.domain.attendance",
+      "quality": 92,
+      "qualityBefore": 36,
+      "hintStatus": "pending",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.getOrgTree",
+      "serviceId": "hr-service",
+      "operationId": "getOrgTree",
+      "method": "GET",
+      "path": "/api/org/units",
+      "summary": "조직도 조회",
+      "tagId": "hr.tag.org-controller",
+      "domainTagId": "hr.domain.org",
+      "quality": 88,
+      "qualityBefore": 23,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.getOrgMembers",
+      "serviceId": "hr-service",
+      "operationId": "getOrgMembers",
+      "method": "GET",
+      "path": "/api/org/units/{unitId}/members",
+      "summary": "부서원 조회",
+      "tagId": "hr.tag.org-controller",
+      "domainTagId": "hr.domain.org",
+      "quality": 92,
+      "qualityBefore": 37,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "hr.transferEmployee",
+      "serviceId": "hr-service",
+      "operationId": "transferEmployee",
+      "method": "POST",
+      "path": "/api/employees/{empNo}/transfer",
+      "summary": "인사 발령",
+      "tagId": "hr.tag.employee-controller",
+      "domainTagId": "hr.domain.employee",
+      "quality": 95,
+      "qualityBefore": 30,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.getAsset",
+      "serviceId": "asset-service",
+      "operationId": "getAsset",
+      "method": "GET",
+      "path": "/api/assets/{assetNo}",
+      "summary": "자산 조회",
+      "tagId": "asset.tag.asset-controller",
+      "domainTagId": "asset.domain.registry",
+      "quality": 84,
+      "qualityBefore": 24,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.searchAssets",
+      "serviceId": "asset-service",
+      "operationId": "searchAssets",
+      "method": "GET",
+      "path": "/api/assets",
+      "summary": "자산 목록",
+      "tagId": "asset.tag.asset-controller",
+      "domainTagId": "asset.domain.registry",
+      "quality": 96,
+      "qualityBefore": 24,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.registerAsset",
+      "serviceId": "asset-service",
+      "operationId": "registerAsset",
+      "method": "POST",
+      "path": "/api/assets",
+      "summary": "자산 등록",
+      "tagId": "asset.tag.asset-controller",
+      "domainTagId": "asset.domain.registry",
+      "quality": 93,
+      "qualityBefore": 49,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.moveAsset",
+      "serviceId": "asset-service",
+      "operationId": "moveAsset",
+      "method": "PUT",
+      "path": "/api/assets/{assetNo}/location",
+      "summary": "자산 위치 변경",
+      "tagId": "asset.tag.asset-controller",
+      "domainTagId": "asset.domain.registry",
+      "quality": 93,
+      "qualityBefore": 34,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.rentAsset",
+      "serviceId": "asset-service",
+      "operationId": "rentAsset",
+      "method": "POST",
+      "path": "/api/rentals",
+      "summary": "자산 대여",
+      "tagId": "asset.tag.asset-rental-controller",
+      "domainTagId": "asset.domain.rental",
+      "quality": 91,
+      "qualityBefore": 24,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.returnAsset",
+      "serviceId": "asset-service",
+      "operationId": "returnAsset",
+      "method": "POST",
+      "path": "/api/rentals/{rentalId}/return",
+      "summary": "자산 반납",
+      "tagId": "asset.tag.asset-rental-controller",
+      "domainTagId": "asset.domain.rental",
+      "quality": 86,
+      "qualityBefore": 32,
+      "hintStatus": "approved",
+      "confusableCount": 1
+    },
+    {
+      "id": "asset.getMyRentals",
+      "serviceId": "asset-service",
+      "operationId": "getMyRentals",
+      "method": "GET",
+      "path": "/api/rentals/my",
+      "summary": "내 대여 현황",
+      "tagId": "asset.tag.asset-rental-controller",
+      "domainTagId": "asset.domain.rental",
+      "quality": 84,
+      "qualityBefore": 32,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.disposeAsset",
+      "serviceId": "asset-service",
+      "operationId": "disposeAsset",
+      "method": "POST",
+      "path": "/api/disposals",
+      "summary": "자산 폐기 신청",
+      "tagId": "asset.tag.asset-disposal-controller",
+      "domainTagId": "asset.domain.lifecycle",
+      "quality": 81,
+      "qualityBefore": 22,
+      "hintStatus": "approved",
+      "confusableCount": 1
+    },
+    {
+      "id": "asset.startAudit",
+      "serviceId": "asset-service",
+      "operationId": "startAudit",
+      "method": "POST",
+      "path": "/api/audits",
+      "summary": "자산 실사 시작",
+      "tagId": "asset.tag.asset-disposal-controller",
+      "domainTagId": "asset.domain.lifecycle",
+      "quality": 32,
+      "qualityBefore": 32,
+      "hintStatus": "missing",
+      "confusableCount": 0
+    },
+    {
+      "id": "asset.getDepreciation",
+      "serviceId": "asset-service",
+      "operationId": "getDepreciation",
+      "method": "GET",
+      "path": "/api/assets/{assetNo}/depreciation",
+      "summary": "감가상각 조회",
+      "tagId": "asset.tag.asset-controller",
+      "domainTagId": "asset.domain.registry",
+      "quality": 94,
+      "qualityBefore": 22,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.createDraft",
+      "serviceId": "approval-service",
+      "operationId": "createDraft",
+      "method": "POST",
+      "path": "/api/drafts",
+      "summary": "기안 작성",
+      "tagId": "approval.tag.draft-controller",
+      "domainTagId": "approval.domain.draft",
+      "quality": 93,
+      "qualityBefore": 23,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.submitDraft",
+      "serviceId": "approval-service",
+      "operationId": "submitDraft",
+      "method": "POST",
+      "path": "/api/drafts/{draftId}/submit",
+      "summary": "결재 상신",
+      "tagId": "approval.tag.draft-controller",
+      "domainTagId": "approval.domain.draft",
+      "quality": 88,
+      "qualityBefore": 44,
+      "hintStatus": "approved",
+      "confusableCount": 1
+    },
+    {
+      "id": "approval.withdrawDraft",
+      "serviceId": "approval-service",
+      "operationId": "withdrawDraft",
+      "method": "POST",
+      "path": "/api/drafts/{draftId}/withdraw",
+      "summary": "상신 회수",
+      "tagId": "approval.tag.draft-controller",
+      "domainTagId": "approval.domain.draft",
+      "quality": 93,
+      "qualityBefore": 33,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.getPendingApprovals",
+      "serviceId": "approval-service",
+      "operationId": "getPendingApprovals",
+      "method": "GET",
+      "path": "/api/approvals/pending",
+      "summary": "결재 대기 목록",
+      "tagId": "approval.tag.approval-controller",
+      "domainTagId": "approval.domain.process",
+      "quality": 94,
+      "qualityBefore": 36,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.approveDocument",
+      "serviceId": "approval-service",
+      "operationId": "approveDocument",
+      "method": "POST",
+      "path": "/api/approvals/{docId}/approve",
+      "summary": "승인",
+      "tagId": "approval.tag.approval-controller",
+      "domainTagId": "approval.domain.process",
+      "quality": 91,
+      "qualityBefore": 27,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.rejectDocument",
+      "serviceId": "approval-service",
+      "operationId": "rejectDocument",
+      "method": "POST",
+      "path": "/api/approvals/{docId}/reject",
+      "summary": "반려",
+      "tagId": "approval.tag.approval-controller",
+      "domainTagId": "approval.domain.process",
+      "quality": 91,
+      "qualityBefore": 29,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.updateApprovalLine",
+      "serviceId": "approval-service",
+      "operationId": "updateApprovalLine",
+      "method": "PUT",
+      "path": "/api/approval-lines/{draftId}",
+      "summary": "결재선 변경",
+      "tagId": "approval.tag.approval-line-controller",
+      "domainTagId": "approval.domain.process",
+      "quality": 87,
+      "qualityBefore": 38,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.setDelegate",
+      "serviceId": "approval-service",
+      "operationId": "setDelegate",
+      "method": "POST",
+      "path": "/api/approval-lines/delegate",
+      "summary": "대결자 지정",
+      "tagId": "approval.tag.approval-line-controller",
+      "domainTagId": "approval.domain.process",
+      "quality": 76,
+      "qualityBefore": 36,
+      "hintStatus": "stale",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.getDocument",
+      "serviceId": "approval-service",
+      "operationId": "getDocument",
+      "method": "GET",
+      "path": "/api/documents/{docId}",
+      "summary": "문서 조회",
+      "tagId": "approval.tag.document-controller",
+      "domainTagId": "approval.domain.docs",
+      "quality": 91,
+      "qualityBefore": 23,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    },
+    {
+      "id": "approval.searchDocuments",
+      "serviceId": "approval-service",
+      "operationId": "searchDocuments",
+      "method": "GET",
+      "path": "/api/documents",
+      "summary": "문서함 검색",
+      "tagId": "approval.tag.document-controller",
+      "domainTagId": "approval.domain.docs",
+      "quality": 85,
+      "qualityBefore": 24,
+      "hintStatus": "approved",
+      "confusableCount": 0
+    }
+  ]
+}

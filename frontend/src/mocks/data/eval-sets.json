@@ -1,0 +1,66 @@
+[
+  {
+    "id": "eval-agent-tools",
+    "profileId": "agent-tools",
+    "name": "AI 에이전트 도구 라우팅 평가셋",
+    "itemCount": 312,
+    "sources": {
+      "manual": 180,
+      "feedback": 120,
+      "import": 12
+    },
+    "lastRun": {
+      "accuracy": 0.936,
+      "at": "2026-11-27T20:30:00Z",
+      "engineId": "jev"
+    }
+  },
+  {
+    "id": "eval-cr-impact",
+    "profileId": "cr-impact",
+    "name": "CR 영향 분석 평가셋",
+    "itemCount": 86,
+    "sources": {
+      "manual": 60,
+      "feedback": 26,
+      "import": 0
+    },
+    "lastRun": {
+      "accuracy": 0.882,
+      "at": "2026-11-27T16:30:00Z",
+      "engineId": "kanana-decide"
+    }
+  },
+  {
+    "id": "eval-if-mapping",
+    "profileId": "if-mapping",
+    "name": "연계 인터페이스 매핑 평가셋",
+    "itemCount": 64,
+    "sources": {
+      "manual": 40,
+      "feedback": 4,
+      "import": 20
+    },
+    "lastRun": {
+      "accuracy": 0.903,
+      "at": "2026-11-27T12:30:00Z",
+      "engineId": "kanana-decide"
+    }
+  },
+  {
+    "id": "eval-voc",
+    "profileId": "voc",
+    "name": "VOC/문의 라우팅 평가셋",
+    "itemCount": 240,
+    "sources": {
+      "manual": 110,
+      "feedback": 130,
+      "import": 0
+    },
+    "lastRun": {
+      "accuracy": 0.917,
+      "at": "2026-11-27T08:30:00Z",
+      "engineId": "jev"
+    }
+  }
+]

@@ -1,0 +1,558 @@
+{
+  "items": [
+    {
+      "id": "ev-agent-tools-1",
+      "setId": "eval-agent-tools",
+      "input": "주문 ORD-****-0031 상태 알려줘",
+      "expected": [
+        {
+          "id": "order.getOrder",
+          "serviceId": "order-service",
+          "method": "GET",
+          "path": "/api/orders/{orderId}",
+          "summary": "주문 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-10-12T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-2",
+      "setId": "eval-agent-tools",
+      "input": "이번 주 미결제 주문 목록 뽑아줘",
+      "expected": [
+        {
+          "id": "order.searchOrders",
+          "serviceId": "order-service",
+          "method": "GET",
+          "path": "/api/orders",
+          "summary": "주문 목록 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-13T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-3",
+      "setId": "eval-agent-tools",
+      "input": "송장번호 확인해줘",
+      "expected": [
+        {
+          "id": "order.getDelivery",
+          "serviceId": "order-service",
+          "method": "GET",
+          "path": "/api/deliveries/{orderId}",
+          "summary": "배송 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-28T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-4",
+      "setId": "eval-agent-tools",
+      "input": "지난달 정산 엑셀로 받아줘",
+      "expected": [
+        {
+          "id": "settlement.exportSettlements",
+          "serviceId": "settlement-service",
+          "method": "GET",
+          "path": "/api/settlements/export",
+          "summary": "정산 내역 다운로드"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-11-24T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-5",
+      "setId": "eval-agent-tools",
+      "input": "지급 보류된 건 있어?",
+      "expected": [
+        {
+          "id": "settlement.searchPayouts",
+          "serviceId": "settlement-service",
+          "method": "GET",
+          "path": "/api/payouts",
+          "summary": "지급 내역 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-27T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-6",
+      "setId": "eval-agent-tools",
+      "input": "나 연차 며칠 남았어?",
+      "expected": [
+        {
+          "id": "hr.getLeaveBalance",
+          "serviceId": "hr-service",
+          "method": "GET",
+          "path": "/api/leaves/balance",
+          "summary": "잔여 휴가 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-15T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-7",
+      "setId": "eval-agent-tools",
+      "input": "내가 결재할 문서 보여줘",
+      "expected": [
+        {
+          "id": "approval.getPendingApprovals",
+          "serviceId": "approval-service",
+          "method": "GET",
+          "path": "/api/approvals/pending",
+          "summary": "결재 대기 목록"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-11-03T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-8",
+      "setId": "eval-agent-tools",
+      "input": "품질팀 팀원 명단",
+      "expected": [
+        {
+          "id": "hr.getOrgMembers",
+          "serviceId": "hr-service",
+          "method": "GET",
+          "path": "/api/org/units/{unitId}/members",
+          "summary": "부서원 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-21T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-9",
+      "setId": "eval-agent-tools",
+      "input": "서버 장부가 얼마야",
+      "expected": [
+        {
+          "id": "asset.getDepreciation",
+          "serviceId": "asset-service",
+          "method": "GET",
+          "path": "/api/assets/{assetNo}/depreciation",
+          "summary": "감가상각 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-08T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-agent-tools-10",
+      "setId": "eval-agent-tools",
+      "input": "연차 쓰려고 결재 올리고 싶어",
+      "expected": [
+        {
+          "id": "hr.requestLeave",
+          "serviceId": "hr-service",
+          "method": "POST",
+          "path": "/api/leaves",
+          "summary": "휴가 신청"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-11-13T00:30:00Z",
+      "lastResult": "fail"
+    },
+    {
+      "id": "ev-agent-tools-11",
+      "setId": "eval-agent-tools",
+      "input": "주문 정보 중에 주소 좀 바꿔줘",
+      "expected": [
+        {
+          "id": "order.changeDeliveryAddress",
+          "serviceId": "order-service",
+          "method": "PUT",
+          "path": "/api/deliveries/{orderId}/address",
+          "summary": "배송지 변경"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-11T00:30:00Z",
+      "lastResult": "fail"
+    },
+    {
+      "id": "ev-agent-tools-12",
+      "setId": "eval-agent-tools",
+      "input": "오늘 날씨 어때",
+      "expected": [],
+      "expectNone": true,
+      "source": "manual",
+      "createdAt": "2026-11-27T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-cr-impact-1",
+      "setId": "eval-cr-impact",
+      "input": "[CR] 반품 사유 코드 필수화",
+      "expected": [
+        {
+          "id": "order.requestReturn",
+          "serviceId": "order-service",
+          "method": "POST",
+          "path": "/api/claims/return",
+          "summary": "반품 신청"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-11-05T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-cr-impact-2",
+      "setId": "eval-cr-impact",
+      "input": "[CR] 정산 다운로드 컬럼 추가",
+      "expected": [
+        {
+          "id": "settlement.exportSettlements",
+          "serviceId": "settlement-service",
+          "method": "GET",
+          "path": "/api/settlements/export",
+          "summary": "정산 내역 다운로드"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-31T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-cr-impact-3",
+      "setId": "eval-cr-impact",
+      "input": "[CR] 휴가 신청 잔여 연차 체크",
+      "expected": [
+        {
+          "id": "hr.requestLeave",
+          "serviceId": "hr-service",
+          "method": "POST",
+          "path": "/api/leaves",
+          "summary": "휴가 신청"
+        },
+        {
+          "id": "hr.getLeaveBalance",
+          "serviceId": "hr-service",
+          "method": "GET",
+          "path": "/api/leaves/balance",
+          "summary": "잔여 휴가 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-06T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-cr-impact-4",
+      "setId": "eval-cr-impact",
+      "input": "[CR] 결재선 합의자 최대 5명 제한",
+      "expected": [
+        {
+          "id": "approval.updateApprovalLine",
+          "serviceId": "approval-service",
+          "method": "PUT",
+          "path": "/api/approval-lines/{draftId}",
+          "summary": "결재선 변경"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-11-04T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-cr-impact-5",
+      "setId": "eval-cr-impact",
+      "input": "[CR] 자산 폐기 승인 2단계",
+      "expected": [
+        {
+          "id": "asset.disposeAsset",
+          "serviceId": "asset-service",
+          "method": "POST",
+          "path": "/api/disposals",
+          "summary": "자산 폐기 신청"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-23T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-cr-impact-6",
+      "setId": "eval-cr-impact",
+      "input": "[CR] 공통 로그 포맷 변경",
+      "expected": [],
+      "expectNone": true,
+      "source": "manual",
+      "createdAt": "2026-11-10T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-if-mapping-1",
+      "setId": "eval-if-mapping",
+      "input": "IF-PO-201 구매주문 수신",
+      "expected": [
+        {
+          "id": "order.createOrder",
+          "serviceId": "order-service",
+          "method": "POST",
+          "path": "/api/orders",
+          "summary": "주문 등록"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-11-25T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-if-mapping-2",
+      "setId": "eval-if-mapping",
+      "input": "IF-AR-310 정산 확정 통보",
+      "expected": [
+        {
+          "id": "settlement.issueInvoice",
+          "serviceId": "settlement-service",
+          "method": "POST",
+          "path": "/api/invoices",
+          "summary": "세금계산서 발행"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-25T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-if-mapping-3",
+      "setId": "eval-if-mapping",
+      "input": "IF-DL-120 배송 상태 회신",
+      "expected": [
+        {
+          "id": "order.getDelivery",
+          "serviceId": "order-service",
+          "method": "GET",
+          "path": "/api/deliveries/{orderId}",
+          "summary": "배송 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-15T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-if-mapping-4",
+      "setId": "eval-if-mapping",
+      "input": "IF-AS-402 자산 입고 통보",
+      "expected": [
+        {
+          "id": "asset.registerAsset",
+          "serviceId": "asset-service",
+          "method": "POST",
+          "path": "/api/assets",
+          "summary": "자산 등록"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-10-10T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-if-mapping-5",
+      "setId": "eval-if-mapping",
+      "input": "IF-PY-220 지급 결과 통보",
+      "expected": [
+        {
+          "id": "settlement.searchPayouts",
+          "serviceId": "settlement-service",
+          "method": "GET",
+          "path": "/api/payouts",
+          "summary": "지급 내역 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-20T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-1",
+      "setId": "eval-voc",
+      "input": "노트북 반납 어떻게 해요?",
+      "expected": [
+        {
+          "id": "asset.returnAsset",
+          "serviceId": "asset-service",
+          "method": "POST",
+          "path": "/api/rentals/{rentalId}/return",
+          "summary": "자산 반납"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-10-18T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-2",
+      "setId": "eval-voc",
+      "input": "연차 취소하고 싶어요",
+      "expected": [
+        {
+          "id": "hr.cancelLeave",
+          "serviceId": "hr-service",
+          "method": "DELETE",
+          "path": "/api/leaves/{leaveId}",
+          "summary": "휴가 취소"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-21T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-3",
+      "setId": "eval-voc",
+      "input": "퇴근 태그를 안 찍었어요",
+      "expected": [
+        {
+          "id": "hr.requestAttendanceCorrection",
+          "serviceId": "hr-service",
+          "method": "POST",
+          "path": "/api/attendance/correction",
+          "summary": "근태 정정 요청"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-26T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-4",
+      "setId": "eval-voc",
+      "input": "결재 대기 문서가 안 보여요",
+      "expected": [
+        {
+          "id": "approval.getPendingApprovals",
+          "serviceId": "approval-service",
+          "method": "GET",
+          "path": "/api/approvals/pending",
+          "summary": "결재 대기 목록"
+        }
+      ],
+      "expectNone": false,
+      "source": "feedback",
+      "createdAt": "2026-10-11T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-5",
+      "setId": "eval-voc",
+      "input": "카드 결제 취소하고 싶어요",
+      "expected": [
+        {
+          "id": "order.requestRefund",
+          "serviceId": "order-service",
+          "method": "POST",
+          "path": "/api/claims/refund",
+          "summary": "환불 요청"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-10T00:30:00Z",
+      "lastResult": "fail"
+    },
+    {
+      "id": "ev-voc-6",
+      "setId": "eval-voc",
+      "input": "회사 주차 등록 문의",
+      "expected": [],
+      "expectNone": true,
+      "source": "manual",
+      "createdAt": "2026-11-11T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-7",
+      "setId": "eval-voc",
+      "input": "사내 식당 운영시간",
+      "expected": [],
+      "expectNone": true,
+      "source": "feedback",
+      "createdAt": "2026-10-21T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-8",
+      "setId": "eval-voc",
+      "input": "휴대폰 번호 변경",
+      "expected": [
+        {
+          "id": "hr.updateContact",
+          "serviceId": "hr-service",
+          "method": "PUT",
+          "path": "/api/employees/{empNo}/contact",
+          "summary": "연락처 변경"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-11-10T00:30:00Z",
+      "lastResult": "pass"
+    },
+    {
+      "id": "ev-voc-9",
+      "setId": "eval-voc",
+      "input": "계산서 국세청 전송 확인",
+      "expected": [
+        {
+          "id": "settlement.getInvoice",
+          "serviceId": "settlement-service",
+          "method": "GET",
+          "path": "/api/invoices/{invoiceNo}",
+          "summary": "세금계산서 조회"
+        }
+      ],
+      "expectNone": false,
+      "source": "manual",
+      "createdAt": "2026-10-11T00:30:00Z",
+      "lastResult": "pass"
+    }
+  ],
+  "total": 32,
+  "page": 0,
+  "size": 32
+}

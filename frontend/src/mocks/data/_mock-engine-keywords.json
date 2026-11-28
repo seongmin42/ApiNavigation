@@ -1,0 +1,312 @@
+{
+  "order.getOrder": [
+    "주문번호",
+    "주문 상태",
+    "주문 조회",
+    "주문 확인"
+  ],
+  "order.searchOrders": [
+    "주문 목록",
+    "주문 내역",
+    "미결제",
+    "들어온 주문"
+  ],
+  "order.createOrder": [
+    "주문 등록",
+    "신규 주문",
+    "주문 접수",
+    "주문 생성",
+    "주문 넣",
+    "구매주문"
+  ],
+  "order.updateOrder": [
+    "주문 수정",
+    "수량 변경",
+    "수량",
+    "요청사항"
+  ],
+  "order.getOrderHistory": [
+    "이력",
+    "변경 이력",
+    "처리됐",
+    "히스토리"
+  ],
+  "order.addOrderItem": [
+    "품목 추가",
+    "상품 추가",
+    "추가해"
+  ],
+  "order.removeOrderItem": [
+    "품목 삭제",
+    "상품 제외",
+    "빼줘",
+    "빼고"
+  ],
+  "order.getDelivery": [
+    "배송 조회",
+    "배송 현황",
+    "배송 상태",
+    "송장",
+    "도착",
+    "택배"
+  ],
+  "order.changeDeliveryAddress": [
+    "배송지 변경",
+    "주소 변경",
+    "배송 주소",
+    "수령인",
+    "배송지"
+  ],
+  "order.cancelOrder": [
+    "주문 취소",
+    "취소해",
+    "결제 취소"
+  ],
+  "order.requestReturn": [
+    "반품",
+    "교환",
+    "반송",
+    "불량"
+  ],
+  "order.requestRefund": [
+    "환불",
+    "돈 돌려",
+    "결제 취소",
+    "돌려받"
+  ],
+  "settlement.searchSettlements": [
+    "정산 조회",
+    "정산 현황",
+    "월 정산",
+    "정산 목록"
+  ],
+  "settlement.getSettlement": [
+    "정산 상세",
+    "정산 건",
+    "금액 구성",
+    "근거"
+  ],
+  "settlement.runSettlement": [
+    "정산 실행",
+    "마감",
+    "정산 배치",
+    "정산 돌려"
+  ],
+  "settlement.exportSettlements": [
+    "다운로드",
+    "엑셀",
+    "내보내기",
+    "파일로"
+  ],
+  "settlement.adjustSettlement": [
+    "조정",
+    "차액",
+    "차이",
+    "보정",
+    "정정"
+  ],
+  "settlement.issueInvoice": [
+    "세금계산서 발행",
+    "계산서 발행",
+    "발행해"
+  ],
+  "settlement.getInvoice": [
+    "계산서 조회",
+    "세금계산서 조회",
+    "국세청",
+    "전송됐"
+  ],
+  "settlement.cancelInvoice": [
+    "계산서 취소",
+    "발행 취소",
+    "수정 세금계산서"
+  ],
+  "settlement.searchPayouts": [
+    "지급 내역",
+    "지급 예정",
+    "대금",
+    "입금",
+    "보류된"
+  ],
+  "settlement.holdPayout": [
+    "보류 걸",
+    "보류 처리",
+    "지급 정지",
+    "보류해"
+  ],
+  "hr.getEmployee": [
+    "사원 조회",
+    "직원 정보",
+    "사번",
+    "인사 정보",
+    "직급"
+  ],
+  "hr.searchEmployees": [
+    "사원 검색",
+    "직원 목록",
+    "사람 찾",
+    "이름으로"
+  ],
+  "hr.updateContact": [
+    "연락처",
+    "휴대폰 번호",
+    "전화번호",
+    "이메일 변경"
+  ],
+  "hr.requestLeave": [
+    "휴가",
+    "연차",
+    "반차",
+    "휴가 신청"
+  ],
+  "hr.getLeaveBalance": [
+    "잔여 연차",
+    "남은 휴가",
+    "며칠 남",
+    "연차 며칠"
+  ],
+  "hr.cancelLeave": [
+    "휴가 취소",
+    "연차 취소"
+  ],
+  "hr.getAttendance": [
+    "근태",
+    "출퇴근",
+    "근무 시간",
+    "지각"
+  ],
+  "hr.requestAttendanceCorrection": [
+    "근태 정정",
+    "태그",
+    "안 찍",
+    "출근 누락",
+    "퇴근 기록"
+  ],
+  "hr.getOrgTree": [
+    "조직도",
+    "조직 구조",
+    "본부"
+  ],
+  "hr.getOrgMembers": [
+    "부서원",
+    "팀원",
+    "소속 인원",
+    "명단"
+  ],
+  "hr.transferEmployee": [
+    "발령",
+    "부서 이동",
+    "전보"
+  ],
+  "asset.getAsset": [
+    "자산 조회",
+    "자산번호",
+    "장비 정보",
+    "누가 쓰"
+  ],
+  "asset.searchAssets": [
+    "자산 목록",
+    "보유 자산",
+    "장비 목록",
+    "보유"
+  ],
+  "asset.registerAsset": [
+    "자산 등록",
+    "신규 자산",
+    "장비 등록",
+    "입고"
+  ],
+  "asset.moveAsset": [
+    "위치 변경",
+    "자산 이동",
+    "옮겼",
+    "설치 장소"
+  ],
+  "asset.rentAsset": [
+    "대여",
+    "빌리",
+    "빌려",
+    "장비 신청"
+  ],
+  "asset.returnAsset": [
+    "반납",
+    "노트북 반납",
+    "장비 반납",
+    "돌려주",
+    "돌려줄"
+  ],
+  "asset.getMyRentals": [
+    "내 대여",
+    "대여 현황",
+    "빌린 장비"
+  ],
+  "asset.disposeAsset": [
+    "폐기",
+    "불용",
+    "처분",
+    "고장"
+  ],
+  "asset.startAudit": [
+    "실사",
+    "재고 조사",
+    "자산 점검"
+  ],
+  "asset.getDepreciation": [
+    "감가상각",
+    "잔존가치",
+    "장부가"
+  ],
+  "approval.createDraft": [
+    "기안",
+    "기안서",
+    "품의",
+    "작성"
+  ],
+  "approval.submitDraft": [
+    "상신",
+    "결재 요청",
+    "결재 올"
+  ],
+  "approval.withdrawDraft": [
+    "회수",
+    "상신 취소",
+    "다시 가져"
+  ],
+  "approval.getPendingApprovals": [
+    "결재 대기",
+    "결재할",
+    "결재해야",
+    "미결"
+  ],
+  "approval.approveDocument": [
+    "승인",
+    "결재 승인"
+  ],
+  "approval.rejectDocument": [
+    "반려",
+    "결재 반려"
+  ],
+  "approval.updateApprovalLine": [
+    "결재선",
+    "결재자 변경",
+    "합의"
+  ],
+  "approval.setDelegate": [
+    "대결",
+    "위임",
+    "부재",
+    "대리 결재"
+  ],
+  "approval.getDocument": [
+    "문서 조회",
+    "결재 진행",
+    "어디까지",
+    "누구한테"
+  ],
+  "approval.searchDocuments": [
+    "문서함",
+    "완료 문서",
+    "결재 문서 검색",
+    "찾아줘"
+  ]
+}

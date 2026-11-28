@@ -1,0 +1,4606 @@
+{
+  "items": [
+    {
+      "id": "rt-1xg0",
+      "createdAt": "2026-11-28T00:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "handoff",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.62,
+      "engineId": "jev",
+      "latencyMs": 426,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfz",
+      "createdAt": "2026-11-28T00:01:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.962,
+      "engineId": "jev",
+      "latencyMs": 520,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xfy",
+      "createdAt": "2026-11-27T23:26:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.942,
+      "engineId": "jev",
+      "latencyMs": 359,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfx",
+      "createdAt": "2026-11-27T22:21:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.761,
+      "engineId": "jev",
+      "latencyMs": 223,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfw",
+      "createdAt": "2026-11-27T21:46:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.811,
+      "engineId": "jev",
+      "latencyMs": 197,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xfv",
+      "createdAt": "2026-11-27T20:45:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.836,
+      "engineId": "jev",
+      "latencyMs": 457,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfu",
+      "createdAt": "2026-11-27T21:12:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "handoff",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.497,
+      "engineId": "jev",
+      "latencyMs": 199,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xft",
+      "createdAt": "2026-11-27T20:04:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PY-220 지급 결과 통보",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.867,
+      "engineId": "kanana-decide",
+      "latencyMs": 585,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xfs",
+      "createdAt": "2026-11-27T19:50:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.432,
+      "engineId": "jev",
+      "latencyMs": 222,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfr",
+      "createdAt": "2026-11-27T17:54:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 휴가 신청 잔여 연차 체크",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.886,
+      "engineId": "kanana-decide",
+      "latencyMs": 585,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xfq",
+      "createdAt": "2026-11-27T21:10:00Z",
+      "profileId": "voc",
+      "inputPreview": "연차 취소하고 싶어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.cancelLeave",
+        "serviceId": "hr-service",
+        "method": "DELETE",
+        "path": "/api/leaves/{leaveId}",
+        "summary": "휴가 취소"
+      },
+      "topP": 0.914,
+      "engineId": "jev",
+      "latencyMs": 304,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfp",
+      "createdAt": "2026-11-27T18:27:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.901,
+      "engineId": "jev",
+      "latencyMs": 466,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfo",
+      "createdAt": "2026-11-27T19:42:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.75,
+      "engineId": "jev",
+      "latencyMs": 416,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfn",
+      "createdAt": "2026-11-27T18:26:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.823,
+      "engineId": "jev",
+      "latencyMs": 228,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfm",
+      "createdAt": "2026-11-27T14:14:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.862,
+      "engineId": "jev",
+      "latencyMs": 247,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfl",
+      "createdAt": "2026-11-27T15:00:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "handoff",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.391,
+      "engineId": "jev",
+      "latencyMs": 347,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfk",
+      "createdAt": "2026-11-27T14:54:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.26,
+      "engineId": "jev",
+      "latencyMs": 272,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfj",
+      "createdAt": "2026-11-27T19:07:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.561,
+      "engineId": "jev",
+      "latencyMs": 307,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfi",
+      "createdAt": "2026-11-27T10:42:00Z",
+      "profileId": "voc",
+      "inputPreview": "결재 대기 문서가 안 보여요",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.845,
+      "engineId": "jev",
+      "latencyMs": 412,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfh",
+      "createdAt": "2026-11-27T08:02:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.843,
+      "engineId": "jev",
+      "latencyMs": 381,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfg",
+      "createdAt": "2026-11-27T11:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "이번 주 미결제 주문 목록 뽑아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.searchOrders",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders",
+        "summary": "주문 목록 조회"
+      },
+      "topP": 0.733,
+      "engineId": "jev",
+      "latencyMs": 385,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xff",
+      "createdAt": "2026-11-27T14:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.977,
+      "engineId": "jev",
+      "latencyMs": 493,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfe",
+      "createdAt": "2026-11-27T12:46:00Z",
+      "profileId": "voc",
+      "inputPreview": "결재 대기 문서가 안 보여요",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.937,
+      "engineId": "jev",
+      "latencyMs": 278,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfd",
+      "createdAt": "2026-11-27T05:43:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.846,
+      "engineId": "jev",
+      "latencyMs": 187,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfc",
+      "createdAt": "2026-11-27T14:54:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.889,
+      "engineId": "jev",
+      "latencyMs": 363,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xfb",
+      "createdAt": "2026-11-27T07:50:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.976,
+      "engineId": "jev",
+      "latencyMs": 430,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xfa",
+      "createdAt": "2026-11-27T06:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.956,
+      "engineId": "jev",
+      "latencyMs": 422,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf9",
+      "createdAt": "2026-11-27T08:45:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.783,
+      "engineId": "jev",
+      "latencyMs": 377,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf8",
+      "createdAt": "2026-11-27T14:14:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.873,
+      "engineId": "jev",
+      "latencyMs": 238,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf7",
+      "createdAt": "2026-11-27T11:27:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.645,
+      "engineId": "jev",
+      "latencyMs": 304,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf6",
+      "createdAt": "2026-11-27T11:00:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 결재선 합의자 최대 5명 제한",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.updateApprovalLine",
+        "serviceId": "approval-service",
+        "method": "PUT",
+        "path": "/api/approval-lines/{draftId}",
+        "summary": "결재선 변경"
+      },
+      "topP": 0.733,
+      "engineId": "kanana-decide",
+      "latencyMs": 688,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf5",
+      "createdAt": "2026-11-27T01:15:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.426,
+      "engineId": "jev",
+      "latencyMs": 506,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf4",
+      "createdAt": "2026-11-27T11:10:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.888,
+      "engineId": "jev",
+      "latencyMs": 432,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf3",
+      "createdAt": "2026-11-27T10:12:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.721,
+      "engineId": "jev",
+      "latencyMs": 331,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf2",
+      "createdAt": "2026-11-27T06:22:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.924,
+      "engineId": "jev",
+      "latencyMs": 174,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xf1",
+      "createdAt": "2026-11-26T18:45:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.748,
+      "engineId": "jev",
+      "latencyMs": 430,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xf0",
+      "createdAt": "2026-11-27T04:06:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.473,
+      "engineId": "jev",
+      "latencyMs": 279,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xez",
+      "createdAt": "2026-11-26T17:03:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 정산 다운로드 컬럼 추가",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.958,
+      "engineId": "kanana-decide",
+      "latencyMs": 880,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xey",
+      "createdAt": "2026-11-26T23:10:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.131,
+      "engineId": "jev",
+      "latencyMs": 207,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xex",
+      "createdAt": "2026-11-27T06:57:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.844,
+      "engineId": "jev",
+      "latencyMs": 289,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xew",
+      "createdAt": "2026-11-27T06:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.733,
+      "engineId": "jev",
+      "latencyMs": 518,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xev",
+      "createdAt": "2026-11-26T23:13:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "handoff",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.367,
+      "engineId": "jev",
+      "latencyMs": 520,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xeu",
+      "createdAt": "2026-11-26T14:12:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PO-201 구매주문 수신",
+      "outcome": "auto",
+      "top": {
+        "id": "order.createOrder",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/orders",
+        "summary": "주문 등록"
+      },
+      "topP": 0.835,
+      "engineId": "kanana-decide",
+      "latencyMs": 552,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xet",
+      "createdAt": "2026-11-26T14:49:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 공통 로그 포맷 변경",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.286,
+      "engineId": "kanana-decide",
+      "latencyMs": 792,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xes",
+      "createdAt": "2026-11-26T15:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "연차 취소하고 싶어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.cancelLeave",
+        "serviceId": "hr-service",
+        "method": "DELETE",
+        "path": "/api/leaves/{leaveId}",
+        "summary": "휴가 취소"
+      },
+      "topP": 0.738,
+      "engineId": "jev",
+      "latencyMs": 271,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xer",
+      "createdAt": "2026-11-26T11:00:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.926,
+      "engineId": "jev",
+      "latencyMs": 441,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xeq",
+      "createdAt": "2026-11-27T08:24:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 자산 폐기 승인 2단계",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.disposeAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/disposals",
+        "summary": "자산 폐기 신청"
+      },
+      "topP": 0.824,
+      "engineId": "kanana-decide",
+      "latencyMs": 801,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xep",
+      "createdAt": "2026-11-26T18:44:00Z",
+      "profileId": "voc",
+      "inputPreview": "결재 대기 문서가 안 보여요",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.714,
+      "engineId": "jev",
+      "latencyMs": 419,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xeo",
+      "createdAt": "2026-11-27T02:06:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.971,
+      "engineId": "jev",
+      "latencyMs": 420,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xen",
+      "createdAt": "2026-11-27T04:05:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.868,
+      "engineId": "jev",
+      "latencyMs": 313,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xem",
+      "createdAt": "2026-11-27T06:10:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.239,
+      "engineId": "jev",
+      "latencyMs": 364,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xel",
+      "createdAt": "2026-11-26T12:48:00Z",
+      "profileId": "voc",
+      "inputPreview": "결재 대기 문서가 안 보여요",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.889,
+      "engineId": "jev",
+      "latencyMs": 423,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xek",
+      "createdAt": "2026-11-26T07:46:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-AR-310 정산 확정 통보",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.issueInvoice",
+        "serviceId": "settlement-service",
+        "method": "POST",
+        "path": "/api/invoices",
+        "summary": "세금계산서 발행"
+      },
+      "topP": 0.85,
+      "engineId": "kanana-decide",
+      "latencyMs": 250,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xej",
+      "createdAt": "2026-11-27T06:50:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 반품 사유 코드 필수화",
+      "outcome": "auto",
+      "top": {
+        "id": "order.requestReturn",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/return",
+        "summary": "반품 신청"
+      },
+      "topP": 0.743,
+      "engineId": "kanana-decide",
+      "latencyMs": 453,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xei",
+      "createdAt": "2026-11-26T05:18:00Z",
+      "profileId": "voc",
+      "inputPreview": "연차 취소하고 싶어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.cancelLeave",
+        "serviceId": "hr-service",
+        "method": "DELETE",
+        "path": "/api/leaves/{leaveId}",
+        "summary": "휴가 취소"
+      },
+      "topP": 0.985,
+      "engineId": "jev",
+      "latencyMs": 356,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xeh",
+      "createdAt": "2026-11-27T03:25:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.244,
+      "engineId": "jev",
+      "latencyMs": 437,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xeg",
+      "createdAt": "2026-11-26T02:46:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 공통 로그 포맷 변경",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.4,
+      "engineId": "kanana-decide",
+      "latencyMs": 776,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xef",
+      "createdAt": "2026-11-27T01:42:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.86,
+      "engineId": "jev",
+      "latencyMs": 186,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xee",
+      "createdAt": "2026-11-27T04:12:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.972,
+      "engineId": "jev",
+      "latencyMs": 303,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xed",
+      "createdAt": "2026-11-26T22:56:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.389,
+      "engineId": "jev",
+      "latencyMs": 207,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xec",
+      "createdAt": "2026-11-25T23:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.705,
+      "engineId": "jev",
+      "latencyMs": 214,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xeb",
+      "createdAt": "2026-11-26T12:55:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.848,
+      "engineId": "jev",
+      "latencyMs": 186,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xea",
+      "createdAt": "2026-11-26T11:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "handoff",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.54,
+      "engineId": "jev",
+      "latencyMs": 519,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe9",
+      "createdAt": "2026-11-25T17:54:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-DL-120 배송 상태 회신",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.802,
+      "engineId": "kanana-decide",
+      "latencyMs": 406,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe8",
+      "createdAt": "2026-11-26T20:46:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 결재선 합의자 최대 5명 제한",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.updateApprovalLine",
+        "serviceId": "approval-service",
+        "method": "PUT",
+        "path": "/api/approval-lines/{draftId}",
+        "summary": "결재선 변경"
+      },
+      "topP": 0.887,
+      "engineId": "kanana-decide",
+      "latencyMs": 932,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe7",
+      "createdAt": "2026-11-27T05:00:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-AR-310 정산 확정 통보",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.issueInvoice",
+        "serviceId": "settlement-service",
+        "method": "POST",
+        "path": "/api/invoices",
+        "summary": "세금계산서 발행"
+      },
+      "topP": 0.798,
+      "engineId": "kanana-decide",
+      "latencyMs": 279,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe6",
+      "createdAt": "2026-11-25T19:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.754,
+      "engineId": "jev",
+      "latencyMs": 391,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe5",
+      "createdAt": "2026-11-26T13:53:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.303,
+      "engineId": "jev",
+      "latencyMs": 461,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe4",
+      "createdAt": "2026-11-27T04:06:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.778,
+      "engineId": "jev",
+      "latencyMs": 245,
+      "feedback": {
+        "status": "corrected",
+        "correctedTo": [
+          "order.addOrderItem"
+        ]
+      }
+    },
+    {
+      "id": "rt-1xe3",
+      "createdAt": "2026-11-26T10:33:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.715,
+      "engineId": "jev",
+      "latencyMs": 465,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe2",
+      "createdAt": "2026-11-26T10:00:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PO-201 구매주문 수신",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.createOrder",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/orders",
+        "summary": "주문 등록"
+      },
+      "topP": 0.466,
+      "engineId": "kanana-decide",
+      "latencyMs": 490,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe1",
+      "createdAt": "2026-11-26T13:00:00Z",
+      "profileId": "voc",
+      "inputPreview": "연차 취소하고 싶어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.cancelLeave",
+        "serviceId": "hr-service",
+        "method": "DELETE",
+        "path": "/api/leaves/{leaveId}",
+        "summary": "휴가 취소"
+      },
+      "topP": 0.912,
+      "engineId": "jev",
+      "latencyMs": 337,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xe0",
+      "createdAt": "2026-11-26T11:18:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.819,
+      "engineId": "jev",
+      "latencyMs": 319,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdz",
+      "createdAt": "2026-11-26T03:29:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.787,
+      "engineId": "jev",
+      "latencyMs": 358,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdy",
+      "createdAt": "2026-11-27T02:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.735,
+      "engineId": "jev",
+      "latencyMs": 420,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdx",
+      "createdAt": "2026-11-26T03:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.762,
+      "engineId": "jev",
+      "latencyMs": 279,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xdw",
+      "createdAt": "2026-11-25T23:06:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.971,
+      "engineId": "jev",
+      "latencyMs": 506,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdv",
+      "createdAt": "2026-11-25T05:46:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "이번 주 미결제 주문 목록 뽑아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.searchOrders",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders",
+        "summary": "주문 목록 조회"
+      },
+      "topP": 0.877,
+      "engineId": "jev",
+      "latencyMs": 367,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdu",
+      "createdAt": "2026-11-26T04:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.711,
+      "engineId": "jev",
+      "latencyMs": 357,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdt",
+      "createdAt": "2026-11-25T23:47:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 공통 로그 포맷 변경",
+      "outcome": "handoff",
+      "top": null,
+      "topP": 0.427,
+      "engineId": "kanana-decide",
+      "latencyMs": 360,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xds",
+      "createdAt": "2026-11-25T19:10:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.478,
+      "engineId": "jev",
+      "latencyMs": 339,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdr",
+      "createdAt": "2026-11-25T07:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "handoff",
+      "top": null,
+      "topP": 0.416,
+      "engineId": "jev",
+      "latencyMs": 301,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdq",
+      "createdAt": "2026-11-26T11:36:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "auto",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.712,
+      "engineId": "jev",
+      "latencyMs": 204,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xdp",
+      "createdAt": "2026-11-25T04:43:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PO-201 구매주문 수신",
+      "outcome": "auto",
+      "top": {
+        "id": "order.createOrder",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/orders",
+        "summary": "주문 등록"
+      },
+      "topP": 0.762,
+      "engineId": "kanana-decide",
+      "latencyMs": 387,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdo",
+      "createdAt": "2026-11-25T06:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.82,
+      "engineId": "jev",
+      "latencyMs": 353,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdn",
+      "createdAt": "2026-11-26T18:45:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.714,
+      "engineId": "jev",
+      "latencyMs": 321,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdm",
+      "createdAt": "2026-11-26T01:12:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.825,
+      "engineId": "jev",
+      "latencyMs": 384,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdl",
+      "createdAt": "2026-11-26T22:24:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.531,
+      "engineId": "jev",
+      "latencyMs": 458,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdk",
+      "createdAt": "2026-11-25T06:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.989,
+      "engineId": "jev",
+      "latencyMs": 256,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdj",
+      "createdAt": "2026-11-26T15:52:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.523,
+      "engineId": "jev",
+      "latencyMs": 330,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdi",
+      "createdAt": "2026-11-25T05:00:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "handoff",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.375,
+      "engineId": "jev",
+      "latencyMs": 404,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdh",
+      "createdAt": "2026-11-26T16:39:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.764,
+      "engineId": "jev",
+      "latencyMs": 289,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdg",
+      "createdAt": "2026-11-25T17:18:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "handoff",
+      "top": null,
+      "topP": 0.232,
+      "engineId": "jev",
+      "latencyMs": 159,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdf",
+      "createdAt": "2026-11-26T12:51:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.803,
+      "engineId": "jev",
+      "latencyMs": 335,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xde",
+      "createdAt": "2026-11-26T10:54:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "handoff",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.631,
+      "engineId": "jev",
+      "latencyMs": 280,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdd",
+      "createdAt": "2026-11-25T21:50:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.6,
+      "engineId": "jev",
+      "latencyMs": 460,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdc",
+      "createdAt": "2026-11-25T16:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.98,
+      "engineId": "jev",
+      "latencyMs": 252,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xdb",
+      "createdAt": "2026-11-26T19:24:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.161,
+      "engineId": "jev",
+      "latencyMs": 467,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xda",
+      "createdAt": "2026-11-25T21:52:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 정산 다운로드 컬럼 추가",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.746,
+      "engineId": "kanana-decide",
+      "latencyMs": 926,
+      "feedback": {
+        "status": "corrected",
+        "correctedTo": [
+          "asset.moveAsset"
+        ]
+      }
+    },
+    {
+      "id": "rt-1xd9",
+      "createdAt": "2026-11-25T21:21:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "이번 주 미결제 주문 목록 뽑아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.searchOrders",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders",
+        "summary": "주문 목록 조회"
+      },
+      "topP": 0.739,
+      "engineId": "jev",
+      "latencyMs": 207,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xd8",
+      "createdAt": "2026-11-24T13:10:00Z",
+      "profileId": "voc",
+      "inputPreview": "결재 대기 문서가 안 보여요",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.719,
+      "engineId": "jev",
+      "latencyMs": 391,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd7",
+      "createdAt": "2026-11-24T22:26:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.841,
+      "engineId": "jev",
+      "latencyMs": 422,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd6",
+      "createdAt": "2026-11-24T11:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.955,
+      "engineId": "jev",
+      "latencyMs": 439,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd5",
+      "createdAt": "2026-11-24T08:57:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.821,
+      "engineId": "jev",
+      "latencyMs": 168,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd4",
+      "createdAt": "2026-11-24T13:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.772,
+      "engineId": "jev",
+      "latencyMs": 307,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd3",
+      "createdAt": "2026-11-25T07:45:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 정산 다운로드 컬럼 추가",
+      "outcome": "handoff",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.589,
+      "engineId": "kanana-decide",
+      "latencyMs": 608,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd2",
+      "createdAt": "2026-11-25T23:02:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.845,
+      "engineId": "jev",
+      "latencyMs": 389,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd1",
+      "createdAt": "2026-11-25T19:00:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.443,
+      "engineId": "jev",
+      "latencyMs": 305,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xd0",
+      "createdAt": "2026-11-24T13:42:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "handoff",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.359,
+      "engineId": "jev",
+      "latencyMs": 375,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcz",
+      "createdAt": "2026-11-25T23:27:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "handoff",
+      "top": null,
+      "topP": 0.166,
+      "engineId": "jev",
+      "latencyMs": 378,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcy",
+      "createdAt": "2026-11-26T06:20:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "handoff",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.52,
+      "engineId": "jev",
+      "latencyMs": 331,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcx",
+      "createdAt": "2026-11-26T07:48:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.677,
+      "engineId": "jev",
+      "latencyMs": 240,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcw",
+      "createdAt": "2026-11-24T23:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.414,
+      "engineId": "jev",
+      "latencyMs": 233,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcv",
+      "createdAt": "2026-11-26T07:04:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.356,
+      "engineId": "jev",
+      "latencyMs": 159,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcu",
+      "createdAt": "2026-11-25T23:06:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.27,
+      "engineId": "jev",
+      "latencyMs": 363,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xct",
+      "createdAt": "2026-11-25T05:25:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.985,
+      "engineId": "jev",
+      "latencyMs": 473,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcs",
+      "createdAt": "2026-11-25T10:38:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.292,
+      "engineId": "jev",
+      "latencyMs": 518,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcr",
+      "createdAt": "2026-11-25T12:03:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.752,
+      "engineId": "jev",
+      "latencyMs": 383,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcq",
+      "createdAt": "2026-11-25T15:28:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.972,
+      "engineId": "jev",
+      "latencyMs": 459,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcp",
+      "createdAt": "2026-11-24T17:10:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "handoff",
+      "top": null,
+      "topP": 0.328,
+      "engineId": "jev",
+      "latencyMs": 382,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xco",
+      "createdAt": "2026-11-24T04:30:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PO-201 구매주문 수신",
+      "outcome": "auto",
+      "top": {
+        "id": "order.createOrder",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/orders",
+        "summary": "주문 등록"
+      },
+      "topP": 0.738,
+      "engineId": "kanana-decide",
+      "latencyMs": 422,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xcn",
+      "createdAt": "2026-11-24T15:50:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.754,
+      "engineId": "jev",
+      "latencyMs": 417,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcm",
+      "createdAt": "2026-11-24T02:58:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.86,
+      "engineId": "jev",
+      "latencyMs": 511,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcl",
+      "createdAt": "2026-11-25T21:15:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "handoff",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.487,
+      "engineId": "jev",
+      "latencyMs": 353,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xck",
+      "createdAt": "2026-11-24T05:34:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "handoff",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.424,
+      "engineId": "jev",
+      "latencyMs": 185,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcj",
+      "createdAt": "2026-11-25T03:45:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.739,
+      "engineId": "jev",
+      "latencyMs": 450,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xci",
+      "createdAt": "2026-11-24T04:06:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.57,
+      "engineId": "jev",
+      "latencyMs": 282,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xch",
+      "createdAt": "2026-11-25T21:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.919,
+      "engineId": "jev",
+      "latencyMs": 420,
+      "feedback": {
+        "status": "corrected",
+        "correctedTo": [
+          "approval.updateApprovalLine"
+        ]
+      }
+    },
+    {
+      "id": "rt-1xcg",
+      "createdAt": "2026-11-26T07:58:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.875,
+      "engineId": "jev",
+      "latencyMs": 270,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcf",
+      "createdAt": "2026-11-24T14:48:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.716,
+      "engineId": "jev",
+      "latencyMs": 269,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xce",
+      "createdAt": "2026-11-23T12:10:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PO-201 구매주문 수신",
+      "outcome": "auto",
+      "top": {
+        "id": "order.createOrder",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/orders",
+        "summary": "주문 등록"
+      },
+      "topP": 0.752,
+      "engineId": "kanana-decide",
+      "latencyMs": 285,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcd",
+      "createdAt": "2026-11-26T09:12:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "handoff",
+      "top": null,
+      "topP": 0.417,
+      "engineId": "jev",
+      "latencyMs": 276,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcc",
+      "createdAt": "2026-11-25T15:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.844,
+      "engineId": "jev",
+      "latencyMs": 263,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xcb",
+      "createdAt": "2026-11-25T21:31:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.902,
+      "engineId": "jev",
+      "latencyMs": 208,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xca",
+      "createdAt": "2026-11-23T22:14:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.933,
+      "engineId": "jev",
+      "latencyMs": 162,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xc9",
+      "createdAt": "2026-11-23T21:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.608,
+      "engineId": "jev",
+      "latencyMs": 238,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc8",
+      "createdAt": "2026-11-23T23:02:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.908,
+      "engineId": "jev",
+      "latencyMs": 488,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc7",
+      "createdAt": "2026-11-26T02:50:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.827,
+      "engineId": "jev",
+      "latencyMs": 190,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc6",
+      "createdAt": "2026-11-25T19:36:00Z",
+      "profileId": "voc",
+      "inputPreview": "계산서 국세청 전송 확인",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.getInvoice",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/invoices/{invoiceNo}",
+        "summary": "세금계산서 조회"
+      },
+      "topP": 0.741,
+      "engineId": "jev",
+      "latencyMs": 459,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc5",
+      "createdAt": "2026-11-24T06:09:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.524,
+      "engineId": "jev",
+      "latencyMs": 462,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc4",
+      "createdAt": "2026-11-23T17:50:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.384,
+      "engineId": "jev",
+      "latencyMs": 502,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc3",
+      "createdAt": "2026-11-24T16:36:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.816,
+      "engineId": "jev",
+      "latencyMs": 463,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc2",
+      "createdAt": "2026-11-23T21:06:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 반품 사유 코드 필수화",
+      "outcome": "auto",
+      "top": {
+        "id": "order.requestReturn",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/return",
+        "summary": "반품 신청"
+      },
+      "topP": 0.832,
+      "engineId": "kanana-decide",
+      "latencyMs": 855,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc1",
+      "createdAt": "2026-11-23T10:52:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.928,
+      "engineId": "jev",
+      "latencyMs": 483,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xc0",
+      "createdAt": "2026-11-25T00:30:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PY-220 지급 결과 통보",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.787,
+      "engineId": "kanana-decide",
+      "latencyMs": 533,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbz",
+      "createdAt": "2026-11-23T04:30:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 자산 폐기 승인 2단계",
+      "outcome": "handoff",
+      "top": {
+        "id": "asset.disposeAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/disposals",
+        "summary": "자산 폐기 신청"
+      },
+      "topP": 0.358,
+      "engineId": "kanana-decide",
+      "latencyMs": 496,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xby",
+      "createdAt": "2026-11-26T04:42:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.384,
+      "engineId": "jev",
+      "latencyMs": 447,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbx",
+      "createdAt": "2026-11-23T02:54:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.953,
+      "engineId": "jev",
+      "latencyMs": 288,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbw",
+      "createdAt": "2026-11-24T17:34:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.928,
+      "engineId": "jev",
+      "latencyMs": 387,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xbv",
+      "createdAt": "2026-11-25T15:23:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.385,
+      "engineId": "jev",
+      "latencyMs": 289,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbu",
+      "createdAt": "2026-11-25T12:30:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-AS-402 자산 입고 통보",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.registerAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/assets",
+        "summary": "자산 등록"
+      },
+      "topP": 0.925,
+      "engineId": "kanana-decide",
+      "latencyMs": 444,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbt",
+      "createdAt": "2026-11-26T00:41:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.493,
+      "engineId": "jev",
+      "latencyMs": 213,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbs",
+      "createdAt": "2026-11-25T21:50:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.526,
+      "engineId": "jev",
+      "latencyMs": 264,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbr",
+      "createdAt": "2026-11-23T23:36:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.115,
+      "engineId": "jev",
+      "latencyMs": 172,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbq",
+      "createdAt": "2026-11-23T20:24:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.243,
+      "engineId": "jev",
+      "latencyMs": 300,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbp",
+      "createdAt": "2026-11-23T01:40:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.784,
+      "engineId": "jev",
+      "latencyMs": 207,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbo",
+      "createdAt": "2026-11-22T17:06:00Z",
+      "profileId": "voc",
+      "inputPreview": "연차 취소하고 싶어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.cancelLeave",
+        "serviceId": "hr-service",
+        "method": "DELETE",
+        "path": "/api/leaves/{leaveId}",
+        "summary": "휴가 취소"
+      },
+      "topP": 0.8,
+      "engineId": "jev",
+      "latencyMs": 256,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbn",
+      "createdAt": "2026-11-24T18:00:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.629,
+      "engineId": "jev",
+      "latencyMs": 479,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbm",
+      "createdAt": "2026-11-24T22:46:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.713,
+      "engineId": "jev",
+      "latencyMs": 240,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xbl",
+      "createdAt": "2026-11-22T12:00:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.761,
+      "engineId": "jev",
+      "latencyMs": 208,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbk",
+      "createdAt": "2026-11-25T13:50:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.159,
+      "engineId": "jev",
+      "latencyMs": 366,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbj",
+      "createdAt": "2026-11-23T05:07:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 자산 폐기 승인 2단계",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.disposeAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/disposals",
+        "summary": "자산 폐기 신청"
+      },
+      "topP": 0.951,
+      "engineId": "kanana-decide",
+      "latencyMs": 846,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbi",
+      "createdAt": "2026-11-23T01:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.79,
+      "engineId": "jev",
+      "latencyMs": 367,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbh",
+      "createdAt": "2026-11-24T12:17:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.778,
+      "engineId": "jev",
+      "latencyMs": 336,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbg",
+      "createdAt": "2026-11-24T14:30:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PY-220 지급 결과 통보",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.704,
+      "engineId": "kanana-decide",
+      "latencyMs": 481,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xbf",
+      "createdAt": "2026-11-25T01:00:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.779,
+      "engineId": "jev",
+      "latencyMs": 515,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbe",
+      "createdAt": "2026-11-22T17:14:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "이번 주 미결제 주문 목록 뽑아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.searchOrders",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders",
+        "summary": "주문 목록 조회"
+      },
+      "topP": 0.907,
+      "engineId": "jev",
+      "latencyMs": 301,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbd",
+      "createdAt": "2026-11-23T17:31:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.958,
+      "engineId": "jev",
+      "latencyMs": 397,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbc",
+      "createdAt": "2026-11-22T04:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.729,
+      "engineId": "jev",
+      "latencyMs": 319,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xbb",
+      "createdAt": "2026-11-24T12:00:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 결재선 합의자 최대 5명 제한",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.updateApprovalLine",
+        "serviceId": "approval-service",
+        "method": "PUT",
+        "path": "/api/approval-lines/{draftId}",
+        "summary": "결재선 변경"
+      },
+      "topP": 0.976,
+      "engineId": "kanana-decide",
+      "latencyMs": 793,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xba",
+      "createdAt": "2026-11-24T05:50:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지급 보류된 건 있어?",
+      "outcome": "handoff",
+      "top": {
+        "id": "settlement.searchPayouts",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/payouts",
+        "summary": "지급 내역 조회"
+      },
+      "topP": 0.494,
+      "engineId": "jev",
+      "latencyMs": 496,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb9",
+      "createdAt": "2026-11-21T23:09:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.242,
+      "engineId": "jev",
+      "latencyMs": 277,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb8",
+      "createdAt": "2026-11-25T06:34:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.239,
+      "engineId": "jev",
+      "latencyMs": 319,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb7",
+      "createdAt": "2026-11-25T09:04:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.866,
+      "engineId": "jev",
+      "latencyMs": 178,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb6",
+      "createdAt": "2026-11-25T05:48:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.87,
+      "engineId": "jev",
+      "latencyMs": 194,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb5",
+      "createdAt": "2026-11-22T04:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.783,
+      "engineId": "jev",
+      "latencyMs": 353,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xb4",
+      "createdAt": "2026-11-25T07:58:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.584,
+      "engineId": "jev",
+      "latencyMs": 366,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb3",
+      "createdAt": "2026-11-22T11:45:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.726,
+      "engineId": "jev",
+      "latencyMs": 452,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb2",
+      "createdAt": "2026-11-25T19:06:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.716,
+      "engineId": "jev",
+      "latencyMs": 363,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb1",
+      "createdAt": "2026-11-23T16:05:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.791,
+      "engineId": "jev",
+      "latencyMs": 398,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xb0",
+      "createdAt": "2026-11-25T12:30:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-AR-310 정산 확정 통보",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.issueInvoice",
+        "serviceId": "settlement-service",
+        "method": "POST",
+        "path": "/api/invoices",
+        "summary": "세금계산서 발행"
+      },
+      "topP": 0.714,
+      "engineId": "kanana-decide",
+      "latencyMs": 206,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xaz",
+      "createdAt": "2026-11-21T20:41:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.883,
+      "engineId": "jev",
+      "latencyMs": 271,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xay",
+      "createdAt": "2026-11-21T13:48:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.591,
+      "engineId": "jev",
+      "latencyMs": 488,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xax",
+      "createdAt": "2026-11-25T05:24:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.741,
+      "engineId": "jev",
+      "latencyMs": 259,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xaw",
+      "createdAt": "2026-11-25T08:06:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 반품 사유 코드 필수화",
+      "outcome": "auto",
+      "top": {
+        "id": "order.requestReturn",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/return",
+        "summary": "반품 신청"
+      },
+      "topP": 0.799,
+      "engineId": "kanana-decide",
+      "latencyMs": 430,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xav",
+      "createdAt": "2026-11-21T11:15:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.817,
+      "engineId": "jev",
+      "latencyMs": 288,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xau",
+      "createdAt": "2026-11-23T12:00:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.653,
+      "engineId": "jev",
+      "latencyMs": 449,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xat",
+      "createdAt": "2026-11-23T17:39:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.728,
+      "engineId": "jev",
+      "latencyMs": 374,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xas",
+      "createdAt": "2026-11-22T19:10:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.255,
+      "engineId": "jev",
+      "latencyMs": 406,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xar",
+      "createdAt": "2026-11-23T13:24:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 공통 로그 포맷 변경",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.435,
+      "engineId": "kanana-decide",
+      "latencyMs": 607,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xaq",
+      "createdAt": "2026-11-22T05:10:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.619,
+      "engineId": "jev",
+      "latencyMs": 202,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xap",
+      "createdAt": "2026-11-21T02:58:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.875,
+      "engineId": "jev",
+      "latencyMs": 179,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xao",
+      "createdAt": "2026-11-24T19:42:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.663,
+      "engineId": "jev",
+      "latencyMs": 321,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xan",
+      "createdAt": "2026-11-22T12:37:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.207,
+      "engineId": "jev",
+      "latencyMs": 316,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xam",
+      "createdAt": "2026-11-24T02:44:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.779,
+      "engineId": "jev",
+      "latencyMs": 409,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xal",
+      "createdAt": "2026-11-25T07:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.88,
+      "engineId": "jev",
+      "latencyMs": 290,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xak",
+      "createdAt": "2026-11-22T00:46:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.773,
+      "engineId": "jev",
+      "latencyMs": 483,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xaj",
+      "createdAt": "2026-11-23T15:26:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 결재선 합의자 최대 5명 제한",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.updateApprovalLine",
+        "serviceId": "approval-service",
+        "method": "PUT",
+        "path": "/api/approval-lines/{draftId}",
+        "summary": "결재선 변경"
+      },
+      "topP": 0.939,
+      "engineId": "kanana-decide",
+      "latencyMs": 600,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1xai",
+      "createdAt": "2026-11-21T13:24:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.953,
+      "engineId": "jev",
+      "latencyMs": 460,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xah",
+      "createdAt": "2026-11-24T03:38:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.903,
+      "engineId": "jev",
+      "latencyMs": 349,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xag",
+      "createdAt": "2026-11-23T20:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "회사 주차 등록 문의",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.444,
+      "engineId": "jev",
+      "latencyMs": 180,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xaf",
+      "createdAt": "2026-11-21T11:03:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.764,
+      "engineId": "jev",
+      "latencyMs": 464,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xae",
+      "createdAt": "2026-11-22T06:28:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "연차 쓰려고 결재 올리고 싶어",
+      "outcome": "handoff",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.487,
+      "engineId": "jev",
+      "latencyMs": 205,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xad",
+      "createdAt": "2026-11-23T12:14:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 공통 로그 포맷 변경",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.224,
+      "engineId": "kanana-decide",
+      "latencyMs": 622,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xac",
+      "createdAt": "2026-11-25T11:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.977,
+      "engineId": "jev",
+      "latencyMs": 438,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xab",
+      "createdAt": "2026-11-22T18:05:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "내가 결재할 문서 보여줘",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.936,
+      "engineId": "jev",
+      "latencyMs": 332,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xaa",
+      "createdAt": "2026-11-23T00:20:00Z",
+      "profileId": "voc",
+      "inputPreview": "결재 대기 문서가 안 보여요",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.895,
+      "engineId": "jev",
+      "latencyMs": 468,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa9",
+      "createdAt": "2026-11-21T13:15:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "나 연차 며칠 남았어?",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getLeaveBalance",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/leaves/balance",
+        "summary": "잔여 휴가 조회"
+      },
+      "topP": 0.655,
+      "engineId": "jev",
+      "latencyMs": 319,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa8",
+      "createdAt": "2026-11-22T23:10:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.842,
+      "engineId": "jev",
+      "latencyMs": 375,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa7",
+      "createdAt": "2026-11-21T11:45:00Z",
+      "profileId": "voc",
+      "inputPreview": "노트북 반납 어떻게 해요?",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.returnAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/rentals/{rentalId}/return",
+        "summary": "자산 반납"
+      },
+      "topP": 0.907,
+      "engineId": "jev",
+      "latencyMs": 405,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa6",
+      "createdAt": "2026-11-23T08:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.905,
+      "engineId": "jev",
+      "latencyMs": 424,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa5",
+      "createdAt": "2026-11-23T11:29:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.83,
+      "engineId": "jev",
+      "latencyMs": 484,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa4",
+      "createdAt": "2026-11-25T08:54:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "handoff",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.544,
+      "engineId": "jev",
+      "latencyMs": 504,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa3",
+      "createdAt": "2026-11-23T14:00:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 정산 다운로드 컬럼 추가",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.943,
+      "engineId": "kanana-decide",
+      "latencyMs": 889,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa2",
+      "createdAt": "2026-11-24T10:54:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.949,
+      "engineId": "jev",
+      "latencyMs": 391,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa1",
+      "createdAt": "2026-11-24T17:40:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "송장번호 확인해줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getDelivery",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/deliveries/{orderId}",
+        "summary": "배송 조회"
+      },
+      "topP": 0.712,
+      "engineId": "jev",
+      "latencyMs": 329,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1xa0",
+      "createdAt": "2026-11-22T00:30:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.17,
+      "engineId": "jev",
+      "latencyMs": 495,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9z",
+      "createdAt": "2026-11-21T02:08:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.391,
+      "engineId": "jev",
+      "latencyMs": 465,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9y",
+      "createdAt": "2026-11-24T09:18:00Z",
+      "profileId": "voc",
+      "inputPreview": "결재 대기 문서가 안 보여요",
+      "outcome": "handoff",
+      "top": {
+        "id": "approval.getPendingApprovals",
+        "serviceId": "approval-service",
+        "method": "GET",
+        "path": "/api/approvals/pending",
+        "summary": "결재 대기 목록"
+      },
+      "topP": 0.377,
+      "engineId": "jev",
+      "latencyMs": 187,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9x",
+      "createdAt": "2026-11-22T09:27:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "이번 주 미결제 주문 목록 뽑아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.searchOrders",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders",
+        "summary": "주문 목록 조회"
+      },
+      "topP": 0.936,
+      "engineId": "jev",
+      "latencyMs": 258,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9w",
+      "createdAt": "2026-11-22T16:10:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.755,
+      "engineId": "jev",
+      "latencyMs": 230,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1x9v",
+      "createdAt": "2026-11-20T00:58:00Z",
+      "profileId": "voc",
+      "inputPreview": "사내 식당 운영시간",
+      "outcome": "handoff",
+      "top": null,
+      "topP": 0.405,
+      "engineId": "jev",
+      "latencyMs": 340,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9u",
+      "createdAt": "2026-11-21T13:06:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 결재선 합의자 최대 5명 제한",
+      "outcome": "auto",
+      "top": {
+        "id": "approval.updateApprovalLine",
+        "serviceId": "approval-service",
+        "method": "PUT",
+        "path": "/api/approval-lines/{draftId}",
+        "summary": "결재선 변경"
+      },
+      "topP": 0.816,
+      "engineId": "kanana-decide",
+      "latencyMs": 621,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9t",
+      "createdAt": "2026-11-20T10:23:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.411,
+      "engineId": "jev",
+      "latencyMs": 205,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9s",
+      "createdAt": "2026-11-23T23:26:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.89,
+      "engineId": "jev",
+      "latencyMs": 267,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1x9r",
+      "createdAt": "2026-11-21T07:15:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "오늘 날씨 어때",
+      "outcome": "none",
+      "top": null,
+      "topP": 0.15,
+      "engineId": "jev",
+      "latencyMs": 232,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9q",
+      "createdAt": "2026-11-21T10:18:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.767,
+      "engineId": "jev",
+      "latencyMs": 287,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9p",
+      "createdAt": "2026-11-24T01:55:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 휴가 신청 잔여 연차 체크",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestLeave",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/leaves",
+        "summary": "휴가 신청"
+      },
+      "topP": 0.712,
+      "engineId": "kanana-decide",
+      "latencyMs": 401,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1x9o",
+      "createdAt": "2026-11-23T06:30:00Z",
+      "profileId": "voc",
+      "inputPreview": "퇴근 태그를 안 찍었어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "topP": 0.677,
+      "engineId": "jev",
+      "latencyMs": 335,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9n",
+      "createdAt": "2026-11-21T04:23:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.764,
+      "engineId": "jev",
+      "latencyMs": 308,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9m",
+      "createdAt": "2026-11-22T18:00:00Z",
+      "profileId": "voc",
+      "inputPreview": "휴대폰 번호 변경",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.updateContact",
+        "serviceId": "hr-service",
+        "method": "PUT",
+        "path": "/api/employees/{empNo}/contact",
+        "summary": "연락처 변경"
+      },
+      "topP": 0.859,
+      "engineId": "jev",
+      "latencyMs": 304,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1x9l",
+      "createdAt": "2026-11-24T23:21:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "품질팀 팀원 명단",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.getOrgMembers",
+        "serviceId": "hr-service",
+        "method": "GET",
+        "path": "/api/org/units/{unitId}/members",
+        "summary": "부서원 조회"
+      },
+      "topP": 0.705,
+      "engineId": "jev",
+      "latencyMs": 216,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9k",
+      "createdAt": "2026-11-23T12:14:00Z",
+      "profileId": "if-mapping",
+      "inputPreview": "IF-PO-201 구매주문 수신",
+      "outcome": "auto",
+      "top": {
+        "id": "order.createOrder",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/orders",
+        "summary": "주문 등록"
+      },
+      "topP": 0.728,
+      "engineId": "kanana-decide",
+      "latencyMs": 428,
+      "feedback": {
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rt-1x9j",
+      "createdAt": "2026-11-23T19:32:00Z",
+      "profileId": "cr-impact",
+      "inputPreview": "[CR] 자산 폐기 승인 2단계",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.disposeAsset",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/disposals",
+        "summary": "자산 폐기 신청"
+      },
+      "topP": 0.886,
+      "engineId": "kanana-decide",
+      "latencyMs": 561,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9i",
+      "createdAt": "2026-11-21T00:48:00Z",
+      "profileId": "voc",
+      "inputPreview": "연차 취소하고 싶어요",
+      "outcome": "auto",
+      "top": {
+        "id": "hr.cancelLeave",
+        "serviceId": "hr-service",
+        "method": "DELETE",
+        "path": "/api/leaves/{leaveId}",
+        "summary": "휴가 취소"
+      },
+      "topP": 0.834,
+      "engineId": "jev",
+      "latencyMs": 231,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9h",
+      "createdAt": "2026-11-24T22:05:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "지난달 정산 엑셀로 받아줘",
+      "outcome": "auto",
+      "top": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "topP": 0.815,
+      "engineId": "jev",
+      "latencyMs": 330,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9g",
+      "createdAt": "2026-11-20T23:22:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "서버 장부가 얼마야",
+      "outcome": "auto",
+      "top": {
+        "id": "asset.getDepreciation",
+        "serviceId": "asset-service",
+        "method": "GET",
+        "path": "/api/assets/{assetNo}/depreciation",
+        "summary": "감가상각 조회"
+      },
+      "topP": 0.607,
+      "engineId": "jev",
+      "latencyMs": 429,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9f",
+      "createdAt": "2026-11-22T18:06:00Z",
+      "profileId": "voc",
+      "inputPreview": "카드 결제 취소하고 싶어요",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "topP": 0.597,
+      "engineId": "jev",
+      "latencyMs": 388,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9e",
+      "createdAt": "2026-11-22T17:34:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 정보 중에 주소 좀 바꿔줘",
+      "outcome": "handoff",
+      "top": {
+        "id": "order.changeDeliveryAddress",
+        "serviceId": "order-service",
+        "method": "PUT",
+        "path": "/api/deliveries/{orderId}/address",
+        "summary": "배송지 변경"
+      },
+      "topP": 0.458,
+      "engineId": "jev",
+      "latencyMs": 516,
+      "feedback": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "rt-1x9d",
+      "createdAt": "2026-11-23T01:00:00Z",
+      "profileId": "agent-tools",
+      "inputPreview": "주문 ORD-****-0031 상태 알려줘",
+      "outcome": "auto",
+      "top": {
+        "id": "order.getOrder",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}",
+        "summary": "주문 조회"
+      },
+      "topP": 0.728,
+      "engineId": "jev",
+      "latencyMs": 287,
+      "feedback": {
+        "status": "none"
+      }
+    }
+  ],
+  "total": 12480,
+  "page": 0,
+  "size": 240
+}

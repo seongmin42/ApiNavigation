@@ -1,0 +1,1012 @@
+{
+  "items": [
+    {
+      "id": "run-142",
+      "provider": "jenkins",
+      "job": "specroute/order-service",
+      "buildNumber": 142,
+      "url": "https://jenkins.internal.example/job/specroute/job/order-service/142/",
+      "serviceId": "order-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 318,
+        "mrTitle": "부분 취소 및 환불 배송비 차감",
+        "sourceBranch": "feature/partial-cancel",
+        "commit": "8a4578ec",
+        "author": "dev-a"
+      },
+      "startedAt": "2026-11-27T21:30:00Z",
+      "durationMs": 70100,
+      "status": "awaiting-approval",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 1800,
+          "summary": "diff 7 files, +131 −26"
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 6400,
+          "summary": "영향 operation 3 / 12 (호출 경로 역추적)"
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "success",
+          "durationMs": 18600,
+          "summary": "LLM 3회 · 8,912 tokens · 캐시 적중 9"
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "success",
+          "durationMs": 41200,
+          "summary": "린트 통과 · 정확도 93.1→93.6% · 모호 쌍 변화 없음"
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "success",
+          "durationMs": 2100,
+          "summary": "검토 #319 등록"
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "waiting",
+          "durationMs": 0,
+          "summary": "승인 1/2 대기"
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "pending",
+          "durationMs": 0,
+          "summary": ""
+        }
+      ],
+      "affected": {
+        "files": [
+          "ClaimService.java",
+          "ClaimMapper.xml",
+          "RefundService.java",
+          "RefundMapper.xml",
+          "ReturnRequest.java"
+        ],
+        "operations": [
+          {
+            "id": "order.cancelOrder",
+            "serviceId": "order-service",
+            "method": "POST",
+            "path": "/api/claims/cancel",
+            "summary": "주문 취소"
+          },
+          {
+            "id": "order.requestRefund",
+            "serviceId": "order-service",
+            "method": "POST",
+            "path": "/api/claims/refund",
+            "summary": "환불 요청"
+          },
+          {
+            "id": "order.requestReturn",
+            "serviceId": "order-service",
+            "method": "POST",
+            "path": "/api/claims/return",
+            "summary": "반품 신청"
+          }
+        ]
+      },
+      "gate": {
+        "status": "passed",
+        "checks": [
+          {
+            "key": "spec-lint",
+            "label": "스펙 린트",
+            "status": "passed",
+            "details": [
+              "x-routing-hint 스키마 검증 3/3 통과",
+              "notFor 대상 operationId 존재 확인"
+            ]
+          },
+          {
+            "key": "regression",
+            "label": "평가셋 회귀",
+            "status": "passed",
+            "metric": {
+              "before": 0.931,
+              "after": 0.936,
+              "delta": 0.005,
+              "tolerance": -0.01,
+              "unit": "%"
+            },
+            "details": [
+              "agent-tools 평가셋 312건",
+              "오답 → 정답 3건, 정답 → 오답 1건"
+            ]
+          },
+          {
+            "key": "ambiguity",
+            "label": "모호성 증가",
+            "status": "passed",
+            "metric": {
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "tolerance": 0,
+              "unit": "쌍"
+            },
+            "details": [
+              "신규 모호 쌍 없음"
+            ]
+          }
+        ]
+      },
+      "specMr": {
+        "iid": 319,
+        "url": "https://git.internal.example/demo/order-service/-/merge_requests/319",
+        "status": "open",
+        "approvals": 1,
+        "required": 2
+      }
+    },
+    {
+      "id": "run-141",
+      "provider": "jenkins",
+      "job": "specroute/settlement-service",
+      "buildNumber": 141,
+      "url": "https://jenkins.internal.example/job/specroute/job/settlement-service/141/",
+      "serviceId": "settlement-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 77,
+        "mrTitle": "정산 다운로드 반품 차감액 컬럼",
+        "sourceBranch": "feature/stl-export-return",
+        "commit": "6e1d81dc",
+        "author": "dev-b"
+      },
+      "startedAt": "2026-11-27T02:30:00Z",
+      "durationMs": 57500,
+      "status": "failed",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 1500,
+          "summary": "diff 2 files, +47 −4"
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 5100,
+          "summary": "영향 operation 2 / 10"
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "success",
+          "durationMs": 12100,
+          "summary": "LLM 2회 · 5,640 tokens"
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "failed",
+          "durationMs": 38800,
+          "summary": "회귀 정확도 −3.3%p (허용 −1.0%p) · 모호 쌍 +1"
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": "게이트 실패로 생략"
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        }
+      ],
+      "affected": {
+        "files": [
+          "SettlementExportService.java",
+          "StlMapper.xml"
+        ],
+        "operations": [
+          {
+            "id": "settlement.exportSettlements",
+            "serviceId": "settlement-service",
+            "method": "GET",
+            "path": "/api/settlements/export",
+            "summary": "정산 내역 다운로드"
+          },
+          {
+            "id": "settlement.searchSettlements",
+            "serviceId": "settlement-service",
+            "method": "GET",
+            "path": "/api/settlements",
+            "summary": "정산 조회"
+          }
+        ]
+      },
+      "gate": {
+        "status": "failed",
+        "checks": [
+          {
+            "key": "spec-lint",
+            "label": "스펙 린트",
+            "status": "passed",
+            "details": [
+              "스키마 검증 2/2 통과"
+            ]
+          },
+          {
+            "key": "regression",
+            "label": "평가셋 회귀",
+            "status": "failed",
+            "metric": {
+              "before": 0.924,
+              "after": 0.891,
+              "delta": -0.033,
+              "tolerance": -0.01,
+              "unit": "%"
+            },
+            "details": [
+              "agent-tools 평가셋: \"정산 내역 받아줘\" 류 7건이 exportSettlements 로 쏠림",
+              "정답 searchSettlements → 오답 exportSettlements: 9건",
+              "정답 → 오답 9건, 오답 → 정답 2건"
+            ]
+          },
+          {
+            "key": "ambiguity",
+            "label": "모호성 증가",
+            "status": "failed",
+            "metric": {
+              "before": 5,
+              "after": 6,
+              "delta": 1,
+              "tolerance": 0,
+              "unit": "쌍"
+            },
+            "details": [
+              "신규: settlement.searchSettlements ↔ settlement.exportSettlements (overlap 0.64)",
+              "제안: exportSettlements 예시에 파일 형식 명시"
+            ]
+          }
+        ]
+      },
+      "specMr": null
+    },
+    {
+      "id": "run-140",
+      "provider": "jenkins",
+      "job": "specroute/asset-service",
+      "buildNumber": 140,
+      "url": "https://jenkins.internal.example/job/specroute/job/asset-service/140/",
+      "serviceId": "asset-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 52,
+        "mrTitle": "정기 실사 API 추가",
+        "sourceBranch": "feature/asset-audit",
+        "commit": "4b0aa90a",
+        "author": "dev-c"
+      },
+      "startedAt": "2026-11-26T07:30:00Z",
+      "durationMs": 47500,
+      "status": "success",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 1200,
+          "summary": "신규 엔드포인트 1"
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 4300,
+          "summary": "영향 operation 1 / 10"
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "success",
+          "durationMs": 7200,
+          "summary": "LLM 1회"
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "success",
+          "durationMs": 29800,
+          "summary": "통과"
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "success",
+          "durationMs": 1900,
+          "summary": "검토 #53 등록"
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "success",
+          "durationMs": 5400000,
+          "summary": "승인 2/2"
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "success",
+          "durationMs": 3100,
+          "summary": "카탈로그 반영 v1.7.0"
+        }
+      ],
+      "affected": {
+        "files": [
+          "AssetDisposalController.java",
+          "AuditService.java",
+          "AuditMapper.xml"
+        ],
+        "operations": [
+          {
+            "id": "asset.startAudit",
+            "serviceId": "asset-service",
+            "method": "POST",
+            "path": "/api/audits",
+            "summary": "자산 실사 시작"
+          }
+        ]
+      },
+      "gate": {
+        "status": "passed",
+        "checks": [
+          {
+            "key": "spec-lint",
+            "label": "스펙 린트",
+            "status": "passed",
+            "details": [
+              "통과"
+            ]
+          },
+          {
+            "key": "regression",
+            "label": "평가셋 회귀",
+            "status": "passed",
+            "metric": {
+              "before": 0.918,
+              "after": 0.92,
+              "delta": 0.002,
+              "tolerance": -0.01,
+              "unit": "%"
+            },
+            "details": [
+              "평가셋 312건"
+            ]
+          },
+          {
+            "key": "ambiguity",
+            "label": "모호성 증가",
+            "status": "passed",
+            "metric": {
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "tolerance": 0,
+              "unit": "쌍"
+            },
+            "details": [
+              "변화 없음"
+            ]
+          }
+        ]
+      },
+      "specMr": {
+        "iid": 53,
+        "url": "https://git.internal.example/demo/asset-service/-/merge_requests/53",
+        "status": "merged",
+        "approvals": 2,
+        "required": 2
+      }
+    },
+    {
+      "id": "run-139",
+      "provider": "jenkins",
+      "job": "specroute/settlement-service",
+      "buildNumber": 139,
+      "url": "https://jenkins.internal.example/job/specroute/job/settlement-service/139/",
+      "serviceId": "settlement-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 75,
+        "mrTitle": "정산 조정 사유 코드화",
+        "sourceBranch": "feature/adjust-reason",
+        "commit": "946ca93d",
+        "author": "dev-d"
+      },
+      "startedAt": "2026-11-25T12:30:00Z",
+      "durationMs": 29536,
+      "status": "success",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 2114,
+          "summary": ""
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 3900,
+          "summary": "영향 operation 1 / 10"
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "success",
+          "durationMs": 4496,
+          "summary": ""
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "success",
+          "durationMs": 8810,
+          "summary": ""
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "success",
+          "durationMs": 7086,
+          "summary": ""
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "success",
+          "durationMs": 3600000,
+          "summary": "승인 2/2 (설명은 반려 후 수동 수정)"
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "success",
+          "durationMs": 3130,
+          "summary": ""
+        }
+      ],
+      "affected": {
+        "files": [
+          "SettlementService.java"
+        ],
+        "operations": [
+          {
+            "id": "settlement.adjustSettlement",
+            "serviceId": "settlement-service",
+            "method": "POST",
+            "path": "/api/settlements/{stlId}/adjust",
+            "summary": "정산 조정"
+          }
+        ]
+      },
+      "gate": {
+        "status": "passed",
+        "checks": [
+          {
+            "key": "spec-lint",
+            "label": "스펙 린트",
+            "status": "passed",
+            "details": [
+              "통과"
+            ]
+          },
+          {
+            "key": "regression",
+            "label": "평가셋 회귀",
+            "status": "passed",
+            "metric": {
+              "before": 0.917,
+              "after": 0.918,
+              "delta": 0.001,
+              "tolerance": -0.01,
+              "unit": "%"
+            },
+            "details": []
+          },
+          {
+            "key": "ambiguity",
+            "label": "모호성 증가",
+            "status": "passed",
+            "metric": {
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "tolerance": 0,
+              "unit": "쌍"
+            },
+            "details": []
+          }
+        ]
+      },
+      "specMr": {
+        "iid": 76,
+        "url": "https://git.internal.example/demo/settlement-service/-/merge_requests/76",
+        "status": "merged",
+        "approvals": 2,
+        "required": 2
+      }
+    },
+    {
+      "id": "run-138",
+      "provider": "jenkins",
+      "job": "specroute/hr-service",
+      "buildNumber": 138,
+      "url": "https://jenkins.internal.example/job/specroute/job/hr-service/138/",
+      "serviceId": "hr-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 210,
+        "mrTitle": "로깅 라이브러리 버전 업",
+        "sourceBranch": "chore/logback",
+        "commit": "cfbe5f7f",
+        "author": "dev-a"
+      },
+      "startedAt": "2026-11-24T17:30:00Z",
+      "durationMs": 8951,
+      "status": "success",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 5851,
+          "summary": ""
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 3100,
+          "summary": "영향 operation 0 — 엔드포인트 코드 경로 변화 없음"
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": "재생성 대상 없음 (LLM 호출 0)"
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        }
+      ],
+      "affected": {
+        "files": [
+          "build.gradle"
+        ],
+        "operations": []
+      },
+      "gate": {
+        "status": "passed",
+        "checks": []
+      },
+      "specMr": null
+    },
+    {
+      "id": "run-137",
+      "provider": "jenkins",
+      "job": "specroute/approval-service",
+      "buildNumber": 137,
+      "url": "https://jenkins.internal.example/job/specroute/job/approval-service/137/",
+      "serviceId": "approval-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 94,
+        "mrTitle": "대결자 지정 기간 검증",
+        "sourceBranch": "feature/delegate-period",
+        "commit": "f5bb15dd",
+        "author": "dev-b"
+      },
+      "startedAt": "2026-11-23T22:30:00Z",
+      "durationMs": 21662,
+      "status": "failed",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 7077,
+          "summary": ""
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 5585,
+          "summary": ""
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "success",
+          "durationMs": 6900,
+          "summary": "LLM 1회"
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "failed",
+          "durationMs": 2100,
+          "summary": "스펙 린트 실패"
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "skipped",
+          "durationMs": 0,
+          "summary": ""
+        }
+      ],
+      "affected": {
+        "files": [
+          "ApprovalLineService.java",
+          "DelegateMapper.xml"
+        ],
+        "operations": [
+          {
+            "id": "approval.setDelegate",
+            "serviceId": "approval-service",
+            "method": "POST",
+            "path": "/api/approval-lines/delegate",
+            "summary": "대결자 지정"
+          }
+        ]
+      },
+      "gate": {
+        "status": "failed",
+        "checks": [
+          {
+            "key": "spec-lint",
+            "label": "스펙 린트",
+            "status": "failed",
+            "details": [
+              "notFor[0].operationId \"approval.delegateApproval\" 존재하지 않음",
+              "examples 항목 0건 (최소 1건)"
+            ]
+          },
+          {
+            "key": "regression",
+            "label": "평가셋 회귀",
+            "status": "warning",
+            "details": [
+              "린트 실패로 미실행"
+            ]
+          },
+          {
+            "key": "ambiguity",
+            "label": "모호성 증가",
+            "status": "warning",
+            "details": [
+              "미실행"
+            ]
+          }
+        ]
+      },
+      "specMr": null
+    },
+    {
+      "id": "run-136",
+      "provider": "jenkins",
+      "job": "specroute/order-service",
+      "buildNumber": 136,
+      "url": "https://jenkins.internal.example/job/specroute/job/order-service/136/",
+      "serviceId": "order-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 311,
+        "mrTitle": "주문 이력 조회 변경자 표시",
+        "sourceBranch": "feature/history-actor",
+        "commit": "9fec6283",
+        "author": "dev-c"
+      },
+      "startedAt": "2026-11-23T03:30:00Z",
+      "durationMs": 29370,
+      "status": "success",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 3699,
+          "summary": ""
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 3947,
+          "summary": ""
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "success",
+          "durationMs": 7442,
+          "summary": ""
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "success",
+          "durationMs": 7923,
+          "summary": ""
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "success",
+          "durationMs": 2124,
+          "summary": ""
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "success",
+          "durationMs": 4946,
+          "summary": ""
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "success",
+          "durationMs": 4235,
+          "summary": ""
+        }
+      ],
+      "affected": {
+        "files": [
+          "OrderService.java",
+          "OrderHistMapper.xml"
+        ],
+        "operations": [
+          {
+            "id": "order.getOrderHistory",
+            "serviceId": "order-service",
+            "method": "GET",
+            "path": "/api/orders/{orderId}/history",
+            "summary": "주문 이력 조회"
+          }
+        ]
+      },
+      "gate": {
+        "status": "passed",
+        "checks": [
+          {
+            "key": "spec-lint",
+            "label": "스펙 린트",
+            "status": "passed",
+            "details": []
+          },
+          {
+            "key": "regression",
+            "label": "평가셋 회귀",
+            "status": "passed",
+            "metric": {
+              "before": 0.914,
+              "after": 0.917,
+              "delta": 0.003,
+              "tolerance": -0.01,
+              "unit": "%"
+            },
+            "details": []
+          },
+          {
+            "key": "ambiguity",
+            "label": "모호성 증가",
+            "status": "passed",
+            "metric": {
+              "before": 6,
+              "after": 5,
+              "delta": -1,
+              "tolerance": 0,
+              "unit": "쌍"
+            },
+            "details": [
+              "해소: order.getOrder ↔ order.getOrderHistory"
+            ]
+          }
+        ]
+      },
+      "specMr": {
+        "iid": 312,
+        "url": "https://git.internal.example/demo/order-service/-/merge_requests/312",
+        "status": "merged",
+        "approvals": 2,
+        "required": 2
+      }
+    },
+    {
+      "id": "run-135",
+      "provider": "jenkins",
+      "job": "specroute/hr-service",
+      "buildNumber": 135,
+      "url": "https://jenkins.internal.example/job/specroute/job/hr-service/135/",
+      "serviceId": "hr-service",
+      "trigger": {
+        "type": "merge",
+        "mrIid": 205,
+        "mrTitle": "휴가 신청 시 결재 자동 생성",
+        "sourceBranch": "feature/leave-approval",
+        "commit": "5cf1d2ed",
+        "author": "dev-d"
+      },
+      "startedAt": "2026-11-22T08:30:00Z",
+      "durationMs": 28635,
+      "status": "success",
+      "stages": [
+        {
+          "key": "detect",
+          "label": "변경 감지",
+          "status": "success",
+          "durationMs": 7731,
+          "summary": ""
+        },
+        {
+          "key": "analyze",
+          "label": "영향 분석",
+          "status": "success",
+          "durationMs": 4407,
+          "summary": ""
+        },
+        {
+          "key": "regenerate",
+          "label": "설명 재생성",
+          "status": "success",
+          "durationMs": 3148,
+          "summary": ""
+        },
+        {
+          "key": "gate",
+          "label": "검증 게이트",
+          "status": "success",
+          "durationMs": 3485,
+          "summary": ""
+        },
+        {
+          "key": "spec-mr",
+          "label": "검토 요청",
+          "status": "success",
+          "durationMs": 4183,
+          "summary": ""
+        },
+        {
+          "key": "approve",
+          "label": "사람 승인",
+          "status": "success",
+          "durationMs": 6549,
+          "summary": ""
+        },
+        {
+          "key": "publish",
+          "label": "반영",
+          "status": "success",
+          "durationMs": 5681,
+          "summary": ""
+        }
+      ],
+      "affected": {
+        "files": [
+          "LeaveService.java",
+          "LeaveMapper.xml"
+        ],
+        "operations": [
+          {
+            "id": "hr.requestLeave",
+            "serviceId": "hr-service",
+            "method": "POST",
+            "path": "/api/leaves",
+            "summary": "휴가 신청"
+          }
+        ]
+      },
+      "gate": {
+        "status": "passed",
+        "checks": [
+          {
+            "key": "spec-lint",
+            "label": "스펙 린트",
+            "status": "passed",
+            "details": []
+          },
+          {
+            "key": "regression",
+            "label": "평가셋 회귀",
+            "status": "passed",
+            "metric": {
+              "before": 0.902,
+              "after": 0.914,
+              "delta": 0.012,
+              "tolerance": -0.01,
+              "unit": "%"
+            },
+            "details": [
+              "휴가 vs 결재 상신 오분류 감소"
+            ]
+          }
+        ]
+      },
+      "specMr": {
+        "iid": 206,
+        "url": "https://git.internal.example/demo/hr-service/-/merge_requests/206",
+        "status": "merged",
+        "approvals": 2,
+        "required": 2
+      }
+    }
+  ],
+  "total": 8,
+  "page": 0,
+  "size": 8
+}

@@ -1,0 +1,1066 @@
+{
+  "summary": {
+    "totalOperations": 53,
+    "cacheHits": 49,
+    "regenerated": 4,
+    "pending": 6,
+    "llmCalls30d": 37,
+    "llmTokens30d": 109150
+  },
+  "items": [
+    {
+      "id": "enr-1040",
+      "operation": {
+        "id": "order.cancelOrder",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/cancel",
+        "summary": "주문 취소"
+      },
+      "trigger": {
+        "type": "ci",
+        "pipelineRunId": "run-142",
+        "commit": "8a4578ec",
+        "mrIid": 318
+      },
+      "reason": "code-changed",
+      "changedFiles": [
+        {
+          "path": "src/main/java/com/example/order/service/ClaimService.java",
+          "additions": 42,
+          "deletions": 6
+        },
+        {
+          "path": "src/main/resources/mapper/order/ClaimMapper.xml",
+          "additions": 18,
+          "deletions": 2
+        }
+      ],
+      "codePath": {
+        "operationId": "order.cancelOrder",
+        "commit": "8a4578ec",
+        "sourceHash": "ceb4c2130dda",
+        "analyzedAt": "2026-11-26T12:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "ClaimController#cancelOrder",
+            "file": "src/main/java/com/example/order/web/ClaimController.java",
+            "line": 47,
+            "snippet": "@PostMapping(\"/api/claims/cancel\")\n@Operation(summary = \"주문 취소\")\npublic ResponseEntity<?> cancelOrder(...) {\n    return ResponseEntity.ok(claimService.cancelOrder(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "ClaimService#cancelOrder",
+            "file": "src/main/java/com/example/order/service/ClaimService.java",
+            "line": 85,
+            "snippet": "@Transactional\npublic CancelOrderResult cancelOrder(...) {\n    claimMapper.updateClaim(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "ClaimMapper#updateClaim",
+            "file": "src/main/java/com/example/order/mapper/ClaimMapper.java",
+            "line": 57,
+            "snippet": "int updateClaim(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "ClaimMapper.xml#updateClaim",
+            "file": "src/main/resources/mapper/order/ClaimMapper.xml",
+            "line": 109,
+            "snippet": "<update id=\"updateClaim\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "UPDATE TB_CLAIM",
+            "file": "src/main/resources/mapper/order/ClaimMapper.xml",
+            "line": 110,
+            "snippet": "UPDATE TB_CLAIM\n   SET STATUS_CD = #{statusCd},\n       UPD_ID = #{userId}, UPD_DT = SYSDATE\n WHERE ID = #{id}"
+          }
+        ],
+        "tables": [
+          "TB_CLAIM"
+        ]
+      },
+      "originalDescription": "",
+      "before": {
+        "purpose": "출고 전 주문을 전체 취소한다. 결제는 자동 승인 취소된다. 출고 후에는 반품(requestReturn)을 쓴다.",
+        "useWhen": [
+          "아직 출고되지 않은 주문을 없던 일로 할 때"
+        ],
+        "notFor": [
+          {
+            "operationId": "order.requestRefund",
+            "reason": "돈을 돌려받는 처리가 필요할 때 → 환불 요청(requestRefund) 사용"
+          }
+        ],
+        "examples": [
+          "어제 넣은 주문 취소해줘"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "b1251c59b29d",
+          "generatedAt": "2026-10-19T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "출고 전 주문을 전체 또는 품목 단위로 부분 취소한다. 결제는 취소 금액만큼 자동 승인 취소된다. 출고 후에는 반품(requestReturn)을 쓴다.",
+        "useWhen": [
+          "아직 출고되지 않은 주문을 없던 일로 할 때",
+          "주문 중 일부 품목만 취소할 때(부분 취소)"
+        ],
+        "examples": [
+          "어제 넣은 주문 취소해줘",
+          "주문한 것 중 키보드만 취소할게요"
+        ],
+        "notFor": [
+          {
+            "operationId": "order.requestRefund",
+            "reason": "돈을 돌려받는 처리가 필요할 때 → 환불 요청(requestRefund) 사용"
+          }
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "f6042c2e3277",
+          "generatedAt": "2026-11-27T19:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 3112,
+        "completionTokens": 405,
+        "latencyMs": 7438
+      },
+      "status": "pending",
+      "createdAt": "2026-11-27T19:30:00Z"
+    },
+    {
+      "id": "enr-1039",
+      "operation": {
+        "id": "order.requestRefund",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/refund",
+        "summary": "환불 요청"
+      },
+      "trigger": {
+        "type": "ci",
+        "pipelineRunId": "run-142",
+        "commit": "8a4578ec",
+        "mrIid": 318
+      },
+      "reason": "code-changed",
+      "changedFiles": [
+        {
+          "path": "src/main/java/com/example/order/service/RefundService.java",
+          "additions": 57,
+          "deletions": 12
+        },
+        {
+          "path": "src/main/resources/mapper/order/RefundMapper.xml",
+          "additions": 9,
+          "deletions": 3
+        }
+      ],
+      "codePath": {
+        "operationId": "order.requestRefund",
+        "commit": "8a4578ec",
+        "sourceHash": "a79d138f0f74",
+        "analyzedAt": "2026-11-25T21:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "ClaimController#requestRefund",
+            "file": "src/main/java/com/example/order/web/ClaimController.java",
+            "line": 48,
+            "snippet": "@PostMapping(\"/api/claims/refund\")\n@Operation(summary = \"환불 요청\")\npublic ResponseEntity<?> requestRefund(...) {\n    return ResponseEntity.ok(claimService.requestRefund(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "ClaimService#requestRefund",
+            "file": "src/main/java/com/example/order/service/ClaimService.java",
+            "line": 213,
+            "snippet": "@Transactional\npublic RequestRefundResult requestRefund(...) {\n    refundMapper.insertRefund(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "RefundMapper#insertRefund",
+            "file": "src/main/java/com/example/order/mapper/RefundMapper.java",
+            "line": 16,
+            "snippet": "int insertRefund(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "RefundMapper.xml#insertRefund",
+            "file": "src/main/resources/mapper/order/RefundMapper.xml",
+            "line": 31,
+            "snippet": "<insert id=\"insertRefund\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "INSERT TB_REFUND",
+            "file": "src/main/resources/mapper/order/RefundMapper.xml",
+            "line": 32,
+            "snippet": "INSERT INTO TB_REFUND (\n  ID, STATUS_CD, REG_ID, REG_DT\n) VALUES (\n  #{id}, #{statusCd}, #{userId}, SYSDATE\n)"
+          }
+        ],
+        "tables": [
+          "TB_REFUND"
+        ]
+      },
+      "originalDescription": "",
+      "before": {
+        "purpose": "반품 승인 또는 취소된 주문의 환불 금액을 산정하고 환불을 요청한다.",
+        "useWhen": [
+          "돈을 돌려받는 처리가 필요할 때"
+        ],
+        "notFor": [
+          {
+            "operationId": "order.cancelOrder",
+            "reason": "아직 출고되지 않은 주문을 없던 일로 할 때 → 주문 취소(cancelOrder) 사용"
+          }
+        ],
+        "examples": [
+          "반품 승인된 건 환불 언제 돼요?"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "9a6da14f2699",
+          "generatedAt": "2026-11-20T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "반품 승인 또는 취소된 주문의 환불 금액을 산정(반품 배송비 차감 포함)하고 환불을 요청한다. 결제 수단으로 환불되며 처리 예정일을 반환한다.",
+        "useWhen": [
+          "돈을 돌려받는 처리가 필요할 때",
+          "환불 금액이나 환불 예정일을 확인·요청할 때"
+        ],
+        "examples": [
+          "반품 승인된 건 환불 언제 돼요?",
+          "환불 금액에서 배송비 빠지나요?"
+        ],
+        "notFor": [
+          {
+            "operationId": "order.cancelOrder",
+            "reason": "아직 출고되지 않은 주문을 없던 일로 할 때 → 주문 취소(cancelOrder) 사용"
+          }
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "8e01938c96ac",
+          "generatedAt": "2026-11-27T14:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 2681,
+        "completionTokens": 345,
+        "latencyMs": 3350
+      },
+      "status": "pending",
+      "createdAt": "2026-11-27T14:30:00Z"
+    },
+    {
+      "id": "enr-1038",
+      "operation": {
+        "id": "order.requestReturn",
+        "serviceId": "order-service",
+        "method": "POST",
+        "path": "/api/claims/return",
+        "summary": "반품 신청"
+      },
+      "trigger": {
+        "type": "ci",
+        "pipelineRunId": "run-142",
+        "commit": "8a4578ec",
+        "mrIid": 318
+      },
+      "reason": "code-changed",
+      "changedFiles": [
+        {
+          "path": "src/main/java/com/example/order/web/ClaimController.java",
+          "additions": 8,
+          "deletions": 2
+        },
+        {
+          "path": "src/main/java/com/example/order/dto/ReturnRequest.java",
+          "additions": 6,
+          "deletions": 1
+        }
+      ],
+      "codePath": {
+        "operationId": "order.requestReturn",
+        "commit": "8a4578ec",
+        "sourceHash": "46d5479f446b",
+        "analyzedAt": "2026-11-27T06:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "ClaimController#requestReturn",
+            "file": "src/main/java/com/example/order/web/ClaimController.java",
+            "line": 148,
+            "snippet": "@PostMapping(\"/api/claims/return\")\n@Operation(summary = \"반품 신청\")\npublic ResponseEntity<?> requestReturn(...) {\n    return ResponseEntity.ok(claimService.requestReturn(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "ClaimService#requestReturn",
+            "file": "src/main/java/com/example/order/service/ClaimService.java",
+            "line": 103,
+            "snippet": "@Transactional\npublic RequestReturnResult requestReturn(...) {\n    claimMapper.insertClaim(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "ClaimMapper#insertClaim",
+            "file": "src/main/java/com/example/order/mapper/ClaimMapper.java",
+            "line": 50,
+            "snippet": "int insertClaim(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "ClaimMapper.xml#insertClaim",
+            "file": "src/main/resources/mapper/order/ClaimMapper.xml",
+            "line": 68,
+            "snippet": "<insert id=\"insertClaim\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "INSERT TB_CLAIM",
+            "file": "src/main/resources/mapper/order/ClaimMapper.xml",
+            "line": 69,
+            "snippet": "INSERT INTO TB_CLAIM (\n  ID, STATUS_CD, REG_ID, REG_DT\n) VALUES (\n  #{id}, #{statusCd}, #{userId}, SYSDATE\n)"
+          }
+        ],
+        "tables": [
+          "TB_CLAIM"
+        ]
+      },
+      "originalDescription": "반품",
+      "before": {
+        "purpose": "배송 완료된 주문의 반품을 신청한다. 반품 사유 코드와 회수지 정보가 필요하다.",
+        "useWhen": [
+          "이미 받은 상품을 돌려보낼 때"
+        ],
+        "notFor": [],
+        "examples": [
+          "받은 모니터 불량이라 반품하고 싶어요"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "f6ae11fee97a",
+          "generatedAt": "2026-10-22T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "배송 완료된 주문의 반품을 신청한다. 반품 사유 코드(필수)와 회수지 정보가 필요하다.",
+        "useWhen": [
+          "이미 받은 상품을 돌려보낼 때"
+        ],
+        "examples": [
+          "받은 모니터 불량이라 반품하고 싶어요"
+        ],
+        "notFor": [],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "eed9e07df2ab",
+          "generatedAt": "2026-11-27T09:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 2840,
+        "completionTokens": 232,
+        "latencyMs": 6274
+      },
+      "status": "pending",
+      "createdAt": "2026-11-27T09:30:00Z"
+    },
+    {
+      "id": "enr-1037",
+      "operation": {
+        "id": "settlement.exportSettlements",
+        "serviceId": "settlement-service",
+        "method": "GET",
+        "path": "/api/settlements/export",
+        "summary": "정산 내역 다운로드"
+      },
+      "trigger": {
+        "type": "ci",
+        "pipelineRunId": "run-141",
+        "commit": "6e1d81dc",
+        "mrIid": 77
+      },
+      "reason": "code-changed",
+      "changedFiles": [
+        {
+          "path": "src/main/java/com/example/settlement/service/SettlementExportService.java",
+          "additions": 33,
+          "deletions": 4
+        },
+        {
+          "path": "src/main/resources/mapper/settlement/StlMapper.xml",
+          "additions": 14,
+          "deletions": 0
+        }
+      ],
+      "codePath": {
+        "operationId": "settlement.exportSettlements",
+        "commit": "6e1d81dc",
+        "sourceHash": "a44f42e3f70d",
+        "analyzedAt": "2026-11-26T14:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "SettlementController#exportSettlements",
+            "file": "src/main/java/com/example/settlement/web/SettlementController.java",
+            "line": 155,
+            "snippet": "@GetMapping(\"/api/settlements/export\")\n@Operation(summary = \"정산 내역 다운로드\")\npublic ResponseEntity<?> exportSettlements(...) {\n    return ResponseEntity.ok(settlementService.exportSettlements(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "SettlementService#exportSettlements",
+            "file": "src/main/java/com/example/settlement/service/SettlementService.java",
+            "line": 195,
+            "snippet": "@Transactional(readOnly = true)\npublic ExportSettlementsResult exportSettlements(...) {\n    return stlMapper.selectStlList(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "StlMapper#selectStlList",
+            "file": "src/main/java/com/example/settlement/mapper/StlMapper.java",
+            "line": 24,
+            "snippet": "List<Map<String,Object>> selectStlList(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "StlMapper.xml#selectStlList",
+            "file": "src/main/resources/mapper/settlement/StlMapper.xml",
+            "line": 10,
+            "snippet": "<select id=\"selectStlList\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "SELECT TB_STL",
+            "file": "src/main/resources/mapper/settlement/StlMapper.xml",
+            "line": 11,
+            "snippet": "SELECT A.*\n  FROM TB_STL A\n WHERE A.ID = #{id}\n   AND A.DEL_YN = 'N'"
+          }
+        ],
+        "tables": [
+          "TB_STL"
+        ]
+      },
+      "originalDescription": "",
+      "before": {
+        "purpose": "조건에 맞는 정산 내역을 엑셀(xlsx)/CSV 파일로 생성해 다운로드 URL을 반환한다.",
+        "useWhen": [
+          "정산 내역을 파일로 받아야 할 때"
+        ],
+        "notFor": [
+          {
+            "operationId": "settlement.searchSettlements",
+            "reason": "정산 현황을 화면에서 확인할 때 → 정산 조회(searchSettlements) 사용"
+          }
+        ],
+        "examples": [
+          "지난달 정산 내역 엑셀로 받아줘"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "25ef3fd302b6",
+          "generatedAt": "2026-11-23T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "조건에 맞는 정산 내역을 엑셀(xlsx)/CSV 파일로 생성해 다운로드 URL을 반환한다. 반품 차감액 컬럼이 포함된다.",
+        "useWhen": [
+          "정산 내역을 파일(엑셀/CSV)로 받아야 할 때"
+        ],
+        "examples": [
+          "지난달 정산 내역 엑셀로 받아줘",
+          "정산 CSV 파일 내려받기"
+        ],
+        "notFor": [
+          {
+            "operationId": "settlement.searchSettlements",
+            "reason": "정산 현황을 화면에서 확인할 때 → 정산 조회(searchSettlements) 사용"
+          }
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "42116c00c94e",
+          "generatedAt": "2026-11-27T04:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 2587,
+        "completionTokens": 316,
+        "latencyMs": 4162
+      },
+      "status": "pending",
+      "createdAt": "2026-11-27T04:30:00Z"
+    },
+    {
+      "id": "enr-1036",
+      "operation": {
+        "id": "asset.startAudit",
+        "serviceId": "asset-service",
+        "method": "POST",
+        "path": "/api/audits",
+        "summary": "자산 실사 시작"
+      },
+      "trigger": {
+        "type": "ci",
+        "pipelineRunId": "run-140",
+        "commit": "4b0aa90a",
+        "mrIid": 52
+      },
+      "reason": "new-endpoint",
+      "changedFiles": [
+        {
+          "path": "src/main/java/com/example/asset/web/AssetDisposalController.java",
+          "additions": 24,
+          "deletions": 0
+        },
+        {
+          "path": "src/main/java/com/example/asset/service/AuditService.java",
+          "additions": 88,
+          "deletions": 0
+        },
+        {
+          "path": "src/main/resources/mapper/asset/AuditMapper.xml",
+          "additions": 31,
+          "deletions": 0
+        }
+      ],
+      "codePath": {
+        "operationId": "asset.startAudit",
+        "commit": "4b0aa90a",
+        "sourceHash": "7efa8d5f143c",
+        "analyzedAt": "2026-11-25T19:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "AssetDisposalController#startAudit",
+            "file": "src/main/java/com/example/asset/web/AssetDisposalController.java",
+            "line": 135,
+            "snippet": "@PostMapping(\"/api/audits\")\n@Operation(summary = \"자산 실사 시작\")\npublic ResponseEntity<?> startAudit(...) {\n    return ResponseEntity.ok(assetDisposalService.startAudit(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "AssetDisposalService#startAudit",
+            "file": "src/main/java/com/example/asset/service/AssetDisposalService.java",
+            "line": 125,
+            "snippet": "@Transactional\npublic StartAuditResult startAudit(...) {\n    auditMapper.insertAudit(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "AuditMapper#insertAudit",
+            "file": "src/main/java/com/example/asset/mapper/AuditMapper.java",
+            "line": 59,
+            "snippet": "int insertAudit(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "AuditMapper.xml#insertAudit",
+            "file": "src/main/resources/mapper/asset/AuditMapper.xml",
+            "line": 82,
+            "snippet": "<insert id=\"insertAudit\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "INSERT TB_AUDIT",
+            "file": "src/main/resources/mapper/asset/AuditMapper.xml",
+            "line": 83,
+            "snippet": "INSERT INTO TB_AUDIT (\n  ID, STATUS_CD, REG_ID, REG_DT\n) VALUES (\n  #{id}, #{statusCd}, #{userId}, SYSDATE\n)"
+          }
+        ],
+        "tables": [
+          "TB_AUDIT"
+        ]
+      },
+      "originalDescription": "",
+      "before": null,
+      "after": {
+        "purpose": "부서 단위 자산 정기 실사를 시작하고 실사 대상 목록을 생성한다. 실사 기간 중에는 해당 부서 자산의 위치 변경이 제한된다.",
+        "useWhen": [
+          "정기/수시 자산 실사를 시작할 때"
+        ],
+        "examples": [
+          "이번 분기 자산 실사 시작해줘"
+        ],
+        "notFor": [],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "bdcf0abddcf5",
+          "generatedAt": "2026-11-26T23:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 1669,
+        "completionTokens": 302,
+        "latencyMs": 4088
+      },
+      "status": "pending",
+      "createdAt": "2026-11-26T23:30:00Z"
+    },
+    {
+      "id": "enr-1035",
+      "operation": {
+        "id": "hr.requestAttendanceCorrection",
+        "serviceId": "hr-service",
+        "method": "POST",
+        "path": "/api/attendance/correction",
+        "summary": "근태 정정 요청"
+      },
+      "trigger": {
+        "type": "manual"
+      },
+      "reason": "low-quality",
+      "changedFiles": [],
+      "codePath": {
+        "operationId": "hr.requestAttendanceCorrection",
+        "commit": "43d5dd60",
+        "sourceHash": "4381fe8f1de1",
+        "analyzedAt": "2026-11-26T06:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "AttendanceController#requestAttendanceCorrection",
+            "file": "src/main/java/com/example/hr/web/AttendanceController.java",
+            "line": 60,
+            "snippet": "@PostMapping(\"/api/attendance/correction\")\n@Operation(summary = \"근태 정정 요청\")\npublic ResponseEntity<?> requestAttendanceCorrection(...) {\n    return ResponseEntity.ok(attendanceService.requestAttendanceCorrection(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "AttendanceService#requestAttendanceCorrection",
+            "file": "src/main/java/com/example/hr/service/AttendanceService.java",
+            "line": 141,
+            "snippet": "@Transactional\npublic RequestAttendanceCorrectionResult requestAttendanceCorrection(...) {\n    attendFixMapper.insertAttendFix(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "AttendFixMapper#insertAttendFix",
+            "file": "src/main/java/com/example/hr/mapper/AttendFixMapper.java",
+            "line": 35,
+            "snippet": "int insertAttendFix(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "AttendFixMapper.xml#insertAttendFix",
+            "file": "src/main/resources/mapper/hr/AttendFixMapper.xml",
+            "line": 106,
+            "snippet": "<insert id=\"insertAttendFix\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "INSERT TB_ATTEND_FIX",
+            "file": "src/main/resources/mapper/hr/AttendFixMapper.xml",
+            "line": 107,
+            "snippet": "INSERT INTO TB_ATTEND_FIX (\n  ID, STATUS_CD, REG_ID, REG_DT\n) VALUES (\n  #{id}, #{statusCd}, #{userId}, SYSDATE\n)"
+          }
+        ],
+        "tables": [
+          "TB_ATTEND_FIX"
+        ]
+      },
+      "originalDescription": "",
+      "before": {
+        "purpose": "누락되거나 잘못 찍힌 출퇴근 기록의 정정을 요청한다.",
+        "useWhen": [
+          "출근/퇴근 태그 누락을 고칠 때"
+        ],
+        "notFor": [],
+        "examples": [
+          "어제 퇴근 태그를 안 찍었어, 정정해줘"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "3bf7f9a36793",
+          "generatedAt": "2026-11-17T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "누락되거나 잘못 찍힌 출퇴근 태그 기록의 정정을 요청한다. 근거(사유)를 함께 받으며 팀장 확인 후 반영된다.",
+        "useWhen": [
+          "출근/퇴근 태그 누락이나 오기록을 고칠 때"
+        ],
+        "examples": [
+          "어제 퇴근 태그를 안 찍었어, 정정해줘"
+        ],
+        "notFor": [],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "4381fe8f1de1",
+          "generatedAt": "2026-11-26T18:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 1826,
+        "completionTokens": 338,
+        "latencyMs": 7357
+      },
+      "status": "pending",
+      "createdAt": "2026-11-26T18:30:00Z"
+    },
+    {
+      "id": "enr-1034",
+      "operation": {
+        "id": "approval.submitDraft",
+        "serviceId": "approval-service",
+        "method": "POST",
+        "path": "/api/drafts/{draftId}/submit",
+        "summary": "결재 상신"
+      },
+      "trigger": {
+        "type": "manual"
+      },
+      "reason": "manual",
+      "changedFiles": [],
+      "codePath": {
+        "operationId": "approval.submitDraft",
+        "commit": "4d5dddad",
+        "sourceHash": "0d8918692e04",
+        "analyzedAt": "2026-11-27T09:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "DraftController#submitDraft",
+            "file": "src/main/java/com/example/approval/web/DraftController.java",
+            "line": 72,
+            "snippet": "@PostMapping(\"/api/drafts/{draftId}/submit\")\n@Operation(summary = \"결재 상신\")\npublic ResponseEntity<?> submitDraft(...) {\n    return ResponseEntity.ok(draftService.submitDraft(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "DraftService#submitDraft",
+            "file": "src/main/java/com/example/approval/service/DraftService.java",
+            "line": 194,
+            "snippet": "@Transactional\npublic SubmitDraftResult submitDraft(...) {\n    draftMapper.updateDraft(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "DraftMapper#updateDraft",
+            "file": "src/main/java/com/example/approval/mapper/DraftMapper.java",
+            "line": 19,
+            "snippet": "int updateDraft(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "DraftMapper.xml#updateDraft",
+            "file": "src/main/resources/mapper/approval/DraftMapper.xml",
+            "line": 51,
+            "snippet": "<update id=\"updateDraft\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "UPDATE TB_DRAFT",
+            "file": "src/main/resources/mapper/approval/DraftMapper.xml",
+            "line": 52,
+            "snippet": "UPDATE TB_DRAFT\n   SET STATUS_CD = #{statusCd},\n       UPD_ID = #{userId}, UPD_DT = SYSDATE\n WHERE DRAFT_ID = #{draftId}"
+          }
+        ],
+        "tables": [
+          "TB_DRAFT"
+        ]
+      },
+      "originalDescription": "결재 요청",
+      "before": {
+        "purpose": "작성된 기안 문서를 결재선에 따라 상신한다. 휴가는 requestLeave 가 결재를 자동 생성하므로 여기서 다루지 않는다.",
+        "useWhen": [
+          "작성한 기안을 결재 올릴 때"
+        ],
+        "notFor": [
+          {
+            "operationId": "hr.requestLeave",
+            "reason": "휴가·연차·반차를 쓰려고 할 때 → 휴가 신청(requestLeave) 사용"
+          }
+        ],
+        "examples": [
+          "작성한 품의서 결재 올려줘"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "3289bb5c5e9b",
+          "generatedAt": "2026-11-02T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "작성된 기안 문서를 결재선에 따라 상신한다. 휴가는 requestLeave 가 결재를 자동 생성하므로 여기서 다루지 않는다.",
+        "useWhen": [
+          "작성한 기안을 결재 올릴 때"
+        ],
+        "examples": [
+          "작성한 품의서 결재 올려줘"
+        ],
+        "notFor": [
+          {
+            "operationId": "hr.requestLeave",
+            "reason": "휴가·연차·반차를 쓰려고 할 때 → 휴가 신청(requestLeave) 사용"
+          }
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "0d8918692e04",
+          "generatedAt": "2026-11-26T13:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 1999,
+        "completionTokens": 184,
+        "latencyMs": 6252
+      },
+      "status": "approved",
+      "createdAt": "2026-11-26T13:30:00Z",
+      "reviewedBy": "명세담당 B"
+    },
+    {
+      "id": "enr-1033",
+      "operation": {
+        "id": "order.getOrderHistory",
+        "serviceId": "order-service",
+        "method": "GET",
+        "path": "/api/orders/{orderId}/history",
+        "summary": "주문 이력 조회"
+      },
+      "trigger": {
+        "type": "manual"
+      },
+      "reason": "manual",
+      "changedFiles": [],
+      "codePath": {
+        "operationId": "order.getOrderHistory",
+        "commit": "705b9c1d",
+        "sourceHash": "f7142d956a2b",
+        "analyzedAt": "2026-11-26T17:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "OrderController#getOrderHistory",
+            "file": "src/main/java/com/example/order/web/OrderController.java",
+            "line": 178,
+            "snippet": "@GetMapping(\"/api/orders/{orderId}/history\")\n@Operation(summary = \"주문 이력 조회\")\npublic ResponseEntity<?> getOrderHistory(...) {\n    return ResponseEntity.ok(orderService.getOrderHistory(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "OrderService#getOrderHistory",
+            "file": "src/main/java/com/example/order/service/OrderService.java",
+            "line": 186,
+            "snippet": "@Transactional(readOnly = true)\npublic GetOrderHistoryResult getOrderHistory(...) {\n    return orderHistMapper.selectOrderHist(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "OrderHistMapper#selectOrderHist",
+            "file": "src/main/java/com/example/order/mapper/OrderHistMapper.java",
+            "line": 17,
+            "snippet": "List<Map<String,Object>> selectOrderHist(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "OrderHistMapper.xml#selectOrderHist",
+            "file": "src/main/resources/mapper/order/OrderHistMapper.xml",
+            "line": 128,
+            "snippet": "<select id=\"selectOrderHist\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "SELECT TB_ORDER_HIST",
+            "file": "src/main/resources/mapper/order/OrderHistMapper.xml",
+            "line": 129,
+            "snippet": "SELECT A.*\n  FROM TB_ORDER_HIST A\n WHERE A.ORDER_ID = #{orderId}\n   AND A.DEL_YN = 'N'"
+          }
+        ],
+        "tables": [
+          "TB_ORDER_HIST"
+        ]
+      },
+      "originalDescription": "",
+      "before": {
+        "purpose": "주문의 상태 변경 이력(접수→결제→출고→완료)과 변경자, 변경 시각을 시간순으로 조회한다.",
+        "useWhen": [
+          "언제 누가 상태를 바꿨는지 이력이 필요할 때"
+        ],
+        "notFor": [
+          {
+            "operationId": "order.getOrder",
+            "reason": "주문번호가 주어지고 그 주문의 현재 상태를 알고 싶을 때 → 주문 조회(getOrder) 사용"
+          }
+        ],
+        "examples": [
+          "이 주문 언제 출고 처리됐는지 이력 확인해줘"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "57f248088eef",
+          "generatedAt": "2026-11-25T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "주문의 상태 변경 이력(접수→결제→출고→완료)과 변경자, 변경 시각을 시간순으로 조회한다.",
+        "useWhen": [
+          "언제 누가 상태를 바꿨는지 이력이 필요할 때"
+        ],
+        "examples": [
+          "이 주문 언제 출고 처리됐는지 이력 확인해줘"
+        ],
+        "notFor": [
+          {
+            "operationId": "order.getOrder",
+            "reason": "주문번호가 주어지고 그 주문의 현재 상태를 알고 싶을 때 → 주문 조회(getOrder) 사용"
+          }
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "f7142d956a2b",
+          "generatedAt": "2026-11-26T08:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 1823,
+        "completionTokens": 404,
+        "latencyMs": 3274
+      },
+      "status": "approved",
+      "createdAt": "2026-11-26T08:30:00Z",
+      "reviewedBy": "명세담당 A"
+    },
+    {
+      "id": "enr-1032",
+      "operation": {
+        "id": "settlement.adjustSettlement",
+        "serviceId": "settlement-service",
+        "method": "POST",
+        "path": "/api/settlements/{stlId}/adjust",
+        "summary": "정산 조정"
+      },
+      "trigger": {
+        "type": "ci",
+        "pipelineRunId": "run-139",
+        "commit": "946ca93d",
+        "mrIid": 75
+      },
+      "reason": "code-changed",
+      "changedFiles": [
+        {
+          "path": "src/main/java/com/example/settlement/service/SettlementService.java",
+          "additions": 12,
+          "deletions": 9
+        }
+      ],
+      "codePath": {
+        "operationId": "settlement.adjustSettlement",
+        "commit": "946ca93d",
+        "sourceHash": "65a9688a8d1e",
+        "analyzedAt": "2026-11-26T14:30:00Z",
+        "nodes": [
+          {
+            "layer": "controller",
+            "symbol": "SettlementController#adjustSettlement",
+            "file": "src/main/java/com/example/settlement/web/SettlementController.java",
+            "line": 104,
+            "snippet": "@PostMapping(\"/api/settlements/{stlId}/adjust\")\n@Operation(summary = \"정산 조정\")\npublic ResponseEntity<?> adjustSettlement(...) {\n    return ResponseEntity.ok(settlementService.adjustSettlement(...));\n}"
+          },
+          {
+            "layer": "service",
+            "symbol": "SettlementService#adjustSettlement",
+            "file": "src/main/java/com/example/settlement/service/SettlementService.java",
+            "line": 99,
+            "snippet": "@Transactional\npublic AdjustSettlementResult adjustSettlement(...) {\n    stlAdjMapper.updateStlAdj(param);\n}"
+          },
+          {
+            "layer": "repository",
+            "symbol": "StlAdjMapper#updateStlAdj",
+            "file": "src/main/java/com/example/settlement/mapper/StlAdjMapper.java",
+            "line": 18,
+            "snippet": "int updateStlAdj(Map<String,Object> param);"
+          },
+          {
+            "layer": "mapper",
+            "symbol": "StlAdjMapper.xml#updateStlAdj",
+            "file": "src/main/resources/mapper/settlement/StlAdjMapper.xml",
+            "line": 110,
+            "snippet": "<update id=\"updateStlAdj\" parameterType=\"map\">"
+          },
+          {
+            "layer": "sql",
+            "symbol": "UPDATE TB_STL_ADJ",
+            "file": "src/main/resources/mapper/settlement/StlAdjMapper.xml",
+            "line": 111,
+            "snippet": "UPDATE TB_STL_ADJ\n   SET STATUS_CD = #{statusCd},\n       UPD_ID = #{userId}, UPD_DT = SYSDATE\n WHERE STL_ID = #{stlId}"
+          }
+        ],
+        "tables": [
+          "TB_STL_ADJ"
+        ]
+      },
+      "originalDescription": "",
+      "before": {
+        "purpose": "확정 전 정산 건의 금액을 사유와 함께 가감 조정한다. 조정 이력이 남는다.",
+        "useWhen": [
+          "정산 금액에 차액/오류가 있어 고칠 때"
+        ],
+        "notFor": [],
+        "examples": [
+          "정산 금액 3만원 차이 나는데 조정해줘"
+        ],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "e98c4a66c4a2",
+          "generatedAt": "2026-11-20T00:30:00Z"
+        }
+      },
+      "after": {
+        "purpose": "정산 건의 금액을 조정한다.",
+        "useWhen": [
+          "정산 금액을 바꿀 때"
+        ],
+        "examples": [
+          "정산 금액 조정해줘"
+        ],
+        "notFor": [],
+        "generatedBy": {
+          "model": "llm-internal-32b",
+          "promptVersion": "hint-v3",
+          "sourceHash": "77e20c98638e",
+          "generatedAt": "2026-11-26T03:30:00Z"
+        }
+      },
+      "llm": {
+        "model": "llm-internal-32b",
+        "endpoint": "http://llm.internal:8000/v1",
+        "promptTokens": 1507,
+        "completionTokens": 380,
+        "latencyMs": 5388
+      },
+      "status": "rejected",
+      "createdAt": "2026-11-26T03:30:00Z",
+      "reviewedBy": "명세담당 B"
+    }
+  ]
+}

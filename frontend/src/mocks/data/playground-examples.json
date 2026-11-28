@@ -1,0 +1,62 @@
+[
+  {
+    "profileId": "agent-tools",
+    "title": "복수 도구 필요",
+    "input": "지난달 정산 내역을 엑셀로 받아서, 지급 보류된 건이 있는지도 같이 확인해줘"
+  },
+  {
+    "profileId": "agent-tools",
+    "title": "단일 도구",
+    "input": "주문한 거 언제 도착해? 송장번호 알려줘"
+  },
+  {
+    "profileId": "agent-tools",
+    "title": "서비스 2곳에 걸친 요청",
+    "input": "다음 주 출장 가는 동안 대결자 지정해 주고, 출장용 노트북도 빌려줘"
+  },
+  {
+    "profileId": "agent-tools",
+    "title": "해당 없음",
+    "input": "오늘 점심 메뉴 추천해줘"
+  },
+  {
+    "profileId": "cr-impact",
+    "title": "CR-2026-041",
+    "input": "[CR-2026-041] 반품 신청 시 반품 사유 코드를 필수값으로 변경. 환불 요청 금액 산정 시 반품 배송비 차감 로직 추가. 정산 내역 다운로드 엑셀에 반품 차감액 컬럼 추가."
+  },
+  {
+    "profileId": "cr-impact",
+    "title": "CR-2026-052",
+    "input": "[CR-2026-052] 휴가 신청 시 잔여 연차 부족하면 신청 불가 처리. 잔여 휴가 조회 화면에 이월 연차 별도 표기."
+  },
+  {
+    "profileId": "if-mapping",
+    "title": "IF-PO-201 구매주문 수신",
+    "input": "외부 전문 IF-PO-201 (구매주문 수신). 필드: PO_NO(구매주문번호), VENDOR_CD(거래처코드), DLV_ADDR(배송지), ITEM_LIST(품목·수량). 수신 시 우리 측에 신규 주문 생성 필요."
+  },
+  {
+    "profileId": "if-mapping",
+    "title": "IF-AR-310 정산 확정 통보",
+    "input": "외부 전문 IF-AR-310 (월 정산 확정 통보). 필드: STL_YM(정산월), VENDOR_CD, AMT. 수신 후 확정된 정산 건 세금계산서 발행 요청."
+  },
+  {
+    "profileId": "voc",
+    "title": "반납 문의",
+    "input": "빌린 노트북 반납은 어떻게 해요? 회신은 010-1234-5678 로 부탁드려요"
+  },
+  {
+    "profileId": "voc",
+    "title": "해당 없음 (주차)",
+    "input": "회사 주차 등록은 어떻게 하나요?"
+  },
+  {
+    "profileId": "voc",
+    "title": "구분 모호 (결제 취소)",
+    "input": "카드 결제 취소하고 싶어요"
+  },
+  {
+    "profileId": "voc",
+    "title": "임계값 미달 (휴가 vs 결재)",
+    "input": "다음 주 금요일 연차 쓰려고 하는데 결재 올리고 싶어"
+  }
+]

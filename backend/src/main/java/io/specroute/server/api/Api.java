@@ -1,0 +1,161 @@
+package io.specroute.server.api;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * REST 응답·요청 본문. 필드 이름은 frontend/src/api/types.ts 와 1:1 로 맞춘다.
+ * (TS 의 extends 관계는 필드를 펼쳐서 표현한다.)
+ */
+public final class Api {
+
+  private Api() {}
+
+  public record OperationRef(String id, String serviceId, String method, String path, String summary) {}
+
+  // ── 연결 서비스 (DB 등록) ──
+  public record SyncStatus(String version, String deployedCommit, String syncedAt, int operations, int hinted, String error) {}
+
+  public record ServiceRecord(String id, String key, String displayName, String baseUrl, String specUrl, SpecAuth specAuth,
+      String createdAt, String updatedAt, SyncStatus status, AnalysisStatus analysis) {}
+
+  /** 명세 URL 인증 — 값은 노출하지 않고, 서버에 환경변수가 있는지만 알린다. */
+  public record SpecAuth(String header, String prefix, String env, boolean envPresent) {}
+
+  /** CI 코드 분석 보고서 상태. commitMismatch = 명세의 배포 커밋과 분석 커밋이 다름 (R6). */
+  public record AnalysisStatus(String commit, String branch, String repoUrl, String analyzer, String analyzedAt, String receivedAt,
+      int operations, int matched, List<String> unmatched, boolean commitMismatch) {}
+
+  public record SpecPreviewRequest(String specUrl, String specAuthHeader, String specAuthPrefix, String specAuthEnv) {}
+
+  /** 저장하지 않고 읽어 본 명세 요약. */
+  public record SpecPreview(String specUrl, String openapi, String title, String version, int operations, List<String> tags,
+      String deployedCommit, String suggestedBaseUrl) {}
+
+  // ── 카탈로그 ──
+  public record SpecInfo(String source, String url, String version, String hash, String lastSyncedAt, String deployedCommit) {}
+
+  public record RepoInfo(String url, String branch, String framework) {}
+
+  public record Counts(int tags, int domainTags, int operations, int enriched, int pendingReview) {}
+
+  public record TagNode(String id, String name, String kind, String description, List<String> operationIds) {}
+
+  public record CatalogService(String id, String key, String displayName, String baseUrl, SpecInfo spec, RepoInfo repo,
+      Counts counts, int avgQuality, int avgQualityBefore, List<TagNode> tags, List<TagNode> domainTags) {}
+
+  public record OperationSummary(String id, String serviceId, String operationId, String method, String path, String summary,
+      String tagId, String domainTagId, int quality, int qualityBefore, String hintStatus, int confusableCount) {}
+
+  public record CatalogResponse(List<CatalogService> services, List<OperationSummary> operations) {}
+
+  public record NotFor(String operationId, String reason) {}
+
+  public record GeneratedBy(String model, String promptVersion, String sourceHash, String generatedAt) {}
+
+  public record RoutingHint(String purpose, List<String> useWhen, List<NotFor> notFor, List<String> examples, GeneratedBy generatedBy) {}
+
+  public record QualityFactor(String key, String label, int score, double weight, String note) {}
+
+  public record ConfusableRef(String pairId, OperationRef other, double overlap, int occurrences) {}
+
+  public record CodeNode(String layer, String symbol, String file, int line, String snippet) {}
+
+  public record CodePath(String operationId, String commit, String sourceHash, String analyzedAt, List<CodeNode> nodes, List<String> tables) {}
+
+  public record ParameterBrief(String name, String in, String type, boolean required, String description) {}
+
+  public record OperationDetail(String id, String serviceId, String operationId, String method, String path, String summary,
+      String tagId, String domainTagId, int quality, int qualityBefore, String hintStatus, int confusableCount,
+      String description, RoutingHint routingHint, String hintSource, List<QualityFactor> qualityFactors,
+      List<ConfusableRef> confusables, CodePath codePath, List<ParameterBrief> parameters) {}
+
+  public record ConfusablePair(String id, OperationRef a, OperationRef b, double overlap, int occurrences, String lastSeenAt,
+      String status, String suggestion, List<String> examples) {}
+
+  // ── 명세 보강 ──
+  public record Trigger(String type, String pipelineRunId, String commit, Integer mrIid) {}
+
+  public record ChangedFile(String path, int additions, int deletions) {}
+
+  public record LlmMeta(String model, String endpoint, int promptTokens, int completionTokens, long latencyMs) {}
+
+  public record EnrichmentProposal(String id, OperationRef operation, Trigger trigger, String reason, List<ChangedFile> changedFiles,
+      CodePath codePath, String originalDescription, RoutingHint before, RoutingHint after, LlmMeta llm, String status,
+      String createdAt, String reviewedBy) {
+
+    public EnrichmentProposal reviewed(String newStatus, RoutingHint newAfter, String reviewer) {
+      return new EnrichmentProposal(id, operation, trigger, reason, changedFiles, codePath, originalDescription, before,
+          newAfter, llm, newStatus, createdAt, reviewer);
+    }
+  }
+
+  public record EnrichmentSummary(int totalOperations, int cacheHits, int regenerated, int pending, int llmCalls30d, long llmTokens30d) {}
+
+  public record EnrichmentListResponse(EnrichmentSummary summary, List<EnrichmentProposal> items) {}
+
+  public record EnrichmentRunRequest(String serviceId, List<String> operationIds, Boolean force, String llmId) {}
+
+  // ── 보강 LLM ──
+  /** LlmDef + 키 환경변수가 이 서버에 있는지(값은 내보내지 않는다). */
+  public record LlmProvider(String id, String name, String vendor, String baseUrl, String model, String apiKeyEnv, String network,
+      double temperature, int maxTokens, int parallelism, boolean structuredOutput, String note, boolean keyPresent, String createdAt,
+      String updatedAt) {}
+
+  /** memoCalls/memoCacheHits: 긴 메서드 요약 메모를 새로 만든 수 / 캐시에서 재사용한 수. */
+  public record EnrichmentRunResult(int requested, int cacheHits, int generated, List<String> failed, String model, boolean sentExternally,
+      int memoCalls, int memoCacheHits) {}
+
+  public record ReviewRequest(Map<String, Object> after) {}
+
+  // ── 프로파일 ──
+  public record ProfileAction(String type, String label, String on, Map<String, String> config) {}
+
+  public record Scope(List<String> serviceIds, String tagMode) {}
+
+  public record Questions(String tag, String operation) {}
+
+  public record Thresholds(double tag, double operation, double ambiguityGap) {}
+
+  public record FewShot(boolean enabled, int count) {}
+
+  public record ProfileStats(int requests7d, double autoRate, double handoffRate, double accuracy, int p50LatencyMs) {}
+
+  public record Profile(String id, String name, String useCase, String description, String inputType, Scope scope, Questions questions,
+      String selection, int maxSelections, Thresholds thresholds, String engineId, boolean masking,
+      FewShot fewShot, List<ProfileAction> actions, String status, ProfileStats stats, String createdAt, String updatedAt) {
+
+    public Profile withStats(ProfileStats s) {
+      return new Profile(id, name, useCase, description, inputType, scope, questions, selection, maxSelections, thresholds,
+          engineId, masking, fewShot, actions, status, s, createdAt, updatedAt);
+    }
+  }
+
+  public record PlaygroundExample(String profileId, String title, String input) {}
+
+  // ── 라우팅 ──
+  public record RouteRequest(String profileId, String input, String engineId, Map<String, Object> options) {}
+
+  public record StageCandidate(String id, String label, String sublabel, double p, boolean selected) {}
+
+  public record NoneP(double p, boolean selected) {}
+
+  public record StageResult(String stage, String question, String selection, double threshold, List<StageCandidate> candidates,
+      NoneP none, long latencyMs) {}
+
+  public record EngineCall(String stage, String engineId, Object request, Object response) {}
+
+  public record MaskedField(String rule, int count) {}
+
+  public record InputInfo(String raw, String masked, List<MaskedField> maskedFields) {}
+
+  public record Decision(String outcome, String reason, List<OperationRef> selected) {}
+
+  public record Ambiguity(String a, String b, double gap) {}
+
+  public record ActionResult(String type, String label, String status, String detail) {}
+
+  public record RouteResult(String id, String profileId, String engineId, String createdAt, InputInfo input, boolean sentExternally,
+      List<StageResult> stages, Decision decision, Ambiguity ambiguity, long latencyMs, List<EngineCall> engineCalls,
+      List<ActionResult> actions) {}
+}

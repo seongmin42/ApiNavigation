@@ -1,0 +1,53 @@
+[
+  {
+    "id": "vllm-gpt-oss",
+    "name": "gpt-oss-120b",
+    "vendor": "사내 vLLM",
+    "baseUrl": "http://llm-gpu-01.internal:8000/v1",
+    "model": "gpt-oss-120b",
+    "apiKeyEnv": null,
+    "network": "internal",
+    "temperature": 0.2,
+    "maxTokens": 4096,
+    "parallelism": 8,
+    "structuredOutput": true,
+    "note": "추론 모델 — reasoning 토큰을 감안해 max tokens 를 넉넉히",
+    "keyPresent": true,
+    "createdAt": "2026-10-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z"
+  },
+  {
+    "id": "vllm-glm",
+    "name": "GLM-4.6 (AWQ)",
+    "vendor": "사내 vLLM",
+    "baseUrl": "http://llm-gpu-02.internal:8000/v1",
+    "model": "glm-4.6-awq",
+    "apiKeyEnv": null,
+    "network": "internal",
+    "temperature": 0.2,
+    "maxTokens": 4096,
+    "parallelism": 8,
+    "structuredOutput": true,
+    "note": null,
+    "keyPresent": true,
+    "createdAt": "2026-10-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z"
+  },
+  {
+    "id": "vllm-qwen3",
+    "name": "Qwen3",
+    "vendor": "사내 vLLM",
+    "baseUrl": "http://llm-gpu-03.internal:8000/v1",
+    "model": "qwen3",
+    "apiKeyEnv": null,
+    "network": "internal",
+    "temperature": 0.2,
+    "maxTokens": 2048,
+    "parallelism": 8,
+    "structuredOutput": true,
+    "note": "평가 중",
+    "keyPresent": true,
+    "createdAt": "2026-10-01T00:00:00Z",
+    "updatedAt": "2026-10-01T00:00:00Z"
+  }
+]

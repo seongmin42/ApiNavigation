@@ -1,0 +1,180 @@
+[
+  {
+    "id": "pair-1",
+    "a": {
+      "id": "order.cancelOrder",
+      "serviceId": "order-service",
+      "method": "POST",
+      "path": "/api/claims/cancel",
+      "summary": "주문 취소"
+    },
+    "b": {
+      "id": "order.requestRefund",
+      "serviceId": "order-service",
+      "method": "POST",
+      "path": "/api/claims/refund",
+      "summary": "환불 요청"
+    },
+    "overlap": 0.82,
+    "occurrences": 37,
+    "lastSeenAt": "2026-11-24T07:30:00Z",
+    "status": "open",
+    "suggestion": "\"결제 취소\" 표현이 양쪽에 매칭됨. cancelOrder 의 notFor 에 \"결제만 되돌리는 요청 → requestRefund\" 를 추가하고, 출고 여부를 판단 기준으로 명시하세요.",
+    "examples": [
+      "카드 결제 취소하고 싶어요",
+      "결제한 거 취소하면 돈 언제 들어와요?"
+    ]
+  },
+  {
+    "id": "pair-2",
+    "a": {
+      "id": "order.updateOrder",
+      "serviceId": "order-service",
+      "method": "PUT",
+      "path": "/api/orders/{orderId}",
+      "summary": "주문 수정"
+    },
+    "b": {
+      "id": "order.changeDeliveryAddress",
+      "serviceId": "order-service",
+      "method": "PUT",
+      "path": "/api/deliveries/{orderId}/address",
+      "summary": "배송지 변경"
+    },
+    "overlap": 0.76,
+    "occurrences": 24,
+    "lastSeenAt": "2026-11-26T10:30:00Z",
+    "status": "open",
+    "suggestion": "updateOrder 설명에 \"배송지 제외\"를 명시하고 예시 입력을 수량/요청사항 중심으로 바꾸세요.",
+    "examples": [
+      "주문 정보 중에 주소 좀 바꿔줘",
+      "주문 수정해서 받는 곳 바꿔야 해"
+    ]
+  },
+  {
+    "id": "pair-3",
+    "a": {
+      "id": "hr.requestLeave",
+      "serviceId": "hr-service",
+      "method": "POST",
+      "path": "/api/leaves",
+      "summary": "휴가 신청"
+    },
+    "b": {
+      "id": "approval.submitDraft",
+      "serviceId": "approval-service",
+      "method": "POST",
+      "path": "/api/drafts/{draftId}/submit",
+      "summary": "결재 상신"
+    },
+    "overlap": 0.71,
+    "occurrences": 41,
+    "lastSeenAt": "2026-11-27T04:30:00Z",
+    "status": "open",
+    "suggestion": "서로 다른 서비스 간 혼동. 휴가는 결재가 자동 생성됨을 양쪽 x-routing-hint 에 반영 완료 → 재평가 필요.",
+    "examples": [
+      "연차 쓰려고 결재 올리고 싶어",
+      "휴가 결재 요청 어떻게 해"
+    ]
+  },
+  {
+    "id": "pair-4",
+    "a": {
+      "id": "settlement.searchSettlements",
+      "serviceId": "settlement-service",
+      "method": "GET",
+      "path": "/api/settlements",
+      "summary": "정산 조회"
+    },
+    "b": {
+      "id": "settlement.exportSettlements",
+      "serviceId": "settlement-service",
+      "method": "GET",
+      "path": "/api/settlements/export",
+      "summary": "정산 내역 다운로드"
+    },
+    "overlap": 0.64,
+    "occurrences": 18,
+    "lastSeenAt": "2026-11-26T16:30:00Z",
+    "status": "open",
+    "suggestion": "\"내역을 받아\" 표현이 조회/다운로드에 모두 쓰임. exportSettlements 예시에 파일 형식(엑셀/CSV)을 포함하세요.",
+    "examples": [
+      "10월 정산 내역 받아볼 수 있어?"
+    ]
+  },
+  {
+    "id": "pair-5",
+    "a": {
+      "id": "asset.returnAsset",
+      "serviceId": "asset-service",
+      "method": "POST",
+      "path": "/api/rentals/{rentalId}/return",
+      "summary": "자산 반납"
+    },
+    "b": {
+      "id": "asset.disposeAsset",
+      "serviceId": "asset-service",
+      "method": "POST",
+      "path": "/api/disposals",
+      "summary": "자산 폐기 신청"
+    },
+    "overlap": 0.58,
+    "occurrences": 12,
+    "lastSeenAt": "2026-11-25T11:30:00Z",
+    "status": "open",
+    "suggestion": "\"회수\" 표현 중의적. returnAsset=대여 장비 반환, disposeAsset=불용 처분으로 notFor 를 상호 지정하세요.",
+    "examples": [
+      "안 쓰는 노트북 회수해 가세요"
+    ]
+  },
+  {
+    "id": "pair-6",
+    "a": {
+      "id": "order.getOrder",
+      "serviceId": "order-service",
+      "method": "GET",
+      "path": "/api/orders/{orderId}",
+      "summary": "주문 조회"
+    },
+    "b": {
+      "id": "order.getOrderHistory",
+      "serviceId": "order-service",
+      "method": "GET",
+      "path": "/api/orders/{orderId}/history",
+      "summary": "주문 이력 조회"
+    },
+    "overlap": 0.52,
+    "occurrences": 9,
+    "lastSeenAt": "2026-11-24T19:30:00Z",
+    "status": "resolved",
+    "suggestion": "이력 요청 판단 기준(시간순/변경자)을 getOrderHistory 에 추가함 — 해결됨.",
+    "examples": [
+      "주문 처리 상황 알려줘"
+    ]
+  },
+  {
+    "id": "pair-7",
+    "a": {
+      "id": "approval.withdrawDraft",
+      "serviceId": "approval-service",
+      "method": "POST",
+      "path": "/api/drafts/{draftId}/withdraw",
+      "summary": "상신 회수"
+    },
+    "b": {
+      "id": "approval.rejectDocument",
+      "serviceId": "approval-service",
+      "method": "POST",
+      "path": "/api/approvals/{docId}/reject",
+      "summary": "반려"
+    },
+    "overlap": 0.47,
+    "occurrences": 6,
+    "lastSeenAt": "2026-11-26T05:30:00Z",
+    "status": "resolved",
+    "suggestion": "주체(기안자 vs 결재자) 구분을 hint 에 명시 — 해결됨.",
+    "examples": [
+      "올라온 결재 취소해줘"
+    ]
+  }
+]
