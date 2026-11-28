@@ -1,5 +1,7 @@
 # SpecRoute
 
+사용법은 [docs/USER_GUIDE.md](docs/USER_GUIDE.md), 시연 흐름은 [docs/demo-scenario.md](docs/demo-scenario.md).
+
 OpenAPI 명세 기반 범용 API 라우팅 엔진. 비정형 입력을 사내 API(tag → operation)로 라우팅하고,
 판단은 판단 모델(systemone)이, 명세 보강은 코드가 바뀔 때만 LLM 이 맡는다.
 
