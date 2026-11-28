@@ -328,7 +328,6 @@ POST /v1/systemone
 - **회귀 테스트**: 분석기 해시·축약, 보고서 매칭, 힌트 상태 판정부터.
 - **보강 에이전트**: 공모전 이후. 다른 언어·프레임워크 지원이 필요해지거나, 평가에서 호출 경로 밖 맥락 부족으로 인한 힌트 오류가 확인되면 착수.
 - 실제 Kanana 연결(GPU).
-- **로컬 Jenkins 기동 확인**(§8.7): 스크립트는 준비됐고, 실제 기동·파이프라인 실행은 사용자 확인 후.
 
 ### 8.5 코드 분석은 서비스 CI 로, 힌트는 SpecRoute 로 (2026-11-28)
 
@@ -374,7 +373,7 @@ POST /v1/systemone
 
 - **저장소 연결 = 첫 분석 요청**: 서비스에 CI 분석 요청 URL(예: Jenkins `.../job/mes-service/build`)과 인증 환경변수(`user:apiToken`, HTTP Basic)를 둘 수 있다. 등록하면 바로 CI 에 빌드를 요청하고, 빌드의 'SpecRoute 코드 분석' 단계가 보고서를 보낸다 — SpecRoute 가 저장소를 읽지 않는 원칙은 그대로. 연결 서비스 목록에 "CI 에 분석 요청" 버튼과 마지막 요청 결과. `POST /services/{id}/analysis/request`.
 - **분석 직후 보강은 필수가 아니다**: 힌트 없이도 라우팅은 된다(정확도가 낮을 뿐). 보강은 사람이 원할 때 실행한다 — 시연에서는 보강 전 분류를 먼저 보여 준다.
-- **로컬 실제 Jenkins**(`scripts/jenkins-local.sh`): JRE 21 + Jenkins LTS 2.580.3 + 파이프라인·git 플러그인(56개)을 `.run/tools`, `.run/jenkins` 에 둔다. 보안은 켠다 — 관리자 계정·API 토큰(권한 600 파일), CSRF 유지, 빌드 요청은 API 토큰으로, 저장소는 127.0.0.1 읽기 전용 git daemon 으로 제공. 작업 'mes-service' 는 데모 저장소의 Jenkinsfile(빌드 → `scripts/demo-deploy.sh` 로 배포 → 분석 전송)을 그대로 돈다. `hook` 으로 커밋하면 빌드 요청. **아직 기동·실행 검증 전**: 처음 보안을 끈 구성으로 띄우려다 자동 승인 정책에 막혔고, 그 구성이 실수로 약 1분 기동됐다가 즉시 중지·설정 삭제됐다. 보안을 켠 지금 구성의 실행은 사용자 확인 후.
+- **로컬 실제 Jenkins**(`scripts/jenkins-local.sh`): JRE 21 + Jenkins LTS 2.580.3 + 파이프라인·git 플러그인(56개)을 `.run/tools`, `.run/jenkins` 에 둔다. 보안은 켠다 — 관리자 계정·API 토큰(권한 600 파일), CSRF 유지, 빌드 요청은 API 토큰으로, 저장소는 127.0.0.1 읽기 전용 git daemon 으로 제공. 작업 'mes-service' 는 데모 저장소의 Jenkinsfile(빌드 → `scripts/demo-deploy.sh` 로 배포 → 분석 전송)을 그대로 돈다. `hook` 으로 커밋하면 빌드 요청. 처음 보안을 끈 구성으로 띄우려다 자동 승인 정책에 막혔고, 그 구성이 실수로 약 1분 기동됐다가 즉시 중지·설정 삭제됐다. 이후 보안을 켠 구성으로 사용자 확인을 받아 기동·검증했다: 익명 요청 403, 비밀번호·토큰 파일 600, 빌드 #1(직접 요청)·#2(SpecRoute 의 "CI 에 분석 요청", HTTP 201)·#3(post-commit 훅) 모두 빌드 → 배포 → 분석 전송 SUCCESS, 빌드 종료 후에도 배포한 서비스 유지, 배포 커밋 = 분석 커밋.
 - **Jenkins 없이**: `scripts/demo-ci.sh` 가 같은 세 단계를 직접 실행(빌드는 `mvn package`, 배포는 `demo-deploy.sh` 로 8081 재기동 + 배포 커밋 반영, 분석 전송은 `localhost:8080/api/v1/services/mes-service/analysis`).
 - **다중 선택 확률 설정**: 설정 > 판단 엔진의 "다중 선택 확률" — `independent`(기본, 선택지마다 noul 질문) / `softmax`(choice 질문 한 번, 확률을 나눠 가짐). `decisionEngine.multiSelectMode`.
 - **코드 예산·다른 operation 목록 축소 제거**: 효과에 비해 설명이 어렵다는 판단(사용자 결정). 요약 메모는 유지.
