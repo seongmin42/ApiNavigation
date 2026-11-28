@@ -116,6 +116,13 @@ public class ApiController {
     return catalog.ingest(id, report);
   }
 
+  /** 등록된 CI 빌드(예: Jenkins)를 요청해 코드 분석을 다시 받는다. */
+  @PostMapping("/services/{id}/analysis/request")
+  public Api.ServiceRecord requestAnalysis(@PathVariable String id) {
+    catalog.requestAnalysis(id);
+    return catalog.service(id).map(catalog::record).orElseThrow();
+  }
+
   @PostMapping("/services/{id}/sync")
   public Api.CatalogResponse sync(@PathVariable String id) {
     catalog.sync(id);

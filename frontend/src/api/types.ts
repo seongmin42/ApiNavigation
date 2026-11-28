@@ -88,6 +88,8 @@ export interface ServiceRecord {
   specUrl: string;
   /** 명세 URL 인증 — 값은 노출하지 않고 환경변수 존재 여부만 */
   specAuth: { header: string; prefix: string | null; env: string; envPresent: boolean } | null;
+  /** CI 분석 요청(예: Jenkins 빌드 URL). 등록 직후 첫 분석을 요청한다 */
+  ci: { url: string; authEnv: string | null; authPresent: boolean; lastRequestedAt: string | null; lastResult: string | null } | null;
   createdAt: string;
   updatedAt: string;
   /** hinted = SpecRoute 에 승인된 힌트가 있는 operation 수 */
@@ -120,6 +122,9 @@ export interface ServiceInput {
   specAuthHeader?: string | null;
   specAuthPrefix?: string | null;
   specAuthEnv?: string | null;
+  /** CI 빌드 URL (예: http://jenkins/job/mes-service/build) + 인증 값(user:apiToken)을 담은 환경변수 이름 */
+  ciTriggerUrl?: string | null;
+  ciTriggerAuthEnv?: string | null;
 }
 
 /** POST /services/preview — 저장하지 않고 읽어 본 명세 */

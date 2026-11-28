@@ -98,6 +98,11 @@ const routes: [string, string, Handler][] = [
     return { deleted: p.id };
   }],
   ['POST', '/services/:id/sync', () => db.catalog],
+  ['POST', '/services/:id/analysis/request', (p) => {
+    const svc = db.catalog.services.find((x) => x.id === p.id) ?? notFound(p.id);
+    const r = toRecord(svc);
+    return { ...r, ci: r.ci && { ...r.ci, lastRequestedAt: new Date().toISOString(), lastResult: '요청됨 (목업)' } };
+  }],
   ['GET', '/catalog/confusable-pairs', () => confusablePairs],
   ['GET', '/catalog/tag-regroup-proposals', () => tagRegroup],
   ['GET', '/operations/:id', (p) => db.operations[p.id] ?? notFound(`operation ${p.id}`)],
@@ -229,6 +234,7 @@ function toRecord(s: CatalogResponse['services'][number]): ServiceRecord {
   return {
     id: s.id, key: s.key, displayName: s.displayName, baseUrl: s.baseUrl, specUrl: s.spec.url,
     createdAt: m.createdAt, updatedAt: s.spec.lastSyncedAt,
+    ci: { url: `http://jenkins.example.internal/job/${s.id}/build`, authEnv: 'SPECROUTE_JENKINS_AUTH', authPresent: true, lastRequestedAt: null, lastResult: null },
     specAuth: s.id === 'hr-service' ? { header: 'Authorization', prefix: 'Bearer ', env: 'HR_GATEWAY_TOKEN', envPresent: true } : null,
     status: { version: s.spec.version, deployedCommit: commit, syncedAt: s.spec.lastSyncedAt, operations: s.counts.operations, hinted: s.counts.enriched, error: synced ? null : '목업 모드에서는 명세를 실제로 읽지 않습니다' },
     // 목업: 정산은 배포보다 분석이 앞선 상태(배포 대기)를 보여 준다

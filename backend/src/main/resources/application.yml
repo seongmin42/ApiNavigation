@@ -27,6 +27,8 @@ specroute:
       base-url: http://localhost:8081
       spec-url: http://localhost:8081/v3/api-docs     # 환경별로 둔다 (R5)
       # 소스 경로는 두지 않는다 — 코드 분석은 서비스의 CI(Jenkins)가 돌려 POST /services/{id}/analysis 로 보낸다
+      ci-trigger-url: http://127.0.0.1:8085/job/mes-service/build   # 로컬 Jenkins (scripts/jenkins-local.sh). 등록 직후 첫 분석을 요청
+      ci-trigger-auth-env: SPECROUTE_JENKINS_AUTH                  # specroute:<API 토큰> — dev-live.sh 가 .run/jenkins/api.token 에서 넣는다
   # 판단 엔진 — 화면(설정 > 판단 엔진)에서 관리하고 DB 에 둔다. 아래는 DB 최초 생성 때 한 번만 들어가는 초기값.
   seed-engines:
     - id: mock-kanana

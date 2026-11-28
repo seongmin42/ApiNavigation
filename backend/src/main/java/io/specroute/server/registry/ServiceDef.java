@@ -7,7 +7,11 @@ package io.specroute.server.registry;
  * application.yml 의 {@code specroute.seed-services} 는 DB 가 비어 있을 때 한 번만 넣는 초기값이다.
  */
 public record ServiceDef(String id, String key, String displayName, String baseUrl, String specUrl, String specAuthHeader,
-    String specAuthPrefix, String specAuthEnv, String createdAt, String updatedAt) {
+    String specAuthPrefix, String specAuthEnv, String ciTriggerUrl, String ciTriggerAuthEnv, String createdAt, String updatedAt) {
+
+  public boolean hasCi() {
+    return ciTriggerUrl != null && !ciTriggerUrl.isBlank();
+  }
 
   public boolean hasAuth() {
     return specAuthHeader != null && !specAuthHeader.isBlank() && specAuthEnv != null && !specAuthEnv.isBlank();

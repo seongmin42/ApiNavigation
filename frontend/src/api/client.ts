@@ -51,6 +51,7 @@ export const api = {
   createService: (s: T.ServiceInput) => post<T.ServiceRecord>('/services', s),
   updateService: (id: string, s: T.ServiceInput) => t.request<T.ServiceRecord>('PUT', `/services/${id}`, s),
   deleteService: (id: string) => t.request<{ deleted: string }>('DELETE', `/services/${id}`),
+  requestAnalysis: (id: string) => post<T.ServiceRecord>(`/services/${id}/analysis/request`),
   syncService: (serviceId: string) => post<T.CatalogResponse>(`/services/${serviceId}/sync`),
   reviewEnrichment: (id: string, action: 'approve' | 'reject' | 'edit', after?: Partial<T.RoutingHint>) =>
     post<T.EnrichmentProposal>(`/enrichment/proposals/${id}/${action}`, { after }),

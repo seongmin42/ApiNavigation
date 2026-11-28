@@ -72,7 +72,7 @@ public class ServiceRegistry {
       throw new IllegalArgumentException("key 는 바꿀 수 없습니다 — operation ID 와 승인된 힌트가 key 에 묶여 있습니다. 새 서비스로 등록하세요.");
     }
     ServiceDef d = normalize(new ServiceDef(id, cur.key(), in.displayName(), in.baseUrl(), in.specUrl(), in.specAuthHeader(), in.specAuthPrefix(),
-        in.specAuthEnv(), cur.createdAt(), null), cur);
+        in.specAuthEnv(), in.ciTriggerUrl(), in.ciTriggerAuthEnv(), cur.createdAt(), null), cur);
     repo.update(d);
     return repo.findById(id).orElseThrow();
   }
@@ -122,7 +122,16 @@ public class ServiceRegistry {
       checkSpecUrl(base);
     }
     String[] auth = checkAuth(in.specAuthHeader(), in.specAuthPrefix(), in.specAuthEnv());
-    return new ServiceDef(id, key, name, base, spec.toString(), auth[0], auth[1], auth[2], cur == null ? null : cur.createdAt(), null);
+    String ci = trim(in.ciTriggerUrl());
+    if (ci != null) {
+      checkSpecUrl(ci);
+    }
+    String ciEnv = trim(in.ciTriggerAuthEnv());
+    if (ciEnv != null && !ENV.matcher(ciEnv).matches()) {
+      throw new IllegalArgumentException("CI 인증에는 값이 아니라 환경변수 이름(대문자·숫자·_)을 넣습니다. 예: SPECROUTE_JENKINS_AUTH");
+    }
+    return new ServiceDef(id, key, name, base, spec.toString(), auth[0], auth[1], auth[2], ci, ci == null ? null : ciEnv,
+        cur == null ? null : cur.createdAt(), null);
   }
 
   private static final Pattern HEADER = Pattern.compile("^[A-Za-z0-9-]{1,100}$");

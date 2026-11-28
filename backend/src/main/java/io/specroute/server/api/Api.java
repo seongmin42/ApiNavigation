@@ -16,8 +16,11 @@ public final class Api {
   // ── 연결 서비스 (DB 등록) ──
   public record SyncStatus(String version, String deployedCommit, String syncedAt, int operations, int hinted, String error) {}
 
-  public record ServiceRecord(String id, String key, String displayName, String baseUrl, String specUrl, SpecAuth specAuth,
+  public record ServiceRecord(String id, String key, String displayName, String baseUrl, String specUrl, SpecAuth specAuth, CiTrigger ci,
       String createdAt, String updatedAt, SyncStatus status, AnalysisStatus analysis) {}
+
+  /** CI 분석 요청 설정과 마지막 요청 결과. 인증 값은 노출하지 않는다. */
+  public record CiTrigger(String url, String authEnv, boolean authPresent, String lastRequestedAt, String lastResult) {}
 
   /** 명세 URL 인증 — 값은 노출하지 않고, 서버에 환경변수가 있는지만 알린다. */
   public record SpecAuth(String header, String prefix, String env, boolean envPresent) {}

@@ -119,7 +119,39 @@ public class CatalogService {
   public synchronized ServiceState register(ServiceDef in) {
     ServiceDef d = registry.create(in);
     services.put(d.id(), unsynced(d));
-    return trySync(d.id());
+    ServiceState st = trySync(d.id());
+    if (d.hasCi() && analyses.find(d.id()).isEmpty()) {
+      requestAnalysis(d.id()); // 저장소 연결 = 첫 코드 분석을 CI 에 요청 (SpecRoute 는 저장소를 읽지 않는다)
+    }
+    return st;
+  }
+
+  private final Map<String, String[]> ciLast = new ConcurrentHashMap<>();
+
+  /** CI 빌드를 요청한다(예: Jenkins POST .../job/{name}/build, user:apiToken 을 HTTP Basic 으로). 빌드가 끝나면 분석기가 보고서를 보낸다. */
+  public String requestAnalysis(String id) {
+    ServiceDef d = registry.find(id).orElseThrow(() -> new java.util.NoSuchElementException("등록되지 않은 서비스: " + id));
+    if (!d.hasCi()) {
+      throw new IllegalArgumentException("CI 분석 요청 URL 이 없습니다. 서비스 수정에서 넣거나, CI 에서 직접 빌드하세요.");
+    }
+    String result;
+    try {
+      HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(d.ciTriggerUrl())).timeout(Duration.ofSeconds(8)).POST(HttpRequest.BodyPublishers.noBody());
+      if (d.ciTriggerAuthEnv() != null) {
+        String v = System.getenv(d.ciTriggerAuthEnv());
+        if (v == null || v.isBlank()) {
+          throw new IllegalStateException("CI 인증 환경변수 " + d.ciTriggerAuthEnv() + " 가 백엔드에 없습니다");
+        }
+        b.header("Authorization", "Basic " + java.util.Base64.getEncoder().encodeToString(v.getBytes(StandardCharsets.UTF_8)));
+      }
+      int code = http.send(b.build(), HttpResponse.BodyHandlers.discarding()).statusCode();
+      result = code / 100 == 2 ? "요청됨 (HTTP " + code + ")" : "실패 (HTTP " + code + ")";
+    } catch (Exception e) {
+      result = "실패: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+    }
+    ciLast.put(id, new String[] {Instant.now().toString(), result});
+    log.info("{} CI 분석 요청: {}", id, result);
+    return result;
   }
 
   public synchronized ServiceState update(String id, ServiceDef in) {
@@ -151,7 +183,7 @@ public class CatalogService {
   public Api.SpecPreview preview(Api.SpecPreviewRequest req) {
     URI u = ServiceRegistry.checkSpecUrl(req.specUrl());
     String[] auth = ServiceRegistry.checkAuth(req.specAuthHeader(), req.specAuthPrefix(), req.specAuthEnv());
-    Fetched f = fetch(new ServiceDef("preview", "preview", "", "", u.toString(), auth[0], auth[1], auth[2], null, null));
+    Fetched f = fetch(new ServiceDef("preview", "preview", "", "", u.toString(), auth[0], auth[1], auth[2], null, null, null, null));
     JsonNode spec = f.spec();
     int opCount = 0;
     java.util.Set<String> tagNames = new java.util.TreeSet<>();
@@ -324,7 +356,13 @@ public class CatalogService {
     List<Op> list = opsOf(d.id());
     int hinted = (int) list.stream().filter(o -> activeHint(o) != null).count();
     Api.SpecAuth auth = d.hasAuth() ? new Api.SpecAuth(d.specAuthHeader(), d.specAuthPrefix(), d.specAuthEnv(), d.authValue() != null) : null;
-    return new Api.ServiceRecord(d.id(), d.key(), d.displayName(), d.baseUrl(), d.specUrl(), auth, d.createdAt(), d.updatedAt(),
+    Api.CiTrigger ci = null;
+    if (d.hasCi()) {
+      String[] last = ciLast.getOrDefault(d.id(), new String[] {null, null});
+      boolean authOk = d.ciTriggerAuthEnv() == null || (System.getenv(d.ciTriggerAuthEnv()) != null && !System.getenv(d.ciTriggerAuthEnv()).isBlank());
+      ci = new Api.CiTrigger(d.ciTriggerUrl(), d.ciTriggerAuthEnv(), authOk, last[0], last[1]);
+    }
+    return new Api.ServiceRecord(d.id(), d.key(), d.displayName(), d.baseUrl(), d.specUrl(), auth, ci, d.createdAt(), d.updatedAt(),
         new Api.SyncStatus(s.version(), s.deployedCommit(), s.syncedAt(), list.size(), hinted, s.error()), analysisStatus(s));
   }
 

@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS service (
   spec_auth_header VARCHAR(100),                    -- 명세 URL 인증 헤더 이름 (예: Authorization, X-API-Key). 비우면 인증 없음
   spec_auth_prefix VARCHAR(40),                     -- 값 앞에 붙일 말 (예: "Bearer ")
   spec_auth_env    VARCHAR(100),                    -- 값을 담은 환경변수 이름. 값 자체는 DB 에 두지 않는다
+  ci_trigger_url   VARCHAR(500),                    -- 코드 분석을 요청할 CI 빌드 URL (예: Jenkins .../job/mes-service/build). 등록 직후 첫 분석을 요청한다
+  ci_trigger_auth_env VARCHAR(100),                 -- CI 인증 값(user:apiToken)을 담은 환경변수 이름 — HTTP Basic 으로 보낸다
   created_at    TIMESTAMP WITH TIME ZONE NOT NULL,
   updated_at    TIMESTAMP WITH TIME ZONE NOT NULL
 );

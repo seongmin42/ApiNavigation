@@ -44,6 +44,8 @@ wait_port 8090 mock-decide
 # 백그라운드로 보내는 것은 항상 단일 명령 — $! 가 실제 프로세스가 되고, 중간 셸이 출력을 붙잡지 않는다.
 cd "$ROOT/backend"
 ( set -a; [ -f "$ROOT/.env" ] && . "$ROOT/.env"; set +a
+  # 로컬 Jenkins(scripts/jenkins-local.sh)가 있으면 첫 분석 요청용 인증을 넘긴다
+  [ -f "$RUN/jenkins/api.token" ] && export SPECROUTE_JENKINS_AUTH="specroute:$(cat "$RUN/jenkins/api.token")"
   exec java -Xmx256m -XX:+UseSerialGC -jar "$RUN/specroute-server.jar" ) > "$RUN/backend.log" 2>&1 < /dev/null &
 echo $! > "$RUN/backend.pid"
 wait_port 8080 backend

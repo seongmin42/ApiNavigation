@@ -36,6 +36,18 @@ export default function Services() {
       setBusy(null);
     }
   };
+  const requestCi = async (s: ServiceRecord) => {
+    setBusy(`ci-${s.id}`);
+    try {
+      const r = await api.requestAnalysis(s.id);
+      toast(<>CI 분석 요청: {r.ci?.lastResult} — 빌드가 끝나면 분석 결과가 들어옵니다</>);
+      reload();
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
   const remove = async (s: ServiceRecord) => {
     if (!window.confirm(`${s.displayName}(${s.id}) 등록을 삭제할까요?\n카탈로그와 라우팅 대상에서 빠집니다. 승인된 힌트는 남아 있어 같은 key(${s.key})로 다시 등록하면 복원됩니다.`)) return;
     await api.deleteService(s.id);
@@ -57,7 +69,7 @@ export default function Services() {
             await afterChange();
             toast(rec.status.error
               ? <>{rec.displayName} 등록됨 · 명세는 아직 못 읽었습니다</>
-              : <>{rec.displayName} {created ? '등록' : '수정'} · operation {rec.status.operations}개</>);
+              : <>{rec.displayName} {created ? '등록' : '수정'} · operation {rec.status.operations}개{created && rec.ci?.lastResult ? <> · 첫 코드 분석을 CI 에 {rec.ci.lastResult}</> : null}</>);
           }} />
       )}
 
@@ -93,6 +105,13 @@ export default function Services() {
                       {s.analysis.commitMismatch && <div className="tiny" style={{ color: 'var(--warn-text)' }}><AlertTriangle size={11} style={{ verticalAlign: -1 }} /> 배포 커밋과 다름 — 배포 대기 또는 분석 누락</div>}
                     </>
                   ) : <span className="faint">아직 없음 · 명세만으로 보강</span>}
+                  {s.ci && (
+                    <div className="tiny faint" style={{ marginTop: 3 }}>
+                      <button className="btn sm ghost" style={{ height: 20, padding: '0 6px' }} disabled={busy === `ci-${s.id}`} onClick={() => requestCi(s)}>CI 에 분석 요청</button>
+                      {s.ci.lastResult && <span> {s.ci.lastResult} · {ago(s.ci.lastRequestedAt!)}</span>}
+                      {!s.ci.authPresent && <span style={{ color: 'var(--crit-text)' }}> 인증 환경변수 없음</span>}
+                    </div>
+                  )}
                 </td>
                 <td className="small faint" style={{ whiteSpace: 'nowrap' }}>{s.status.syncedAt ? ago(s.status.syncedAt) : '—'}</td>
                 <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
@@ -144,7 +163,7 @@ function ServiceForm({ initial, onCancel, onSaved }: {
 }) {
   const editing = !!initial;
   const [f, setF] = useState<ServiceInput>(() => initial
-    ? { id: initial.id, key: initial.key, displayName: initial.displayName, baseUrl: initial.baseUrl, specUrl: initial.specUrl, specAuthHeader: initial.specAuth?.header ?? null, specAuthPrefix: initial.specAuth?.prefix ?? null, specAuthEnv: initial.specAuth?.env ?? null }
+    ? { id: initial.id, key: initial.key, displayName: initial.displayName, baseUrl: initial.baseUrl, specUrl: initial.specUrl, specAuthHeader: initial.specAuth?.header ?? null, specAuthPrefix: initial.specAuth?.prefix ?? null, specAuthEnv: initial.specAuth?.env ?? null, ciTriggerUrl: initial.ci?.url ?? null, ciTriggerAuthEnv: initial.ci?.authEnv ?? null }
     : { id: '', key: '', displayName: '', baseUrl: '', specUrl: '' });
   const [keyTouched, setKeyTouched] = useState(editing);
   const [preview, setPreview] = useState<SpecPreview | null>(null);
@@ -238,6 +257,20 @@ function ServiceForm({ initial, onCancel, onSaved }: {
             <div className="field">
               <label>값을 담은 환경변수</label>
               <input className="input mono" value={f.specAuthEnv ?? ''} placeholder="MES_GATEWAY_TOKEN" onChange={(e) => { set({ specAuthEnv: e.target.value.toUpperCase() }); setPreview(null); }} />
+            </div>
+          </div>
+        </details>
+
+        <details className="disclosure" open={!!f.ciTriggerUrl}>
+          <summary>CI 연결 <span className="faint">선택 · 등록하면 바로 CI 에 첫 코드 분석을 요청합니다 (SpecRoute 는 저장소를 읽지 않음)</span></summary>
+          <div className="grid" style={{ gridTemplateColumns: '2fr 1fr', gap: 12, paddingTop: 12 }}>
+            <div className="field">
+              <label>분석 요청 URL (Jenkins 빌드)</label>
+              <input className="input mono" value={f.ciTriggerUrl ?? ''} placeholder="http://jenkins.example.internal/job/mes-service/build" onChange={(e) => set({ ciTriggerUrl: e.target.value })} />
+            </div>
+            <div className="field">
+              <label>인증 값을 담은 환경변수 (user:apiToken)</label>
+              <input className="input mono" value={f.ciTriggerAuthEnv ?? ''} placeholder="SPECROUTE_JENKINS_AUTH" onChange={(e) => set({ ciTriggerAuthEnv: e.target.value.toUpperCase() })} />
             </div>
           </div>
         </details>
