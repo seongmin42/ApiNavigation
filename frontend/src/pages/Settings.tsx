@@ -22,19 +22,19 @@ export default function SettingsPage() {
   const [sample, setSample] = useState('EMP-104233 담당자 010-1234-5678, user@example.com 로 노트북 반납 문의');
   const toast = useToast();
   const dirty = JSON.stringify(s) !== JSON.stringify(settings);
-  const save = async () => { const saved = await api.saveSettings(s); setSettings(saved); toast('설정을 저장했습니다'); };
+  const save = async () => { const saved = await api.saveSettings(s); setSettings(saved); toast('저장했습니다.'); };
   const masked = applyMasking(sample, s);
 
   return (
     <>
-      <PageHeader title="설정" desc="판단 엔진(매 요청)과 보강 LLM(코드 변경 시)의 연결, 기본 임계값, 마스킹, 권한."
+      <PageHeader title="설정"
         actions={<button className="btn primary" disabled={!dirty} onClick={save}><Save size={14} />저장</button>} />
-      <Tabs value={tab} onChange={setTab} tabs={[{ value: 'engine', label: '판단 엔진 · 임계값' }, { value: 'llm', label: '보강 LLM' }, { value: 'security', label: '외부 전송 · 마스킹' }, { value: 'roles', label: '권한' }]} />
+      <Tabs value={tab} onChange={setTab} tabs={[{ value: 'engine', label: '판단 엔진' }, { value: 'llm', label: 'LLM' }, { value: 'security', label: '개인정보' }, { value: 'roles', label: '권한' }]} />
 
       {tab === 'engine' && (
         <div className="col" style={{ gap: 16 }}>
           <div className="grid g-2">
-            <Card title="기본 판단 엔진" sub="매 요청 · 프로파일이 따로 정하지 않으면 이 엔진">
+            <Card title="기본 판단 엔진" sub="프로파일에 엔진을 따로 지정하지 않으면 사용">
               <select className="select" style={{ width: '100%' }} value={s.decisionEngine.activeEngineId} onChange={(e) => setS({ ...s, decisionEngine: { ...s.decisionEngine, activeEngineId: e.target.value } })}>
                 {engines.filter((e) => e.kind === 'systemone' || e.kind === 'mock').map((e) => <option key={e.id} value={e.id}>{e.name} ({e.sendsDataExternally ? '외부' : '사내'})</option>)}
               </select>
@@ -43,17 +43,17 @@ export default function SettingsPage() {
               <label className="row"><input type="checkbox" checked={s.decisionEngine.allowProfileOverride} onChange={(e) => setS({ ...s, decisionEngine: { ...s.decisionEngine, allowProfileOverride: e.target.checked } })} />프로파일마다 다른 엔진 허용</label>
             </Card>
           </div>
-          <Card title="다중 선택 확률" sub="요청 하나에 API 가 여러 개 필요할 수 있는 프로파일(다중 선택)에서 확률을 묻는 방식">
+          <Card title="다중 선택 방식" sub="API를 여러 개 고를 수 있는 프로파일에 적용">
             <div className="row wrap" style={{ gap: 14 }}>
               <Seg value={s.decisionEngine.multiSelectMode ?? 'independent'} onChange={(v) => setS({ ...s, decisionEngine: { ...s.decisionEngine, multiSelectMode: v } })}
-                options={[{ value: 'independent', label: '선택지마다 따로 (기본)' }, { value: 'softmax', label: '한 번에 나눠 가짐' }]} />
+                options={[{ value: 'independent', label: '개별 판단 (기본)' }, { value: 'softmax', label: '한 번에 판단' }]} />
               <span className="small muted">{(s.decisionEngine.multiSelectMode ?? 'independent') === 'independent'
-                ? '선택지마다 "이 API 가 필요한가?"를 따로 묻습니다. 두 API 가 모두 필요하면 둘 다 높게 나올 수 있습니다. 선택지 수만큼 질문이 늘어납니다.'
-                : '선택지 중 하나를 고르는 질문을 한 번 합니다. 확률 합이 1 이라 여러 API 가 필요하면 서로 나눠 가져 임계값 아래로 떨어질 수 있습니다. 호출은 가볍습니다.'}</span>
+                ? 'API마다 필요한지 따로 묻습니다. 여러 API가 함께 필요한 요청에 적합하지만 호출이 늘어납니다.'
+                : '한 번에 묻고 확률을 나눠 가집니다. 빠르지만 여러 API가 함께 필요하면 각각 낮게 나올 수 있습니다.'}</span>
             </div>
           </Card>
           <EngineList s={s} />
-          <Card title="기본 임계값" sub="새 프로파일의 기본값 · 판단 모델 확률 기준">
+          <Card title="기본 임계값" sub="새 프로파일을 만들 때 적용됩니다. 기존 프로파일은 플레이그라운드에서 바꿀 수 있습니다.">
             <div className="col" style={{ gap: 14, maxWidth: 640 }}>
               {(['tag', 'operation', 'ambiguityGap'] as const).map((k) => (
                 <div key={k} className="row">
@@ -62,7 +62,7 @@ export default function SettingsPage() {
                   <b className="num" style={{ width: 52, textAlign: 'right' }}>{Math.round(s.thresholds[k] * 100)}{k === 'ambiguityGap' ? '%p' : '%'}</b>
                 </div>
               ))}
-              <div className="tiny faint">확률 ≥ 임계값 → 자동 처리, 미만 → 사람 이관 큐. 상위 두 후보 차이가 모호성 기준 미만이면 이관 + 품질 진단 기록.</div>
+              <div className="tiny faint">확률이 임계값 이상이면 자동 처리하고, 미만이면 담당자에게 넘깁니다.</div>
             </div>
           </Card>
         </div>
@@ -78,7 +78,7 @@ export default function SettingsPage() {
                 <label className="row"><input type="checkbox" checked={s.externalPolicy.allowExternal} onChange={(e) => setS({ ...s, externalPolicy: { ...s.externalPolicy, allowExternal: e.target.checked } })} />외부 엔진(Jev 등) 사용 허용</label>
                 <label className="row"><input type="checkbox" checked={s.externalPolicy.requireMasking} onChange={(e) => setS({ ...s, externalPolicy: { ...s.externalPolicy, requireMasking: e.target.checked } })} />외부 전송 시 마스킹 강제</label>
                 <div className="row small"><span className="muted">허용 데이터 등급</span>{s.externalPolicy.allowedDataClasses.map((c) => <Badge key={c} tone="amber">{c === 'synthetic' ? '가상 데이터' : '공개 데이터'}</Badge>)}</div>
-                <div className="callout warn"><CloudUpload size={15} style={{ flex: 'none' }} />외부 엔진에는 가상 데이터나 공개 데이터만 보냅니다. 실데이터 운영은 사내 모델(Kanana 등)로 전환하세요.</div>
+                <div className="callout warn"><CloudUpload size={15} style={{ flex: 'none' }} />외부 엔진에는 가상 데이터나 공개 데이터만 보내세요. 실제 업무 데이터는 사내 모델을 사용하세요.</div>
                 <div className="row small"><span className="muted">마스킹 적용 범위</span>
                   <select className="select" value={s.masking.applyTo} onChange={(e) => setS({ ...s, masking: { ...s.masking, applyTo: e.target.value as 'all' | 'external-only' } })}><option value="external-only">외부 엔진만</option><option value="all">모든 엔진</option></select>
                 </div>
@@ -110,7 +110,7 @@ export default function SettingsPage() {
       )}
 
       {tab === 'roles' && (
-        <Card flush title="역할 · 권한" sub="사내 SSO 그룹과 매핑 (2단계)">
+        <Card flush title="역할과 권한">
           <table className="table">
             <thead><tr><th>역할</th><th className="num">인원</th>{PERMS.map((p) => <th key={p.key} style={{ textAlign: 'center' }}>{p.label}</th>)}</tr></thead>
             <tbody>
@@ -156,7 +156,7 @@ function LlmSettings({ s, setS }: { s: Settings; setS: (s: Settings) => void }) 
     try {
       await api.deleteLlm(l.id);
       setLlms(llms.filter((x) => x.id !== l.id));
-      toast(<>{l.name} 을(를) 지웠습니다</>);
+      toast(<>{l.name}을(를) 삭제했습니다.</>);
     } catch (e) {
       toast((e as Error).message);
     }
@@ -165,12 +165,12 @@ function LlmSettings({ s, setS }: { s: Settings; setS: (s: Settings) => void }) 
   return (
     <div className="col" style={{ gap: 16 }}>
       <div className="grid g-2">
-        <Card title="기본 보강 LLM" sub="코드 변경 시 · 명세 보강 화면에서 실행마다 바꿀 수도 있음">
+        <Card title="기본 LLM" sub="힌트 생성에 사용">
           <select className="select" style={{ width: '100%' }} value={s.enrichment.activeLlmId} onChange={(e) => setS({ ...s, enrichment: { ...s.enrichment, activeLlmId: e.target.value } })}>
             {llms.map((l) => <option key={l.id} value={l.id}>{l.name} ({l.network === 'external' ? '외부' : '사내'})</option>)}
           </select>
         </Card>
-        <Card title="프롬프트 버전" sub="생성된 힌트에 함께 기록 · 프롬프트를 바꾸면 올린다">
+        <Card title="프롬프트 버전" sub="생성한 힌트에 함께 기록됩니다">
           <input className="input mono" style={{ width: '100%' }} value={s.enrichment.promptVersion} onChange={(e) => setS({ ...s, enrichment: { ...s.enrichment, promptVersion: e.target.value } })} />
         </Card>
       </div>
@@ -180,11 +180,11 @@ function LlmSettings({ s, setS }: { s: Settings; setS: (s: Settings) => void }) 
           onSaved={(l, created) => {
             setLlms(created ? [...llms, l] : llms.map((x) => (x.id === l.id ? l : x)));
             setEditing(null);
-            toast(<>{l.name} {created ? '추가' : '수정'}했습니다</>);
+            toast(<>{l.name}을(를) {created ? '추가' : '수정'}했습니다.</>);
           }} />
       )}
 
-      <Card flush title="보강 LLM 목록" sub="OpenAI 호환 /v1/chat/completions 이면 교체 가능 · 사내 vLLM 기준"
+      <Card flush title="LLM" sub="OpenAI 호환 API를 지원하는 모델"
         actions={!editing && <button className="btn sm" onClick={() => setEditing('new')}><Plus size={12} />LLM 추가</button>}>
         <table className="table">
           <thead><tr><th>LLM</th><th>엔드포인트 · 모델</th><th>네트워크</th><th>API 키</th><th>출력 형식</th><th className="num">max tokens · 동시</th><th>상태</th><th /></tr></thead>
@@ -199,7 +199,7 @@ function LlmSettings({ s, setS }: { s: Settings; setS: (s: Settings) => void }) 
                     {t && t !== 'running' && <div className="tiny" style={{ marginTop: 3, color: t.ok && t.modelFound ? 'var(--good-text, var(--text-2))' : 'var(--crit-text)' }}>{t.message}{t.ok ? ` · ${t.latencyMs}ms` : ''}</div>}
                   </td>
                   <td><NetBadge external={l.network === 'external'} /></td>
-                  <td className="small">{l.apiKeyEnv ? <><code>{l.apiKeyEnv}</code>{!l.keyPresent && <div className="tiny" style={{ color: 'var(--crit-text)' }}>서버에 환경변수 없음</div>}</> : <span className="faint">없음</span>}</td>
+                  <td className="small">{l.apiKeyEnv ? <><code>{l.apiKeyEnv}</code>{!l.keyPresent && <div className="tiny" style={{ color: 'var(--crit-text)' }}>값이 설정되지 않음</div>}</> : <span className="faint">없음</span>}</td>
                   <td className="small" style={{ whiteSpace: 'nowrap' }}>{l.structuredOutput ? 'JSON 스키마' : '프롬프트 지시'}</td>
                   <td className="num small">{l.maxTokens.toLocaleString()} · {l.parallelism}</td>
                   <td>{l.id === s.enrichment.activeLlmId ? <Badge tone="green"><Check size={11} />기본</Badge> : <Badge tone="neutral">대기</Badge>}</td>
@@ -214,7 +214,7 @@ function LlmSettings({ s, setS }: { s: Settings; setS: (s: Settings) => void }) 
           </tbody>
         </table>
       </Card>
-      <p className="tiny faint" style={{ margin: 0 }}>API 키는 값이 아니라 <b>환경변수 이름</b>만 저장합니다. 사내 vLLM 은 보통 키 없이 씁니다. 테스트는 <code>GET {'{baseUrl}'}/models</code> 로 연결과 모델 이름을 확인합니다.</p>
+      <p className="tiny faint" style={{ margin: 0 }}>API 키는 환경변수 이름으로 입력합니다. 키 값은 저장하지 않습니다.</p>
     </div>
   );
 }
@@ -292,7 +292,7 @@ function EngineList({ s }: { s: Settings }) {
     try {
       await api.deleteEngine(e.id);
       setEngines(engines.filter((x) => x.id !== e.id));
-      toast(<>{e.name} 을(를) 지웠습니다</>);
+      toast(<>{e.name}을(를) 삭제했습니다.</>);
     } catch (err) {
       toast((err as Error).message);
     }
@@ -301,9 +301,9 @@ function EngineList({ s }: { s: Settings }) {
     <>
       {editing && (
         <EngineForm key={editing === 'new' ? 'new' : editing.id} initial={editing === 'new' ? null : editing} onCancel={() => setEditing(null)}
-          onSaved={(e, created) => { setEngines(created ? [...engines, e] : engines.map((x) => (x.id === e.id ? e : x))); setEditing(null); toast(<>{e.name} {created ? '추가' : '수정'}했습니다</>); }} />
+          onSaved={(e, created) => { setEngines(created ? [...engines, e] : engines.map((x) => (x.id === e.id ? e : x))); setEditing(null); toast(<>{e.name}을(를) {created ? '추가' : '수정'}했습니다.</>); }} />
       )}
-      <Card flush title="판단 엔진 목록" sub="DecisionEngine 어댑터 · systemone-v1 호환이면 endpoint 만 바꿔 교체"
+      <Card flush title="판단 엔진" sub="systemone 형식을 지원하는 모델"
         actions={!editing && <button className="btn sm" onClick={() => setEditing('new')}><Plus size={12} />엔진 추가</button>}>
         <table className="table">
           <thead><tr><th>엔진</th><th>종류</th><th>프로토콜 · 엔드포인트</th><th>네트워크</th><th className="num">컨텍스트</th><th>라이선스</th><th>상태</th><th /></tr></thead>
@@ -386,7 +386,7 @@ function EngineForm({ initial, onCancel, onSaved }: { initial: Engine | null; on
           <label className="row small" style={{ height: 30 }}><input type="checkbox" checked={f.specVerified} onChange={(e) => set({ specVerified: e.target.checked })} />사양·라이선스 확인함</label>
         </div>
         {text('note', '메모', 'GPU 환경에서 공식 서버를 띄우면 endpoint 만 바꿔 교체')}
-        {f.kind !== 'systemone' && <div className="callout warn">라우터는 지금 systemone-v1 형식만 부를 수 있습니다. 다른 형식은 목록·비교용으로만 등록됩니다.</div>}
+        {f.kind !== 'systemone' && <div className="callout warn">현재 라우팅에는 systemone 형식만 사용할 수 있습니다.</div>}
         {err && <div className="callout crit">{err}</div>}
         <div className="row" style={{ gap: 8 }}>
           <button className="btn primary" disabled={saving || !f.id || !f.name || !f.endpoint} onClick={save}>{saving ? '저장 중…' : editing ? '저장' : '추가'}</button>

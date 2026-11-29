@@ -6,7 +6,7 @@ import type { CodeLayer, EnrichmentProposal } from '../api/types';
 import { Badge, Card, Loading, Method, PageHeader, Seg, ago, fmt, useToast } from '../components/ui';
 
 const REASON: Record<EnrichmentProposal['reason'], [string, 'blue' | 'violet' | 'amber' | 'neutral']> = {
-  'code-changed': ['코드 변경', 'blue'], 'new-endpoint': ['신규 엔드포인트', 'violet'], 'low-quality': ['품질 미달', 'amber'], manual: ['수동 요청', 'neutral'],
+  'code-changed': ['코드 변경', 'blue'], 'new-endpoint': ['신규', 'violet'], 'low-quality': ['품질 낮음', 'amber'], manual: ['재생성', 'neutral'],
 };
 const STATUS: Record<EnrichmentProposal['status'], [string, 'amber' | 'green' | 'red' | 'blue']> = {
   pending: ['검토 대기', 'amber'], approved: ['승인', 'green'], rejected: ['반려', 'red'], edited: ['수정 승인', 'blue'],
@@ -14,11 +14,13 @@ const STATUS: Record<EnrichmentProposal['status'], [string, 'amber' | 'green' | 
 
 export default function Enrichment() {
   const { data, setData, reload } = useApi(api.enrichmentProposals);
-  const { catalog, reloadCatalog, llms, activeLlm } = useAppData();
+  const { catalog, reloadCatalog, llms, activeLlm, settings } = useAppData();
   const toast = useToast();
   const [filter, setFilter] = useState<'pending' | 'all'>('pending');
   const [sel, setSel] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
+  const [bulkMin, setBulkMin] = useState(settings.enrichment.bulkApproveMin ?? 0.8);
+  const [bulking, setBulking] = useState(false);
   const [svcId, setSvcId] = useState(catalog.services[0]?.id ?? '');
   const [llmId, setLlmId] = useState(activeLlm?.id ?? llms[0]?.id ?? '');
   const [runNote, setRunNote] = useState<{ tone: 'crit' | 'info'; text: string } | null>(null);
@@ -31,8 +33,8 @@ export default function Enrichment() {
       const r = await api.runEnrichment({ serviceId: svcId, llmId });
       reload();
       await reloadCatalog();
-      toast(<>생성 <b>{r.generated}</b>건 · 코드 해시가 같아 캐시 {r.cacheHits}건{r.memoCalls + r.memoCacheHits > 0 ? <> · 긴 메서드 요약 {r.memoCalls}건 생성, {r.memoCacheHits}건 재사용</> : null}</>);
-      if (r.failed.length) setRunNote({ tone: 'crit', text: `실패 ${r.failed.length}건 — ${r.failed[0]}` });
+      toast(<>{r.generated}건을 생성했습니다.{r.cacheHits > 0 ? <> 변경 없는 {r.cacheHits}건은 건너뛰었습니다.</> : null}</>);
+      if (r.failed.length) setRunNote({ tone: 'crit', text: `${r.failed.length}건을 생성하지 못했습니다. ${r.failed[0]}` });
     } catch (e) {
       setRunNote({ tone: 'crit', text: (e as Error).message });
     } finally {
@@ -40,6 +42,20 @@ export default function Enrichment() {
     }
   };
   const s = data.summary;
+  const bulkReady = data.items.filter((i) => i.status === 'pending' && i.confidence != null && i.confidence >= bulkMin).length;
+  const approveBulk = async () => {
+    setBulking(true);
+    try {
+      const r = await api.approveBulk({ minConfidence: bulkMin });
+      reload();
+      await reloadCatalog();
+      toast(<>{r.approved}건을 승인했습니다.</>);
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setBulking(false);
+    }
+  };
   const items = data.items.filter((i) => filter === 'all' || i.status === 'pending');
   const current = data.items.find((i) => i.id === (sel ?? items[0]?.id));
 
@@ -51,7 +67,7 @@ export default function Enrichment() {
 
   return (
     <>
-      <PageHeader title="명세 보강" desc={<>바뀐 엔드포인트의 호출 경로 코드만 보강 LLM(<code>{llm?.model ?? '미지정'}</code>{llm ? (llm.network === 'external' ? ', 외부' : ', 사내') : ''})에 넘겨 x-routing-hint 초안을 만들고, 사람이 승인합니다.</>}
+      <PageHeader title="힌트 생성" desc={<>코드가 바뀐 API의 라우팅 힌트를 LLM으로 만들고 검토합니다. {llm && <span className="faint">모델 {llm.model}</span>}</>}
         actions={isLive('/enrichment/run') && (
           <>
             {catalog.services.length > 1 && (
@@ -64,29 +80,39 @@ export default function Enrichment() {
                 {llms.map((l) => <option key={l.id} value={l.id}>{l.name}{l.id === activeLlm?.id ? ' (기본)' : ''}</option>)}
               </select>
             )}
-            <button className="btn primary" disabled={running || !svcId || !llmId} onClick={runEnrichment}>{running ? 'LLM 생성 중…' : '보강 실행'}</button>
+            <button className="btn primary" disabled={running || !svcId || !llmId} onClick={runEnrichment}>{running ? '생성 중…' : '힌트 생성'}</button>
           </>
         )} />
       {runNote && <div className={`callout ${runNote.tone}`} style={{ marginBottom: 14 }}>{runNote.text}</div>}
       <div className="row small muted" style={{ gap: 18, margin: '-4px 0 16px' }}>
-        <span>이번 변경으로 재생성 <b className="num" style={{ fontSize: 18, color: 'var(--text)' }}>{s.regenerated}</b>개</span>
-        <span>코드 해시가 같아 캐시 재사용 <b className="num" style={{ fontSize: 18, color: 'var(--text)' }}>{s.cacheHits}</b>개</span>
-        <span>30일 LLM 호출 <b className="num" style={{ fontSize: 18, color: 'var(--text)' }}>{fmt(s.llmCalls30d)}</b>회</span>
+        <span>최근 생성 <b className="num" style={{ fontSize: 18, color: 'var(--text)' }}>{s.regenerated}</b>건</span>
+        <span>변경 없어 건너뜀 <b className="num" style={{ fontSize: 18, color: 'var(--text)' }}>{s.cacheHits}</b>건</span>
+        <span>최근 30일 LLM 호출 <b className="num" style={{ fontSize: 18, color: 'var(--text)' }}>{fmt(s.llmCalls30d)}</b>회</span>
       </div>
 
+      {s.pending > 0 && (
+        <div className="row" style={{ gap: 10, margin: '-4px 0 14px' }}>
+          <span className="small muted">확신도</span>
+          <select className="select" value={bulkMin} onChange={(e) => setBulkMin(+e.target.value)} aria-label="일괄 승인 기준">
+            {[0.9, 0.8, 0.7, 0.6].map((v) => <option key={v} value={v}>{Math.round(v * 100)}% 이상</option>)}
+          </select>
+          <button className="btn" disabled={bulkReady === 0 || bulking} onClick={approveBulk}><Check size={14} />{bulking ? '승인 중…' : `${bulkReady}건 일괄 승인`}</button>
+          {bulkReady < s.pending && <span className="tiny faint">나머지 {s.pending - bulkReady}건은 하나씩 확인하세요.</span>}
+        </div>
+      )}
       <div className="grid" style={{ gridTemplateColumns: '300px minmax(0,1fr)', alignItems: 'start' }}>
         <div className="card">
           <div className="row" style={{ padding: 12, borderBottom: '1px solid var(--border)' }}>
-            <b>보강 제안</b>
+            <b>검토 목록</b>
             <div style={{ marginLeft: 'auto' }}><Seg value={filter} onChange={setFilter} options={[{ value: 'pending', label: `대기 ${s.pending}` }, { value: 'all', label: '전체' }]} /></div>
           </div>
           {items.map((i) => (
             <div key={i.id} className={`list-item ${i.id === current?.id ? 'sel' : ''}`} onClick={() => setSel(i.id)}>
-              <div className="row"><Method m={i.operation.method} /><span className="ellipsis grow" style={{ fontWeight: 500 }}>{i.operation.summary}</span>{i.status !== 'pending' && <Badge tone={STATUS[i.status][1]}>{STATUS[i.status][0]}</Badge>}</div>
+              <div className="row"><Method m={i.operation.method} /><span className="ellipsis grow" style={{ fontWeight: 500 }}>{i.operation.summary}</span>{i.status !== 'pending' ? <Badge tone={STATUS[i.status][1]}>{STATUS[i.status][0]}</Badge> : i.confidence != null && <Conf c={i.confidence} min={bulkMin} />}</div>
               <div className="tiny faint" style={{ marginTop: 3, paddingLeft: 50 }}>{REASON[i.reason][0]} · {ago(i.createdAt)}</div>
             </div>
           ))}
-          {!items.length && <div className="empty">대기 중인 제안이 없습니다</div>}
+          {!items.length && <div className="empty">검토할 항목이 없습니다.</div>}
         </div>
         {current ? <ProposalDetail key={current.id} p={current} onReviewed={onReviewed} /> : <div />}
       </div>
@@ -104,7 +130,7 @@ function ProposalDetail({ p, onReviewed }: { p: EnrichmentProposal; onReviewed: 
     const res = await api.reviewEnrichment(p.id, action, action === 'edit' ? { purpose } : undefined);
     onReviewed(res);
     setEditing(false);
-    toast(action === 'reject' ? '반려했습니다 — 기존 힌트 유지' : '승인했습니다 — 바로 라우팅에 쓰입니다');
+    toast(action === 'reject' ? '반려했습니다. 기존 힌트를 그대로 씁니다.' : '승인했습니다. 지금부터 라우팅에 반영됩니다.');
   };
   const before = p.before;
   const tokens = p.llm.promptTokens + p.llm.completionTokens;
@@ -123,7 +149,7 @@ function ProposalDetail({ p, onReviewed }: { p: EnrichmentProposal; onReviewed: 
       </div>
 
       <div className="grid" style={{ gridTemplateColumns: 'minmax(0,0.9fr) minmax(0,1.2fr)', alignItems: 'start' }}>
-        <Card title="LLM 에 넘긴 코드" sub={`이 경로의 조각만 · ${fmt(p.llm.promptTokens)} tokens`}>
+        <Card title="참고한 코드" sub={`${fmt(p.llm.promptTokens)} 토큰`}>
           {p.changedFiles.length > 0 && (
             <div className="col" style={{ gap: 4, marginBottom: 14 }}>
               <div className="tiny faint">변경 파일</div>
@@ -152,7 +178,7 @@ function ProposalDetail({ p, onReviewed }: { p: EnrichmentProposal; onReviewed: 
         </Card>
 
         <div className="col" style={{ gap: 16 }}>
-          <Card title="생성된 x-routing-hint" sub={before ? '기존 대비 바뀐 부분' : '신규 생성'}
+          <Card title="생성된 힌트" sub={before ? '이전 힌트와 비교' : '새로 생성'}
             actions={p.status === 'pending' && !editing && <button className="btn sm" onClick={() => setEditing(true)}><Pencil size={12} />수정</button>}>
             <div className="col" style={{ gap: 14 }}>
               <DiffField label="purpose" before={before?.purpose} after={p.after.purpose} editing={editing} value={purpose} onChange={setPurpose} />
@@ -167,12 +193,12 @@ function ProposalDetail({ p, onReviewed }: { p: EnrichmentProposal; onReviewed: 
 
           {p.status === 'pending' ? (
             <div className="card row" style={{ padding: 14, gap: 10 }}>
-              <span className="small muted grow">승인하면 힌트 갱신 MR 에 포함됩니다.</span>
+              <span className="small muted grow">{p.confidence != null ? <>확신도 <b className="num">{Math.round(p.confidence * 100)}%</b>{p.confidenceNote ? <span className="faint"> {p.confidenceNote}</span> : null}</> : '승인하면 바로 라우팅에 반영됩니다.'}</span>
               <button className="btn danger" onClick={() => review('reject')}><X size={14} />반려</button>
               {editing ? <button className="btn primary" onClick={() => review('edit')}><Check size={14} />수정 후 승인</button> : <button className="btn primary" onClick={() => review('approve')}><Check size={14} />승인</button>}
             </div>
           ) : (
-            <div className={`callout ${p.status === 'rejected' ? 'crit' : 'good'}`}>{STATUS[p.status][0]} 처리됨 {p.reviewedBy && `· ${p.reviewedBy}`}</div>
+            <div className={`callout ${p.status === 'rejected' ? 'crit' : 'good'}`}>{STATUS[p.status][0]}{p.reviewedBy && ` (${p.reviewedBy})`}</div>
           )}
         </div>
       </div>
@@ -206,4 +232,9 @@ function wordDiff(a: string, b: string) {
     else { out.push(<span key={k++} className="diff-del">{A[i]}</span>); i++; }
   }
   return out;
+}
+
+/** LLM 이 스스로 매긴 확신도. 일괄 승인 기준 이상이면 초록, 아래면 회색 */
+function Conf({ c, min }: { c: number; min: number }) {
+  return <span className="num tiny" style={{ color: c >= min ? 'var(--good-text)' : 'var(--text-3)' }} title="LLM 이 매긴 확신도">{Math.round(c * 100)}%</span>;
 }

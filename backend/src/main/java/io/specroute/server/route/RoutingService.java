@@ -140,20 +140,20 @@ public class RoutingService {
     String outcome, reason;
     if (s1NoneSelected || s2NoneSelected) {
       outcome = "none";
-      reason = String.format("\"해당 없음\" 확률 %.0f%% — API 와 무관한 입력으로 판정", Math.max(s1.noneP(), s2.noneP()) * 100);
+      reason = String.format("맞는 API가 없습니다 (해당 없음 %.0f%%)", Math.max(s1.noneP(), s2.noneP()) * 100);
     } else if (ambiguity != null) {
       outcome = "handoff";
-      reason = String.format("상위 두 후보 확률 차이 %.0f%%p < 모호성 기준 %.0f%%p", ambiguity.gap() * 100, gap * 100);
+      reason = String.format("두 후보의 차이가 %.0f%%p로 작습니다 (기준 %.0f%%p)", ambiguity.gap() * 100, gap * 100);
     } else if (tagBelow) {
       outcome = "handoff";
-      reason = String.format("1차(tag) 최고 확률 %.0f%% < 임계값 %.0f%%", top(s1) * 100, tagThr * 100);
+      reason = String.format("업무 영역 확률이 %.0f%%로 임계값 %.0f%%보다 낮습니다", top(s1) * 100, tagThr * 100);
     } else if (chosenOps.isEmpty()) {
       outcome = "handoff";
-      reason = String.format("2차(operation) 최고 확률 %.0f%% < 임계값 %.0f%%", top(s2) * 100, opThr * 100);
+      reason = String.format("API 확률이 %.0f%%로 임계값 %.0f%%보다 낮습니다", top(s2) * 100, opThr * 100);
     } else {
       outcome = "auto";
-      reason = multi ? String.format("임계값 %.0f%% 이상 operation %d개 선택", opThr * 100, chosenOps.size())
-          : String.format("최고 확률 %.0f%% ≥ 임계값 %.0f%%", chosenOps.get(0).p() * 100, opThr * 100);
+      reason = multi ? String.format("API %d개 선택 (임계값 %.0f%%)", chosenOps.size(), opThr * 100)
+          : String.format("확률 %.0f%% (임계값 %.0f%%)", chosenOps.get(0).p() * 100, opThr * 100);
     }
     List<Api.OperationRef> selected = "auto".equals(outcome)
         ? chosenOps.stream().map(c -> catalog.op(c.opt().id()).map(catalog::ref).orElseThrow()).toList() : List.of();

@@ -14,7 +14,7 @@ export default function Evaluation() {
   const set = sets.find((s) => s.id === setId)!;
   return (
     <>
-      <PageHeader title="평가셋" desc="프로파일별 정답 라벨. CI 게이트의 회귀 테스트와 엔진 비교가 이 라벨로 돌아갑니다."
+      <PageHeader title="평가셋" desc="프로파일별 정답 데이터입니다. 회귀 검증과 엔진 비교에 사용합니다."
         actions={<>
           <button className="btn" onClick={() => toast('few-shot 예시 JSON 을 내보냈습니다 (데모)')}><Download size={14} />few-shot JSON</button>
           <button className="btn" onClick={() => toast('LoRA 학습용 JSONL 을 내보냈습니다 (데모)')}><Download size={14} />LoRA JSONL</button>

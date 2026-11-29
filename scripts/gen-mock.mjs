@@ -562,7 +562,7 @@ write('llms.json', [
 // ───────────── 설정 ─────────────
 write('settings.json', {
   decisionEngine: { activeEngineId: 'jev', allowProfileOverride: true, multiSelectMode: 'independent' },
-  enrichment: { activeLlmId: 'vllm-gpt-oss', promptVersion: 'hint-v3' },
+  enrichment: { activeLlmId: 'vllm-gpt-oss', promptVersion: 'hint-v3', bulkApproveMin: 0.8 },
   thresholds: { tag: 0.55, operation: 0.65, ambiguityGap: 0.15 },
   externalPolicy: { allowExternal: true, allowedDataClasses: ['synthetic', 'public'], requireMasking: true },
   masking: {

@@ -291,6 +291,9 @@ export interface EnrichmentProposal {
   status: 'pending' | 'approved' | 'rejected' | 'edited';
   createdAt: string;
   reviewedBy?: string;
+  /** LLM 이 스스로 매긴 확신도 0~1 (보정된 확률 아님). 일괄 승인 기준으로 쓴다 */
+  confidence?: number | null;
+  confidenceNote?: string | null;
 }
 
 /** POST /api/v1/enrichment/run — 바뀐(또는 힌트 없는) operation 만 LLM 으로 생성 */
@@ -614,7 +617,7 @@ export interface Settings {
   /** multiSelectMode — 다중 선택 프로파일에서 확률을 묻는 방식. independent: 선택지마다 따로(기본) / softmax: 한 번에 나눠 가짐 */
   decisionEngine: { activeEngineId: string; allowProfileOverride: boolean; multiSelectMode?: 'independent' | 'softmax' };
   /** 보강 LLM 목록은 GET /llms, 여기는 기본 LLM 과 프롬프트 버전만 */
-  enrichment: { activeLlmId: string; promptVersion: string };
+  enrichment: { activeLlmId: string; promptVersion: string; bulkApproveMin?: number };
   thresholds: { tag: number; operation: number; ambiguityGap: number };
   externalPolicy: { allowExternal: boolean; allowedDataClasses: ('synthetic' | 'public')[]; requireMasking: boolean };
   masking: { applyTo: 'external-only' | 'all'; rules: MaskRule[] };
@@ -664,4 +667,12 @@ export interface PlaygroundExample {
   profileId: string;
   title: string;
   input: string;
+}
+
+/** POST /enrichment/proposals/approve-bulk */
+export interface BulkApproveResult {
+  approved: number;
+  belowThreshold: number;
+  noConfidence: number;
+  minConfidence: number;
 }

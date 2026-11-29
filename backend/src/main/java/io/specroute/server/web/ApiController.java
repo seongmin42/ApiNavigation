@@ -160,6 +160,11 @@ public class ApiController {
     return enrichment.run(req);
   }
 
+  @PostMapping("/enrichment/proposals/approve-bulk")
+  public Api.BulkApproveResult approveBulk(@RequestBody(required = false) Api.BulkApproveRequest req) {
+    return enrichment.approveBulk(req == null ? new Api.BulkApproveRequest(null, null) : req);
+  }
+
   @PostMapping("/enrichment/proposals/{id}/{action}")
   public Api.EnrichmentProposal review(@PathVariable String id, @PathVariable String action, @RequestBody(required = false) Api.ReviewRequest body) {
     return enrichment.review(id, action, body == null ? null : body.after());
@@ -274,6 +279,12 @@ public class ApiController {
   @PostMapping("/profiles")
   public Api.Profile createProfile(@RequestBody Api.Profile p) {
     return config.create(p);
+  }
+
+  /** 프로파일 수정 (임계값·엔진·질문 등). 플레이그라운드는 프로파일의 임계값으로 판정한다. */
+  @PutMapping("/profiles/{id}")
+  public Api.Profile updateProfile(@PathVariable String id, @RequestBody Api.Profile p) {
+    return config.update(id, p);
   }
 
   @GetMapping("/profiles/{id}/examples")

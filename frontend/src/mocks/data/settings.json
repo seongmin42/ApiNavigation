@@ -6,7 +6,8 @@
   },
   "enrichment": {
     "activeLlmId": "vllm-gpt-oss",
-    "promptVersion": "hint-v3"
+    "promptVersion": "hint-v3",
+    "bulkApproveMin": 0.8
   },
   "thresholds": {
     "tag": 0.55,

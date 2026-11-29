@@ -20,7 +20,7 @@ export default function Profiles() {
   if (!data) return <Loading />;
   return (
     <>
-      <PageHeader title="활용 프로파일" desc="카탈로그와 엔진은 하나. 질문·선택 방식·임계값·후속 액션만 프로파일마다 다릅니다."
+      <PageHeader title="활용 프로파일" desc="용도별로 질문, 대상 서비스, 임계값, 후속 작업을 정합니다."
         actions={<Link to="/profiles/new" className="btn primary"><Plus size={14} />새 프로파일</Link>} />
       <Card flush>
         <table className="table">

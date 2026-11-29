@@ -5,10 +5,10 @@ import { api, useApi } from '../api/client';
 import type { Profile, RouteResult } from '../api/types';
 import { useAppData } from '../AppData';
 import { ProbBars } from '../components/charts';
-import { Card, Loading, Method, NetBadge, PageHeader, Seg } from '../components/ui';
+import { Card, Loading, Method, NetBadge, PageHeader, Seg, useToast } from '../components/ui';
 
 export default function Playground() {
-  const { data: profiles } = useApi(api.profiles);
+  const { data: profiles, setData: setProfiles } = useApi(api.profiles);
   // ?profile=voc&ex=2 — 캡처/데모용 딥링크
   const [params] = useSearchParams();
   const [profileId, setProfileId] = useState(params.get('profile') ?? 'agent-tools');
@@ -17,13 +17,15 @@ export default function Playground() {
   const profile = profiles.find((p) => p.id === profileId) ?? profiles[0];
   return (
     <>
-      <PageHeader title="플레이그라운드" desc="입력 하나를 업무 영역 → API 순서로 두 번 묻고, 확률이 임계값을 넘으면 자동 처리합니다." />
-      <PlaygroundBody key={profileId} profiles={profiles} profile={profile} onProfile={setProfileId} initialExample={profileId === (params.get('profile') ?? 'agent-tools') ? exIndex : 0} />
+      <PageHeader title="플레이그라운드" desc="문장을 넣으면 어떤 API로 연결되는지 확인할 수 있습니다." />
+      <PlaygroundBody key={profileId} profiles={profiles} profile={profile} onProfile={setProfileId}
+        onProfileSaved={(p) => setProfiles(profiles.map((x) => (x.id === p.id ? p : x)))}
+        initialExample={profileId === (params.get('profile') ?? 'agent-tools') ? exIndex : 0} />
     </>
   );
 }
 
-function PlaygroundBody({ profiles, profile, onProfile, initialExample }: { profiles: Profile[]; profile: Profile; onProfile: (id: string) => void; initialExample: number }) {
+function PlaygroundBody({ profiles, profile, onProfile, onProfileSaved, initialExample }: { profiles: Profile[]; profile: Profile; onProfile: (id: string) => void; onProfileSaved: (p: Profile) => void; initialExample: number }) {
   const { engines, engine } = useAppData();
   const { data: examples } = useApi(() => api.profileExamples(profile.id), [profile.id]);
   const [engineId, setEngineId] = useState(profile.engineId);
@@ -32,6 +34,19 @@ function PlaygroundBody({ profiles, profile, onProfile, initialExample }: { prof
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const eng = engine(engineId)!;
+  const toast = useToast();
+  const [thr, setThr] = useState(profile.thresholds);
+  const thrDirty = JSON.stringify(thr) !== JSON.stringify(profile.thresholds);
+  const saveThr = async () => {
+    try {
+      const saved = await api.updateProfile(profile.id, { ...profile, thresholds: thr });
+      onProfileSaved(saved);
+      toast('임계값을 저장했습니다.');
+      if (input) run();
+    } catch (e) {
+      toast((e as Error).message);
+    }
+  };
 
   const run = async (text = input) => {
     if (!text.trim()) return;
@@ -54,7 +69,7 @@ function PlaygroundBody({ profiles, profile, onProfile, initialExample }: { prof
       <div className="card" style={{ position: 'sticky', top: 64 }}>
         <div className="card-body col" style={{ gap: 14, paddingTop: 16 }}>
           <div className="field">
-            <label>활용 프로파일</label>
+            <label>프로파일</label>
             <select className="select" value={profile.id} onChange={(e) => onProfile(e.target.value)}>
               {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
@@ -76,17 +91,33 @@ function PlaygroundBody({ profiles, profile, onProfile, initialExample }: { prof
               </select>
               <NetBadge external={eng.sendsDataExternally} />
             </div>
-            <span className="hint">{eng.sendsDataExternally ? '외부 엔진: 가상·공개 데이터만, 마스킹 강제' : '사내망에서만 처리'}</span>
+            {eng.sendsDataExternally && <span className="hint">외부로 전송되는 엔진입니다. 개인정보는 가려서 보냅니다.</span>}
           </div>
+          <details className="disclosure">
+            <summary>임계값 <span className="faint">영역 {Math.round(profile.thresholds.tag * 100)}%, API {Math.round(profile.thresholds.operation * 100)}%</span></summary>
+            <div className="col" style={{ gap: 8, paddingTop: 10 }}>
+              {(['tag', 'operation', 'ambiguityGap'] as const).map((k) => (
+                <div key={k} className="row small">
+                  <span className="muted" style={{ width: 92 }}>{k === 'tag' ? '업무 영역' : k === 'operation' ? 'API' : '애매함 기준'}</span>
+                  <input type="range" className="grow" min={k === 'ambiguityGap' ? 0.02 : 0.3} max={k === 'ambiguityGap' ? 0.4 : 0.95} step={0.01} value={thr[k]} onChange={(e) => setThr({ ...thr, [k]: +e.target.value })} />
+                  <b className="num" style={{ width: 40, textAlign: 'right' }}>{Math.round(thr[k] * 100)}{k === 'ambiguityGap' ? '%p' : '%'}</b>
+                </div>
+              ))}
+              <div className="row" style={{ gap: 8 }}>
+                <button className="btn sm" disabled={!thrDirty} onClick={saveThr}>이 프로파일에 저장</button>
+                <span className="tiny faint">설정의 기본 임계값은 새 프로파일에만 적용됩니다.</span>
+              </div>
+            </div>
+          </details>
           <button className="btn primary" style={{ height: 36, justifyContent: 'center' }} disabled={running} onClick={() => run()}>
-            <Play size={14} />{running ? '판단 중…' : '라우팅 실행'}
+            <Play size={14} />{running ? '확인 중…' : '실행'}
           </button>
         </div>
       </div>
 
       <div className="col" style={{ gap: 14, opacity: running ? 0.55 : 1, transition: 'opacity .2s' }}>
         {error && <div className="callout crit">{error}</div>}
-        {result ? <ResultView r={result} profile={profile} /> : !error && <div className="empty">입력을 넣고 실행하세요</div>}
+        {result ? <ResultView r={result} profile={profile} /> : !error && <div className="empty">문장을 입력하고 실행하세요.</div>}
       </div>
     </div>
   );
@@ -117,20 +148,20 @@ function ResultView({ r, profile }: { r: RouteResult; profile: Profile }) {
               {r.decision.selected.map((o) => <span key={o.id} className="badge b-outline" style={{ padding: '3px 8px', fontSize: 12 }}><Method m={o.method} />{o.summary}<span className="mono faint">{o.id}</span></span>)}
             </div>
           )}
-          {toolCut && <div className="small mt-8 muted">에이전트에는 도구 <b style={{ color: 'var(--text)' }}>{r.decision.selected.length}개</b>만 노출 · 전체 {catalog.operations.length}개</div>}
-          {r.ambiguity && <div className="small mt-8 muted">구분 모호 <code>{r.ambiguity.a}</code> ↔ <code>{r.ambiguity.b}</code> · 차이 {Math.round(r.ambiguity.gap * 100)}%p · 품질 진단에 기록</div>}
+          {toolCut && <div className="small mt-8 muted">전체 API {catalog.operations.length}개 중 <b style={{ color: 'var(--text)' }}>{r.decision.selected.length}개</b>만 에이전트에 전달합니다.</div>}
+          {r.ambiguity && <div className="small mt-8 muted"><code>{r.ambiguity.a}</code>와 <code>{r.ambiguity.b}</code>의 확률 차이가 {Math.round(r.ambiguity.gap * 100)}%p로 작아 사람에게 넘깁니다.</div>}
         </div>
       </div>
 
-      <Card title="1차 · 업무 영역(tag)" sub={`${s1.question} · ${s1.latencyMs}ms`}>
+      <Card title="1단계: 업무 영역" sub={`${s1.latencyMs}ms`}>
         <ProbBars candidates={s1.candidates} none={s1.none} threshold={s1.threshold} maxRows={3} big />
       </Card>
-      <Card title="2차 · API(operation)" sub={`${s2.question} · ${s2.latencyMs}ms`}>
-        {s2.candidates.length ? <ProbBars candidates={s2.candidates} none={s2.none} threshold={s2.threshold} maxRows={4} big /> : <div className="empty">2차 후보 없음</div>}
+      <Card title="2단계: API" sub={`${s2.latencyMs}ms`}>
+        {s2.candidates.length ? <ProbBars candidates={s2.candidates} none={s2.none} threshold={s2.threshold} maxRows={4} big /> : <div className="empty">해당하는 API가 없습니다.</div>}
       </Card>
 
       <details className="disclosure">
-        <summary>엔진에 실제로 보낸 내용 <span className="faint">마스킹 {r.input.maskedFields.reduce((a, m) => a + m.count, 0)}건 · 후속 액션 {r.actions.length}건 · systemone 페이로드</span></summary>
+        <summary>요청 상세 <span className="faint">마스킹 {r.input.maskedFields.reduce((a, m) => a + m.count, 0)}건, 후속 작업 {r.actions.length}건</span></summary>
         <div className="col" style={{ gap: 12, paddingTop: 12 }}>
           <div className="code light" style={{ whiteSpace: 'pre-wrap' }}>{r.input.masked}</div>
           {r.actions.length > 0 && (
@@ -138,7 +169,7 @@ function ResultView({ r, profile }: { r: RouteResult; profile: Profile }) {
               {r.actions.map((a, i) => <div key={i}><b>{a.label}</b> <span className="faint">· {a.detail}</span></div>)}
             </div>
           )}
-          <div className="row"><Seg value={tab} onChange={setTab} options={[{ value: 's1req', label: '1차 요청' }, { value: 's1res', label: '1차 응답' }, { value: 's2req', label: '2차 요청' }, { value: 's2res', label: '2차 응답' }]} /><span className="tiny faint mono">{eng.endpoint}</span></div>
+          <div className="row"><Seg value={tab} onChange={setTab} options={[{ value: 's1req', label: '1단계 요청' }, { value: 's1res', label: '1단계 응답' }, { value: 's2req', label: '2단계 요청' }, { value: 's2res', label: '2단계 응답' }]} /><span className="tiny faint mono">{eng.endpoint}</span></div>
           <pre className="code" style={{ maxHeight: 280 }}>{JSON.stringify(callJson, null, 2)}</pre>
         </div>
       </details>

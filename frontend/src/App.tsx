@@ -11,18 +11,18 @@ import { NetBadge, useToast } from './components/ui';
 // 핵심 메시지대로 나눈다: 매 요청을 처리하는 쪽(판단 모델) / 코드가 바뀔 때만 도는 쪽(LLM) / 둘의 품질을 재는 쪽
 const NAV = [
   { group: null, items: [{ to: '/', label: '개요', icon: LayoutDashboard }] },
-  { group: '요청 라우팅', note: '매 요청 · 판단 모델', items: [
+  { group: '라우팅', items: [
     { to: '/playground', label: '플레이그라운드', icon: Wand2 },
-    { to: '/profiles', label: '활용 프로파일', icon: SquareStack },
-    { to: '/monitor', label: '라우팅 모니터', icon: Activity },
+    { to: '/profiles', label: '프로파일', icon: SquareStack },
+    { to: '/monitor', label: '모니터링', icon: Activity },
   ] },
-  { group: '명세 관리', note: '코드 변경 시 · LLM', items: [
-    { to: '/services', label: '연결 서비스', icon: Plug },
-    { to: '/catalog', label: 'API 카탈로그', icon: BookOpen },
-    { to: '/enrichment', label: '명세 보강', icon: Sparkles, badge: 'enrich' },
+  { group: 'API 관리', items: [
+    { to: '/services', label: '서비스', icon: Plug },
+    { to: '/catalog', label: 'API 목록', icon: BookOpen },
+    { to: '/enrichment', label: '힌트 생성', icon: Sparkles, badge: 'enrich' },
     { to: '/pipelines', label: '파이프라인', icon: GitPullRequest, badge: 'pipeline' },
   ] },
-  { group: '품질 · 설정', items: [
+  { group: '관리', items: [
     { to: '/evaluation', label: '평가셋', icon: FlaskConical },
     { to: '/settings', label: '설정', icon: SettingsIcon },
   ] },
@@ -40,13 +40,13 @@ export default function App() {
           <BrandMark />
           <div>
             <div className="brand-name">SpecRoute</div>
-            <div className="brand-sub">명세 기반 API 라우팅</div>
+            <div className="brand-sub">API 라우팅</div>
           </div>
         </div>
         <nav className="nav">
           {NAV.map((g, gi) => (
             <div key={gi}>
-              {g.group && <div className="nav-group">{g.group}{'note' in g && g.note && <span className="nav-note">{g.note}</span>}</div>}
+              {g.group && <div className="nav-group">{g.group}</div>}
               {g.items.map((it) => (
                 <NavLink key={it.to} to={it.to} end={it.to === '/'}>
                   <it.icon size={15} strokeWidth={1.75} />{it.label}
@@ -57,15 +57,15 @@ export default function App() {
           ))}
         </nav>
         <div className="sidebar-foot">
-          <div>v0.1 · 1단계 UI 목업</div>
-          <div>데이터 {API_MODE === 'mock' ? '목업 JSON' : '백엔드 API'}</div>
+          <div>v0.1</div>
+          <div>{API_MODE === 'mock' ? '목업 데이터' : ''}</div>
         </div>
       </aside>
       <div className="main">
         <div className="sheet">
           <header className="topbar">
             {API_MODE === 'mock' && <span className="env-flag" title="모든 서비스명·수치는 가상입니다">가상 데이터</span>}
-            {API_MODE === 'live' && <span className="env-flag live" title="카탈로그·명세 보강·플레이그라운드·설정은 실제 백엔드, 개요·모니터·파이프라인·평가셋은 목업">실연동 · 일부 화면 목업</span>}
+            {API_MODE === 'live' && <span className="env-flag live" title="개요, 모니터링, 파이프라인, 평가셋은 예시 화면입니다">일부 예시 화면 포함</span>}
             <div className="spacer" />
             <EngineSwitcher />
             <button className="user-chip btn ghost">관리자</button>
@@ -115,10 +115,10 @@ function EngineSwitcher() {
       </button>
       {open && (
         <div className="card" style={{ position: 'absolute', right: 0, top: 38, width: 360, zIndex: 30, padding: 6, boxShadow: '0 10px 28px rgba(30,28,24,.12)' }}>
-          <div className="tiny faint" style={{ padding: '6px 10px' }}>기본 판단 엔진 (systemone 호환 어댑터) · 프로파일별 재정의 가능</div>
+          <div className="tiny faint" style={{ padding: '6px 10px' }}>기본 판단 엔진</div>
           {decisionEngines.map((e) => (
             <div key={e.id} className={`list-item ${e.id === active.id ? 'sel' : ''}`} style={{ borderRadius: 6, borderBottom: 0 }}
-              onClick={async () => { await setActiveEngine(e.id); setOpen(false); toast(<>기본 판단 엔진을 <b>{e.name}</b>(으)로 전환했습니다</>); }}>
+              onClick={async () => { await setActiveEngine(e.id); setOpen(false); toast(<>기본 판단 엔진을 {e.name}(으)로 바꿨습니다.</>); }}>
               <div className="row">
                 <b>{e.name}</b><NetBadge external={e.sendsDataExternally} />
                 <span className="faint tiny" style={{ marginLeft: 'auto' }}>{e.vendor}</span>

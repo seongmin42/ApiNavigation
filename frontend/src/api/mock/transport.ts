@@ -153,7 +153,17 @@ const routes: [string, string, Handler][] = [
     return { ok: true, modelFound: true, models: [l.model], latencyMs: 38, message: `연결됨 · 모델 ${l.model} 확인 (목업)` };
   }],
 
-  ['GET', '/enrichment/proposals', () => db.enrichment],
+  ['GET', '/enrichment/proposals', () => ({ ...db.enrichment, items: db.enrichment.items.map((i) => ({ ...i, confidence: i.confidence ?? mockConfidence(i.id) })) })],
+  ['POST', '/enrichment/proposals/approve-bulk', (_p, _q, body: { minConfidence?: number }) => {
+    const min = body?.minConfidence ?? 0.8;
+    let approved = 0, below = 0;
+    for (const i of db.enrichment.items) {
+      if (i.status !== 'pending') continue;
+      if ((i.confidence ?? mockConfidence(i.id)) >= min) { i.status = 'approved'; i.reviewedBy = '나 (데모)'; approved++; } else below++;
+    }
+    db.enrichment.summary.pending = db.enrichment.items.filter((x) => x.status === 'pending').length;
+    return { approved, belowThreshold: below, noConfidence: 0, minConfidence: min };
+  }],
   ['POST', '/enrichment/proposals/:id/:action', (p, _q, body) => {
     const item = db.enrichment.items.find((x) => x.id === p.id) ?? notFound(p.id);
     item.status = p.action === 'approve' ? 'approved' : p.action === 'reject' ? 'rejected' : 'edited';
@@ -167,6 +177,12 @@ const routes: [string, string, Handler][] = [
 
   ['GET', '/profiles', () => db.profiles],
   ['GET', '/profiles/:id', (p) => db.profiles.find((x) => x.id === p.id) ?? notFound(p.id)],
+  ['PUT', '/profiles/:id', (p, _q, body: Profile) => {
+    const i = db.profiles.findIndex((x) => x.id === p.id);
+    if (i < 0) notFound(p.id);
+    db.profiles[i] = { ...db.profiles[i], thresholds: body.thresholds ?? db.profiles[i].thresholds };
+    return db.profiles[i];
+  }],
   ['GET', '/profiles/:id/examples', (p) => examples.filter((e) => e.profileId === p.id)],
   ['POST', '/profiles', (_p, _q, body: Profile) => {
     const now = new Date().toISOString();
@@ -244,6 +260,13 @@ function toRecord(s: CatalogResponse['services'][number]): ServiceRecord {
       commitMismatch: s.id === 'settlement-service',
     } : null,
   };
+}
+
+/** 목업 확신도: 제안 ID 로 고정된 0.55~0.97 */
+function mockConfidence(id: string) {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return Math.round((0.55 + (h % 43) / 100) * 100) / 100;
 }
 
 function notFound(what: string): never {

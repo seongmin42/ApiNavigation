@@ -85,13 +85,18 @@ public final class Api {
 
   public record EnrichmentProposal(String id, OperationRef operation, Trigger trigger, String reason, List<ChangedFile> changedFiles,
       CodePath codePath, String originalDescription, RoutingHint before, RoutingHint after, LlmMeta llm, String status,
-      String createdAt, String reviewedBy) {
+      String createdAt, String reviewedBy, Double confidence, String confidenceNote) {
 
     public EnrichmentProposal reviewed(String newStatus, RoutingHint newAfter, String reviewer) {
       return new EnrichmentProposal(id, operation, trigger, reason, changedFiles, codePath, originalDescription, before,
-          newAfter, llm, newStatus, createdAt, reviewer);
+          newAfter, llm, newStatus, createdAt, reviewer, confidence, confidenceNote);
     }
   }
+
+  /** 확신도 기준 일괄 승인. */
+  public record BulkApproveRequest(Double minConfidence, String serviceId) {}
+
+  public record BulkApproveResult(int approved, int belowThreshold, int noConfidence, double minConfidence) {}
 
   public record EnrichmentSummary(int totalOperations, int cacheHits, int regenerated, int pending, int llmCalls30d, long llmTokens30d) {}
 

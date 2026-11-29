@@ -17,7 +17,7 @@ export default function Overview() {
     <>
       <PageHeader
         title="개요"
-        desc="요청마다 판단 모델이 tag → operation 을 고르고, LLM 은 코드가 바뀐 엔드포인트의 설명을 고칠 때만 호출됩니다."
+        desc="요청은 판단 모델이 처리하고, LLM은 코드가 바뀔 때만 사용합니다."
       />
 
       <KpiStrip>

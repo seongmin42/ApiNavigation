@@ -45,10 +45,10 @@ export function ProbBars({ candidates, none, threshold, maxRows = 8, big = false
       ))}
       {candidates.length > rows.length && (
         <div className="tiny faint" style={{ padding: '2px 0 4px' }}>
-          나머지 {candidates.length - rows.length}개 · 모두 {Math.round(Math.max(...candidates.slice(rows.length).map((c) => c.p)) * 100)}% 이하
+          나머지 {candidates.length - rows.length}개는 {Math.round(Math.max(...candidates.slice(rows.length).map((c) => c.p)) * 100)}% 이하
         </div>
       )}
-      {none && <ProbRow label="해당 없음" sub="적합한 선택지 없음 → 이관/거절" p={none.p} threshold={threshold} color="var(--none)" selected={none.selected} big={big} dashed />}
+      {none && <ProbRow label="해당 없음" sub="맞는 항목이 없음" p={none.p} threshold={threshold} color="var(--none)" selected={none.selected} big={big} dashed />}
     </div>
   );
 }

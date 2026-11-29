@@ -6,7 +6,8 @@
   },
   "enrichment": {
     "activeLlmId": "gemini-flash-lite",
-    "promptVersion": "hint-v1"
+    "promptVersion": "hint-v1",
+    "bulkApproveMin": 0.8
   },
   "thresholds": {
     "tag": 0.55,

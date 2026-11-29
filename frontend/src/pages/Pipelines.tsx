@@ -18,7 +18,7 @@ export default function Pipelines() {
   const cur = runs.find((r) => r.id === (sel ?? runs[0].id))!;
   return (
     <>
-      <PageHeader title="파이프라인" desc="서비스 CI 가 코드 분석을 보내면 호출 경로가 바뀐 엔드포인트의 힌트만 다시 만들고, 회귀 게이트를 통과한 것만 사람 검토로 올립니다."
+      <PageHeader title="파이프라인" desc="코드가 바뀐 API만 힌트를 다시 만들고, 검증을 통과한 것만 검토로 올립니다."
         actions={<span className="small faint">Jenkins · GitLab CI 확장 예정</span>} />
       <div className="grid" style={{ gridTemplateColumns: '300px minmax(0,1fr)', alignItems: 'start' }}>
         <div className="card">
@@ -66,7 +66,7 @@ function RunDetail({ run, onUpdate }: { run: PipelineRun; onUpdate: (r: Pipeline
       </Card>
 
       <div className="grid g-2" style={{ alignItems: 'start' }}>
-        <Card title="영향 분석" sub="diff → 호출 경로 역추적">
+        <Card title="영향 분석">
           <div className="grid" style={{ gridTemplateColumns: '1fr 24px 1fr', alignItems: 'center' }}>
             <div className="col" style={{ gap: 4 }}>
               <div className="tiny faint">변경 파일 {run.affected.files.length}</div>
@@ -85,7 +85,7 @@ function RunDetail({ run, onUpdate }: { run: PipelineRun; onUpdate: (r: Pipeline
       </div>
 
       {run.specMr && (
-        <Card title="힌트 검토" sub="SpecRoute 에서 승인 · 코드 저장소에는 MR 을 만들지 않음">
+        <Card title="힌트 검토">
           <div className="row" style={{ gap: 12 }}>
             <GitPullRequest size={16} color="var(--text-2)" />
             <div className="grow">

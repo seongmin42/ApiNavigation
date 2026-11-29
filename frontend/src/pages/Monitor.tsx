@@ -18,7 +18,7 @@ export default function Monitor() {
   const thrIdx = stats.confidenceHistogram.findIndex((b) => b.bin >= stats.threshold);
   return (
     <>
-      <PageHeader title="라우팅 모니터" desc="이관된 건에 정답을 지정하면 그대로 평가셋 라벨이 됩니다." />
+      <PageHeader title="라우팅 모니터" desc="넘겨받은 요청에 정답을 지정하면 평가셋에 추가됩니다." />
       <KpiStrip>
         <Stat label="7일 요청" value={fmt(t.requests)} unit="건" />
         <Stat label="자동 처리" value={pct(t.auto / t.requests)} sub={`${fmt(t.auto)}건`} />

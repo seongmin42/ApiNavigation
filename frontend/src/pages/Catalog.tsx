@@ -15,11 +15,11 @@ export default function Catalog() {
   const ops = catalog.operations;
   return (
     <>
-      <PageHeader title="API 카탈로그" desc={<>서비스 {catalog.services.length}개 · operation {ops.length}개. 원본 description 은 그대로 두고, 판단용 설명은 <code>x-routing-hint</code> 로 따로 붙입니다.</>}
-        actions={<Link className="btn" to="/services">명세 URL 관리</Link>} />
+      <PageHeader title="API 목록" desc={<>서비스 {catalog.services.length}개, API {ops.length}개</>}
+        actions={<Link className="btn" to="/services">서비스 관리</Link>} />
       <Tabs value={tab} onChange={setTab} tabs={[
-        { value: 'tree', label: 'operation' },
-        { value: 'pairs', label: <>구분 안 되는 쌍 <span className="faint num">{openPairs}</span></> },
+        { value: 'tree', label: 'API' },
+        { value: 'pairs', label: <>헷갈리는 API <span className="faint num">{openPairs}</span></> },
       ]} />
       {tab === 'tree' && <TreeView />}
       {tab === 'pairs' && pairs && <PairsView pairs={pairs} />}
@@ -45,11 +45,11 @@ function TreeView() {
         <div style={{ padding: 12, borderBottom: '1px solid var(--border)' }} className="col">
           <div className="row" style={{ position: 'relative' }}>
             <Search size={14} style={{ position: 'absolute', left: 10, color: 'var(--text-3)' }} />
-            <input className="input grow" style={{ paddingLeft: 30 }} placeholder="operation, 경로, 요약 검색" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="input grow" style={{ paddingLeft: 30 }} placeholder="이름, 경로로 검색" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
           <div className="row">
-            <span className="tiny faint">tag 기준</span>
-            <Seg value={mode} onChange={setMode} options={[{ value: 'domain', label: '업무 도메인' }, { value: 'controller', label: '컨트롤러 (원본)' }]} />
+            <span className="tiny faint">묶음</span>
+            <Seg value={mode} onChange={setMode} options={[{ value: 'domain', label: '업무 영역' }, { value: 'controller', label: '컨트롤러' }]} />
           </div>
         </div>
         <div className="tree scroll-y" style={{ maxHeight: 'calc(100vh - 250px)', padding: 6 }}>
@@ -73,7 +73,7 @@ function TreeView() {
                         <div key={o.id} className={`tree-op ${o.id === selected ? 'sel' : ''}`} onClick={() => nav(`/catalog/${o.id}`)}>
                           <Method m={o.method} />
                           <span className="grow ellipsis">{o.summary}</span>
-                          {o.confusableCount > 0 && <AlertTriangle size={13} color="var(--warn-text)" aria-label="구분 안 되는 쌍" />}
+                          {o.confusableCount > 0 && <AlertTriangle size={13} color="var(--warn-text)" aria-label="헷갈리는 API" />}
                           {o.hintStatus !== 'approved' && <span className="dot" style={{ background: o.hintStatus === 'missing' ? 'var(--crit)' : 'var(--warn)' }} title={o.hintStatus} />}
                           <QualityPill score={o.quality} />
                         </div>
@@ -86,13 +86,13 @@ function TreeView() {
           })}
         </div>
       </div>
-      {selected ? <OperationPanel id={selected} /> : <div className="faint small" style={{ padding: 24 }}>operation 이 없습니다. <Link to="/services?new">연결 서비스</Link>에서 명세 URL 을 등록하세요.</div>}
+      {selected ? <OperationPanel id={selected} /> : <div className="faint small" style={{ padding: 24 }}>API가 없습니다. <Link to="/services?new">서비스를 등록</Link>하세요.</div>}
     </div>
   );
 }
 
 const HINT_STATUS: Record<string, [string, 'green' | 'amber' | 'red' | 'neutral']> = {
-  approved: ['힌트 승인됨', 'green'], pending: ['검토 대기', 'amber'], missing: ['힌트 없음', 'red'], stale: ['코드 변경됨(stale)', 'amber'],
+  approved: ['힌트 있음', 'green'], pending: ['검토 대기', 'amber'], missing: ['힌트 없음', 'red'], stale: ['코드 변경됨', 'amber'],
 };
 
 function OperationPanel({ id }: { id: string }) {
@@ -106,9 +106,9 @@ function OperationPanel({ id }: { id: string }) {
         <div className="row wrap" style={{ gap: 10 }}>
           <Method m={op.method} />
           <code style={{ fontSize: 13 }}>{op.path}</code>
-          <span className="faint small">{serviceName(op.serviceId)} · 품질 {op.qualityBefore} → <b style={{ color: 'var(--text)' }}>{op.quality}</b></span>
+          <span className="faint small">{serviceName(op.serviceId)} · 품질 점수 {op.qualityBefore} → <b style={{ color: 'var(--text)' }}>{op.quality}</b></span>
           {op.hintStatus !== 'approved' && <Badge tone={ht}>{hs}</Badge>}
-          <Link className="btn sm" style={{ marginLeft: 'auto' }} to="/playground"><Wand2 size={13} />플레이그라운드에서 시험</Link>
+          <Link className="btn sm" style={{ marginLeft: 'auto' }} to="/playground"><Wand2 size={13} />테스트</Link>
         </div>
         <div className="row mt-8" style={{ gap: 10, alignItems: 'baseline' }}>
           <h2 style={{ fontSize: 19 }}>{op.summary}</h2>
@@ -117,28 +117,28 @@ function OperationPanel({ id }: { id: string }) {
       </div>
 
       <div className="grid g-2">
-        <Card title="원본 description" sub="개발자가 쓴 그대로 · 수정하지 않음">
-          {op.description ? <p style={{ margin: 0, fontSize: 14 }}>{op.description}</p> : <div className="callout warn"><AlertTriangle size={15} />비어 있음. summary "{op.summary}" 한 줄로는 비슷한 API 와 구분할 근거가 없습니다.</div>}
+        <Card title="설명 (원본)" sub="코드에 작성된 그대로">
+          {op.description ? <p style={{ margin: 0, fontSize: 14 }}>{op.description}</p> : <div className="callout warn"><AlertTriangle size={15} />설명이 없습니다. 이름만으로는 비슷한 API와 구분하기 어렵습니다.</div>}
         </Card>
-        <Card title="x-routing-hint" sub={!op.routingHint ? 'SpecRoute 가 관리 · 코드에 두지 않음' : op.hintSource === 'edited' ? `사람이 고쳐 승인 · ${op.routingHint.generatedBy.model} 초안` : `${op.routingHint.generatedBy.model} 생성 · 승인됨 · ${ago(op.routingHint.generatedBy.generatedAt)}`}>
-          {op.routingHint ? <HintView hint={op.routingHint} /> : <div className="callout crit"><AlertTriangle size={15} />{op.hintStatus === 'pending' ? '아직 없음. 명세 보강에서 검토 대기 중입니다.' : '아직 없음. 명세 보강에서 생성하세요.'}</div>}
+        <Card title="라우팅 힌트" sub={!op.routingHint ? '' : op.hintSource === 'edited' ? `직접 수정함 · ${op.routingHint.generatedBy.model} 초안` : `${op.routingHint.generatedBy.model} 생성 · 승인됨 · ${ago(op.routingHint.generatedBy.generatedAt)}`}>
+          {op.routingHint ? <HintView hint={op.routingHint} /> : <div className="callout crit"><AlertTriangle size={15} />{op.hintStatus === 'pending' ? '검토 대기 중입니다.' : '힌트가 없습니다. 힌트 생성에서 만드세요.'}</div>}
         </Card>
       </div>
 
       {op.confusables.map((c) => (
         <div key={c.pairId} className="callout warn" style={{ alignItems: 'center' }}>
           <AlertTriangle size={15} />
-          <span><b>{op.summary}</b> ↔ <Link to={`/catalog/${c.other.id}`}><b>{c.other.summary}</b></Link> 확률이 {pct(c.overlap, 0)} 겹칩니다 (최근 7일 {c.occurrences}건). <code>notFor</code> 에 판단 기준을 적어 해소합니다.</span>
+          <span><b>{op.summary}</b> ↔ <Link to={`/catalog/${c.other.id}`}><b>{c.other.summary}</b></Link> 최근 7일 {c.occurrences}번 헷갈렸습니다(겹침 {pct(c.overlap, 0)}). 힌트의 notFor에 구분 기준을 적어 주세요.</span>
         </div>
       ))}
 
       <details className="disclosure">
-        <summary>근거 보기 <span className="faint">CI 가 보낸 호출 경로 · 판단 모델이 받는 힌트 · 품질 점수</span></summary>
+        <summary>코드와 품질 점수</summary>
         <div className="grid" style={{ gridTemplateColumns: 'minmax(0,1.4fr) minmax(0,1fr)', paddingTop: 12, alignItems: 'start' }}>
           <pre className="code" style={{ maxHeight: 340 }}>{codePreview(op)}</pre>
           <div className="col" style={{ gap: 14 }}>
             <div>
-              <div className="small faint" style={{ marginBottom: 6 }}>호출 경로 · commit {op.codePath.commit}</div>
+              <div className="small faint" style={{ marginBottom: 6 }}>호출 경로 ({op.codePath.commit || '분석 없음'})</div>
               {op.codePath.nodes.filter((n) => n.layer !== 'sql').map((n, i) => (
                 <div key={`${n.layer}-${i}`} className="row small" style={{ marginBottom: 4 }}><span className="faint" style={{ width: 70 }}>{n.layer}</span><code className="ellipsis">{n.symbol}</code></div>
               ))}
@@ -171,15 +171,15 @@ export function HintView({ hint, compact }: { hint: Pick<RoutingHint, 'purpose' 
 /** 근거 보기: CI 분석기가 보낸 코드 조각(컨트롤러 → 서비스 → SQL). 힌트는 코드가 아니라 SpecRoute 에 있다(ARCHITECTURE §6.1). */
 function codePreview(op: OperationDetail) {
   const nodes = op.codePath.nodes.filter((n) => n.layer === 'controller' || n.layer === 'service' || n.layer === 'mapper');
-  if (!nodes.length) return '// 코드 분석 없음 — 서비스 CI 에서 specroute-analyzer 를 돌리면 호출 경로가 붙습니다.\n// 그 전까지 보강은 명세(summary·description·파라미터)만으로 합니다.';
+  if (!nodes.length) return '// 코드 분석 결과가 없습니다.\n// 서비스의 CI에서 코드 분석을 실행하면 여기에 표시됩니다.';
   return nodes.map((n) => `// ${n.layer} · ${n.file}:${n.line}\n${n.snippet}`).join('\n\n');
 }
 
 function PairsView({ pairs }: { pairs: import('../api/types').ConfusablePair[] }) {
   return (
-    <Card title="구분 안 되는 쌍" sub="라우팅 시 상위 두 후보의 확률 차이가 작았던 operation 쌍 · 스펙 품질 진단" flush>
+    <Card title="헷갈리는 API" sub="라우팅할 때 확률 차이가 작았던 API 쌍" flush>
       <table className="table">
-        <thead><tr><th>operation A</th><th /><th>operation B</th><th style={{ width: 180 }}>확률 겹침</th><th className="num">발생</th><th>상태</th><th>개선 제안</th></tr></thead>
+        <thead><tr><th>API A</th><th /><th>API B</th><th style={{ width: 180 }}>겹침</th><th className="num">횟수</th><th>상태</th><th>제안</th></tr></thead>
         <tbody>
           {pairs.map((p) => (
             <tr key={p.id}>

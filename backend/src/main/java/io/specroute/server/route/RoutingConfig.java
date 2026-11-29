@@ -95,6 +95,24 @@ public class RoutingConfig {
     return withStats(saved);
   }
 
+  public Api.Profile update(String id, Api.Profile p) {
+    Api.Profile cur = store.profile(id).orElseThrow(() -> new java.util.NoSuchElementException("프로파일 없음: " + id));
+    Api.Thresholds t = p.thresholds() == null ? cur.thresholds() : p.thresholds();
+    if (t.tag() < 0 || t.tag() > 1 || t.operation() < 0 || t.operation() > 1 || t.ambiguityGap() < 0 || t.ambiguityGap() > 1) {
+      throw new IllegalArgumentException("임계값은 0~1 사이로 입력하세요.");
+    }
+    Api.Profile saved = new Api.Profile(id, or(p.name(), cur.name()), cur.useCase(), or(p.description(), cur.description()), cur.inputType(),
+        p.scope() == null ? cur.scope() : p.scope(), p.questions() == null ? cur.questions() : p.questions(), cur.selection(),
+        p.maxSelections() > 0 ? p.maxSelections() : cur.maxSelections(), t, or(p.engineId(), cur.engineId()), p.masking(), cur.fewShot(),
+        p.actions() == null ? cur.actions() : p.actions(), cur.status(), null, cur.createdAt(), Instant.now().toString());
+    store.saveProfile(saved);
+    return withStats(saved);
+  }
+
+  private static String or(String v, String d) {
+    return v == null || v.isBlank() ? d : v;
+  }
+
   public List<Api.PlaygroundExample> examples(String profileId) {
     return examples.getOrDefault(profileId, List.of());
   }

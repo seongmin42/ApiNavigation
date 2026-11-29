@@ -52,7 +52,7 @@ export default function ProfileWizard() {
 
   return (
     <>
-      <PageHeader title="새 활용 프로파일" desc="엔진과 카탈로그는 그대로 두고 설정만으로 유스케이스를 추가합니다." />
+      <PageHeader title="새 활용 프로파일" desc="새 용도에 맞는 라우팅 설정을 만듭니다." />
       <div className="steps">
         {steps.map((s, i) => <div key={s} className={`step ${i === step ? 'on' : i < step ? 'done' : ''}`}><span className="n">{i < step ? <Check size={12} /> : i + 1}</span>{s}</div>)}
       </div>
@@ -103,7 +103,7 @@ export default function ProfileWizard() {
               operation {catalog.services.filter((s) => d.scope.serviceIds.includes(s.id)).reduce((a, s) => a + s.counts.operations, 0)}개
             </div>
           </Card>
-          <Card title="질문 템플릿" sub="systemone choice 질문의 prompt">
+          <Card title="질문 템플릿" sub="판단 엔진에 전달할 질문">
             <div className="col" style={{ gap: 12 }}>
               <div className="field"><label>1차 (tag)</label><textarea className="textarea" rows={2} value={d.questions.tag} onChange={(e) => set({ questions: { ...d.questions, tag: e.target.value } })} /></div>
               <div className="field"><label>2차 (operation)</label><textarea className="textarea" rows={2} value={d.questions.operation} onChange={(e) => set({ questions: { ...d.questions, operation: e.target.value } })} /></div>
@@ -138,7 +138,7 @@ export default function ProfileWizard() {
               ]} none={{ p: 0.04, selected: false }} />
             </div>
           </Card>
-          <Card title="판단 엔진" sub="어댑터로 교체 가능">
+          <Card title="판단 엔진">
             <div className="col" style={{ gap: 8 }}>
               {engines.filter((e) => e.kind === 'systemone' || e.kind === 'mock').map((e) => (
                 <div key={e.id} className={`option-card ${d.engineId === e.id ? 'on' : ''}`} onClick={() => set({ engineId: e.id, masking: e.sendsDataExternally ? true : d.masking })}>
@@ -171,7 +171,7 @@ export default function ProfileWizard() {
               })}
             </div>
           </Card>
-          <Card title="검토" sub="POST /api/v1/profiles 요청 본문">
+          <Card title="검토">
             <pre className="code" style={{ maxHeight: 460 }}>{JSON.stringify(d, null, 2)}</pre>
           </Card>
         </div>

@@ -297,7 +297,7 @@ b, strong { font-weight: 600; }
 .callout.warn { border-color: var(--warn); background: var(--warn-bg); color: #5f4100; }
 .callout.info { border-color: var(--accent-line); }
 .callout.crit { border-color: var(--crit); background: var(--crit-bg); color: #7d1d1e; }
-.callout.good { border-color: var(--good); }
+.callout.good { border-color: var(--good); background: var(--good-bg); color: #14532d; }
 .callout.good svg { color: var(--good-text); }
 .divider { height: 1px; background: var(--border); margin: 14px 0; }
 .list-item { padding: 9px 16px; border-bottom: 1px solid var(--grid); cursor: pointer; }

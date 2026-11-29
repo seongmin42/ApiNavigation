@@ -48,6 +48,9 @@ public class EnrichmentService {
       - notFor: 아래 '같은 서비스의 다른 operation' 중 헷갈릴 만한 것만 0~3개. operationId 는 목록에 있는 값을 그대로 쓴다.
         reason 은 "이런 상황이면 그쪽을 쓴다"는 판단 기준을 짧게.
       - examples: 사용자가 실제로 할 법한 한국어 요청 2~3개. 서로 표현을 다르게.
+      - confidence: 이 힌트가 주어진 명세·코드로 얼마나 뒷받침되는지 0~1. 코드 분석이 없거나, 비슷한 API 와 구분할 근거가 코드에 없거나,
+        추측한 내용이 있으면 낮게(0.6 이하) 준다. 근거가 분명하면 높게.
+      - confidenceNote: confidence 를 그렇게 준 이유 한 줄(예: "취소 조건이 코드에 명확함", "보류와 구분 근거가 summary 뿐").
       - 모두 한국어로 쓴다.
       """;
 
@@ -59,8 +62,10 @@ public class EnrichmentService {
           "notFor", Map.of("type", "array", "items", Map.of("type", "object",
               "properties", Map.of("operationId", Map.of("type", "string"), "reason", Map.of("type", "string")),
               "required", List.of("operationId", "reason"))),
-          "examples", Map.of("type", "array", "items", Map.of("type", "string"))),
-      "required", List.of("purpose", "useWhen", "notFor", "examples"));
+          "examples", Map.of("type", "array", "items", Map.of("type", "string")),
+          "confidence", Map.of("type", "number"),
+          "confidenceNote", Map.of("type", "string")),
+      "required", List.of("purpose", "useWhen", "notFor", "examples", "confidence", "confidenceNote"));
 
   private final CatalogService catalog;
   private final LlmClient llm;
@@ -158,7 +163,41 @@ public class EnrichmentService {
     return new Api.EnrichmentProposal("ep-" + UUID.randomUUID().toString().substring(0, 8), catalog.ref(o),
         new Api.Trigger("manual", null, o.codePath().commit(), null), reason, List.of(), o.codePath(), o.description(), before, after,
         new Api.LlmMeta(r.model(), cfg.baseUrl(), r.promptTokens(), r.completionTokens(), r.latencyMs()), "pending",
-        Instant.now().toString(), null);
+        Instant.now().toString(), null, confidence(r.json()), r.json().path("confidenceNote").asText("").strip());
+  }
+
+  /** LLM 이 스스로 매긴 확신도(0~1). 보정된 확률이 아니라 "검토를 먼저 볼 것" 을 고르는 대략적인 신호로 쓴다. */
+  private static Double confidence(JsonNode j) {
+    if (!j.path("confidence").isNumber()) {
+      return null;
+    }
+    double c = j.path("confidence").asDouble();
+    if (c > 1 && c <= 100) {
+      c = c / 100; // 0~100 으로 답한 경우
+    }
+    return Math.round(Math.max(0, Math.min(1, c)) * 100) / 100.0;
+  }
+
+  /** 확신도가 기준 이상인 검토 대기 제안만 일괄 승인한다. 확신도가 없는 제안(이전에 만든 것)은 건너뛴다. */
+  public synchronized Api.BulkApproveResult approveBulk(Api.BulkApproveRequest req) {
+    double min = req.minConfidence() == null ? 0.8 : req.minConfidence();
+    int approved = 0, below = 0, none = 0;
+    for (Api.EnrichmentProposal p : store.proposals()) {
+      if (!"pending".equals(p.status()) || (req.serviceId() != null && !req.serviceId().isBlank()
+          && !req.serviceId().equals(p.operation().serviceId()))) {
+        continue;
+      }
+      if (p.confidence() == null) {
+        none++;
+      } else if (p.confidence() < min) {
+        below++;
+      } else {
+        review(p.id(), "approve", null);
+        approved++;
+      }
+    }
+    log.info("일괄 승인 (확신도 ≥ {}): 승인 {}, 기준 미달 {}, 확신도 없음 {}", min, approved, below, none);
+    return new Api.BulkApproveResult(approved, below, none, min);
   }
 
   String userPrompt(Op o, ServiceState svc, LlmDef cfg, MemoStats memo) {
