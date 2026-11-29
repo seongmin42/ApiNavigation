@@ -10,6 +10,13 @@ spring:
   sql:
     init:
       mode: always
+  # DB 조회용 브라우저 콘솔 (로컬 개발 전용) — http://localhost:8080/h2-console. 이 컴퓨터에서만 열린다
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
 
 specroute:
   data-dir: ./data            # specroute.mv.db — 모든 상태(H2 파일 DB)
