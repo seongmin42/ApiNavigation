@@ -176,6 +176,31 @@ public class RoutingConfig {
         List.of(new Api.ProfileAction("webhook", "셀프서비스 안내", "auto", Map.of("channel", "현장 메신저")),
             new Api.ProfileAction("ticket", "헬프데스크 티켓", "handoff", Map.of("queue", "MES 헬프데스크"))),
         "active", null, now, now));
+    // 같은 API 목록·같은 판단 엔진으로 성격이 다른 일을 처리한다 — 질문·입력 형식·선택 방식·임계값·후속 작업만 다르다
+    profiles.put("mes-cr", new Api.Profile("mes-cr", "변경요청 영향 분석", "cr-impact",
+        "변경요청서(CR)를 받아 손봐야 할 API 를 고른다. 수정 범위 산정과 테스트 대상 선정에 쓴다.",
+        "change-request", new Api.Scope(scope, "domain"),
+        new Api.Questions("이 변경요청은 어느 업무 영역의 기능을 바꾸는가?", "이 변경요청을 반영하려면 수정해야 하는 API 는?"),
+        "multi", 4, new Api.Thresholds(0.45, 0.5, 0.1), "mock-kanana", false, new Api.FewShot(false, 0),
+        List.of(new Api.ProfileAction("report", "영향 분석 리포트", "always", Map.of("format", "markdown")),
+            new Api.ProfileAction("handoff", "분석 담당자 검토", "handoff", Map.of("queue", "MES 개발팀"))),
+        "active", null, now, now));
+    profiles.put("mes-if", new Api.Profile("mes-if", "외부 연계 매핑", "interface-mapping",
+        "외부 시스템(ERP·설비·창고)이 보내는 전문 설명을 받아, 우리 쪽에서 처리할 API 하나를 찾는다. 연계 설계 초안에 쓴다.",
+        "interface-spec", new Api.Scope(scope, "domain"),
+        new Api.Questions("이 연계 전문은 어느 업무 영역에서 받아야 하는가?", "이 연계 전문을 처리할 API 는?"),
+        "single", 1, new Api.Thresholds(0.5, 0.6, 0.12), "mock-kanana", false, new Api.FewShot(false, 0),
+        List.of(new Api.ProfileAction("report", "매핑 초안", "auto", Map.of("format", "csv")),
+            new Api.ProfileAction("handoff", "연계 담당자 확인", "handoff", Map.of("queue", "연계 담당"))),
+        "active", null, now, now));
+    examples.put("mes-cr", List.of(
+        new Api.PlaygroundExample("mes-cr", "보류 사유 필수화", "CR-2026-118: 작업지시를 보류할 때 보류 사유를 필수로 받고, 보류 해제 시 사유를 지우도록 변경"),
+        new Api.PlaygroundExample("mes-cr", "불량 처리 단계 추가", "CR-2026-121: 불량 등록 후 처리(재작업/폐기) 결과를 검사이력에 함께 남기도록 변경"),
+        new Api.PlaygroundExample("mes-cr", "자재 불출 승인", "CR-2026-124: 자재 불출 시 재고 수량을 먼저 확인하고 부족하면 불출을 막도록 변경")));
+    examples.put("mes-if", List.of(
+        new Api.PlaygroundExample("mes-if", "ERP 수주 취소", "IF-SD-021 (ERP → MES) 수주 취소 통보. 필드: 수주번호, 작업지시 번호, 취소 사유. 생산 전 작업지시를 취소 처리"),
+        new Api.PlaygroundExample("mes-if", "설비 알람", "IF-EQ-007 (설비 PLC → MES) 설비 이상 알람. 필드: 설비 ID, 알람 코드, 발생 시각. 설비 고장으로 신고"),
+        new Api.PlaygroundExample("mes-if", "자재 반납", "IF-WM-003 (창고 → MES) 생산 현장에서 쓰고 남은 자재 반납. 필드: 자재 코드, 반납 수량, 작업지시 번호")));
     examples.put("mes-agent", List.of(
         new Api.PlaygroundExample("mes-agent", "설비 고장 + 정비", "3호 프레스가 갑자기 멈췄어요. 고장 접수하고 정비 요청도 넣어 주세요"),
         new Api.PlaygroundExample("mes-agent", "작업지시 일시 중단", "WO-0002 작업지시 잠깐 멈춰 주세요. 자재 들어오면 다시 진행할게요"),
@@ -186,13 +211,15 @@ public class RoutingConfig {
         new Api.PlaygroundExample("mes-voc", "수주 취소", "수주가 취소돼서 작업지시를 없애야 해요"),
         new Api.PlaygroundExample("mes-voc", "불량 재작업", "불량 난 제품을 재작업으로 돌리려면 어떻게 하나요?"),
         new Api.PlaygroundExample("mes-voc", "해당 없음", "구내식당 저녁 운영 시간이 궁금해요")));
-    if (store.setting("seed.profiles").isEmpty()) {
+    // v2: 변경요청·외부 연계 프로파일 추가. 이미 있는 프로파일은 건드리지 않고 없는 것만 넣는다
+    if (store.setting("seed.profiles.v2").isEmpty()) {
       profiles.values().forEach(p -> {
         if (store.profile(p.id()).isEmpty()) {
           store.saveProfile(p);
         }
       });
       store.putSetting("seed.profiles", now);
+      store.putSetting("seed.profiles.v2", now);
     }
   }
 
