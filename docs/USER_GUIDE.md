@@ -1,5 +1,7 @@
 # SpecRoute 사용자 매뉴얼
 
+> 스크린샷이 있는 최신판은 [manual/user.html](manual/user.html) 이다. 이 파일은 텍스트 요약본.
+
 SpecRoute 는 요청 문장 하나를 받아 "이 요청을 처리할 API 는 무엇인가"를 골라 주는 도구다. 여러 서비스의 OpenAPI 명세를 모아 두고, 판단 모델이 그중에서 고른다.
 
 일은 두 흐름으로 나뉜다.

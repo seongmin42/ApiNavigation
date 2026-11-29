@@ -180,7 +180,7 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/profiles/:id', (p, _q, body: Profile) => {
     const i = db.profiles.findIndex((x) => x.id === p.id);
     if (i < 0) notFound(p.id);
-    db.profiles[i] = { ...db.profiles[i], thresholds: body.thresholds ?? db.profiles[i].thresholds };
+    db.profiles[i] = { ...db.profiles[i], ...body, id: p.id, stats: db.profiles[i].stats, updatedAt: new Date().toISOString() };
     return db.profiles[i];
   }],
   ['GET', '/profiles/:id/examples', (p) => examples.filter((e) => e.profileId === p.id)],
@@ -262,11 +262,12 @@ function toRecord(s: CatalogResponse['services'][number]): ServiceRecord {
   };
 }
 
-/** 목업 확신도: 제안 ID 로 고정된 0.55~0.97 */
+/** 목업 확신도: 제안 ID 로 고정. 대부분 높고 일부만 낮게(실제 LLM 도 높게 매기는 편) */
+const MOCK_CONF = [0.94, 0.88, 0.62, 0.91, 0.85, 0.71, 0.96, 0.83];
 function mockConfidence(id: string) {
   let h = 0;
   for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return Math.round((0.55 + (h % 43) / 100) * 100) / 100;
+  return MOCK_CONF[h % MOCK_CONF.length];
 }
 
 function notFound(what: string): never {

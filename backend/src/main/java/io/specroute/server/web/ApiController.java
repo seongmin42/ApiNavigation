@@ -160,6 +160,13 @@ public class ApiController {
     return enrichment.run(req);
   }
 
+  /** 보강 프롬프트 미리보기 — LLM 에 보낼 요청 본문(키 제외). */
+  @GetMapping("/enrichment/prompt-preview")
+  public Map<String, Object> promptPreview(@org.springframework.web.bind.annotation.RequestParam String operationId,
+      @org.springframework.web.bind.annotation.RequestParam(required = false) String llmId) {
+    return enrichment.promptPreview(operationId, llmId);
+  }
+
   @PostMapping("/enrichment/proposals/approve-bulk")
   public Api.BulkApproveResult approveBulk(@RequestBody(required = false) Api.BulkApproveRequest req) {
     return enrichment.approveBulk(req == null ? new Api.BulkApproveRequest(null, null) : req);

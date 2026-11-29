@@ -86,7 +86,8 @@ public class LlmClient {
     }
   }
 
-  public Result completeJson(LlmDef d, String system, String user, String schemaName, Map<String, Object> schema) {
+  /** 보낼 요청 본문(키 제외). 프롬프트 미리보기에서도 그대로 쓴다. */
+  public Map<String, Object> requestBody(LlmDef d, String system, String user, String schemaName, Map<String, Object> schema) {
     Map<String, Object> body = new LinkedHashMap<>();
     body.put("model", d.model());
     body.put("temperature", d.temperature());
@@ -103,6 +104,11 @@ public class LlmClient {
       }
     }
     body.put("messages", List.of(Map.of("role", "system", "content", sys), Map.of("role", "user", "content", user)));
+    return body;
+  }
+
+  public Result completeJson(LlmDef d, String system, String user, String schemaName, Map<String, Object> schema) {
+    Map<String, Object> body = requestBody(d, system, user, schemaName, schema);
 
     String payload;
     try {

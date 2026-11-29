@@ -240,8 +240,23 @@ public class EnrichmentService {
     return sb.toString();
   }
 
+  /** 이 operation 을 보강할 때 LLM 에 보낼 요청 본문을 그대로 보여 준다(API 키 제외, LLM 호출 없음). */
+  public Map<String, Object> promptPreview(String operationId, String llmId) {
+    Op o = catalog.op(operationId).orElseThrow(() -> new java.util.NoSuchElementException("operation 없음: " + operationId));
+    ServiceState svc = catalog.service(o.serviceId()).orElseThrow();
+    LlmDef cfg = llms.get(llmId == null || llmId.isBlank() ? config.activeLlmId() : llmId);
+    MemoStats m = new MemoStats();
+    m.preview = true;
+    Map<String, Object> out = new LinkedHashMap<>();
+    out.put("llm", Map.of("id", cfg.id(), "model", cfg.model(), "endpoint", cfg.baseUrl() + "/chat/completions",
+        "structuredOutput", Boolean.TRUE.equals(cfg.structuredOutput())));
+    out.put("request", llm.requestBody(cfg, SYSTEM, userPrompt(o, svc, cfg, m), "x_routing_hint", SCHEMA));
+    return out;
+  }
+
   // ───────────────────────── 긴 코드 대응 (§8.6) ─────────────────────────
   static final class MemoStats {
+    boolean preview; // 미리보기: LLM 을 부르지 않고 캐시된 메모만 쓴다
     final java.util.concurrent.atomic.AtomicInteger calls = new java.util.concurrent.atomic.AtomicInteger();
     final java.util.concurrent.atomic.AtomicInteger hits = new java.util.concurrent.atomic.AtomicInteger();
   }
@@ -283,6 +298,9 @@ public class EnrichmentService {
       if (cached.isPresent()) {
         stats.hits.incrementAndGet();
         return cached.get().memo();
+      }
+      if (stats.preview) {
+        return "(실행할 때 이 코드의 요약 메모를 먼저 만들어 이 자리에 넣습니다)";
       }
       LlmClient.Result r = llm.completeJson(cfg, MEMO_SYSTEM, "### " + n.symbol() + "\n```\n" + n.snippet() + "\n```", "code_memo", MEMO_SCHEMA);
       String m = r.json().path("memo").asText("").strip();

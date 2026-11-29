@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecRoute 사용자 매뉴얼</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+  <div class="brand">SpecRoute</div>
+  <div class="sub">사용자 매뉴얼</div>
+  <a href="#intro">SpecRoute 소개</a>
+  <a href="#terms">용어</a>
+  <a href="#start">실행하기</a>
+  <a href="#overview">개요 화면</a>
+  <a href="#services">서비스 등록</a>
+  <a href="#catalog">API 목록</a>
+  <a href="#hints">힌트 생성과 검토</a>
+  <a href="#playground">플레이그라운드</a>
+  <a href="#profiles">프로파일</a>
+  <a href="#change">코드가 바뀌었을 때</a>
+  <a href="#ops">모니터링 · 파이프라인 · 평가셋</a>
+  <a href="#settings">설정</a>
+  <a href="#faq">자주 겪는 문제</a>
+  <a href="#adopt">실제 서비스에 붙이기</a>
+</nav>
+<main>
+<h1>SpecRoute 사용자 매뉴얼</h1>
+<p class="lead">요청 문장을 받아 처리할 API를 골라 주는 도구입니다. 화면 예시는 여러 서비스가 등록된 목업 앱(가상 데이터)에서 찍었습니다.</p>
+
+<h2 id="intro">SpecRoute 소개</h2>
+<p>여러 서비스의 OpenAPI 명세를 모아 두고, 요청이 오면 작은 판단 모델이 그중 맞는 API를 고릅니다. LLM은 API 설명(라우팅 힌트)을 만들 때만 씁니다.</p>
+<table>
+<tr><th>흐름</th><th>언제</th><th>누가</th><th>하는 일</th></tr>
+<tr><td>라우팅</td><td>요청이 올 때마다</td><td>판단 엔진 (Kanana 등)</td><td>요청 → 업무 영역 → API 순서로 확률을 내고 고릅니다</td></tr>
+<tr><td>API 관리</td><td>서비스 코드가 바뀔 때만</td><td>LLM (사내 vLLM, Gemini 등)</td><td>바뀐 API의 라우팅 힌트를 다시 만듭니다</td></tr>
+</table>
+<p>그래서 LLM 비용은 요청 수가 아니라 코드 변경량을 따라갑니다. 사이드바도 <b>라우팅</b> / <b>API 관리</b> / <b>관리</b>로 나뉩니다.</p>
+
+<h2 id="terms">용어</h2>
+<table>
+<tr><th>용어</th><th>뜻</th></tr>
+<tr><td>명세</td><td>서비스가 배포한 OpenAPI 문서(<code>/v3/api-docs</code>). 주소만 알면 API 목록을 읽습니다.</td></tr>
+<tr><td>API (operation)</td><td>API 하나. ID는 <code>서비스key.operationId</code> 형식입니다(예: <code>mes.holdWorkOrder</code>).</td></tr>
+<tr><td>라우팅 힌트</td><td>"여러 API 중 언제 이것을 고르고, 언제 고르지 말아야 하는가"를 적은 설명. 목적(purpose), 사용 상황(useWhen), 제외(notFor), 예시(examples)로 이뤄집니다. 서비스 코드가 아니라 SpecRoute에 저장됩니다.</td></tr>
+<tr><td>힌트 생성</td><td>LLM이 명세와 코드를 읽고 힌트 초안을 만드는 일. 사람이 승인해야 쓰입니다.</td></tr>
+<tr><td>코드 분석</td><td>서비스의 CI(Jenkins)가 보내는 API별 호출 경로와 코드 조각. SpecRoute는 저장소를 직접 읽지 않습니다.</td></tr>
+<tr><td>코드 변경됨</td><td>힌트를 만든 뒤 그 API의 코드가 바뀐 상태. 힌트를 다시 생성하면 됩니다.</td></tr>
+<tr><td>프로파일</td><td>라우팅을 어디에 쓰는지에 따른 설정 묶음. 대상 서비스, 질문, 단일·다중 선택, 임계값, 후속 작업을 정합니다.</td></tr>
+<tr><td>판단 엔진</td><td>매 요청 확률을 내는 모델. <code>POST /v1/systemone</code> 형식이면 주소만 바꿔 교체합니다.</td></tr>
+</table>
+
+<h2 id="start">실행하기</h2>
+<pre>scripts/dev-live.sh --build      # 처음 한 번. 이후엔 scripts/dev-live.sh
+scripts/jenkins-local.sh start   # 실제 Jenkins로 시연할 때 (선택)
+scripts/jenkins-local.sh hook    # 데모 저장소에 커밋하면 Jenkins 빌드 (선택, 한 번)</pre>
+<p>브라우저에서 <code>http://localhost:5182</code>를 엽니다. 목업 앱(가상 데이터, 저장 안 됨)은 <code>5180</code>입니다.</p>
+<table>
+<tr><th>구성</th><th>포트</th></tr>
+<tr><td>SpecRoute 화면 / 백엔드</td><td>5182 / 8080</td></tr>
+<tr><td>데모 대상 서비스 (가상 MES)</td><td>8081</td></tr>
+<tr><td>판단 엔진 mock</td><td>8090</td></tr>
+<tr><td>로컬 Jenkins</td><td>8085 (계정 <code>specroute</code>, 비밀번호 <code>.run/jenkins/admin.password</code>)</td></tr>
+</table>
+<p>상단에 <b>일부 예시 화면 포함</b>이 보이면 실제 앱입니다. 개요, 모니터링, 파이프라인, 평가셋은 운영 모습을 보여 주는 예시 화면입니다.</p>
+
+<h2 id="overview">개요 화면</h2>
+<figure><img src="img/01-overview.png" alt="개요"><figcaption>요청 수와 LLM 호출 수가 따로 움직이는 것을 보여 줍니다(예시 화면).</figcaption></figure>
+
+<h2 id="services">서비스 등록</h2>
+<p><b>API 관리 &gt; 서비스</b>에서 라우팅할 서비스를 등록합니다.</p>
+<figure><img src="img/02-services.png" alt="서비스 목록"><figcaption>등록된 서비스. 배포 버전과 코드 분석 버전이 다르면 경고가 표시됩니다.</figcaption></figure>
+<ol class="steps">
+  <li><b>서비스 추가</b>를 누르고 <b>명세 주소</b>에 <code>/v3/api-docs</code> 주소를 넣은 뒤 <b>확인</b>. 초록 박스에 제목, API 수, 배포 버전이 나오면 주소가 맞습니다.</li>
+  <li><b>표시 이름, 서비스 ID, key</b>를 입력합니다. key는 API ID 앞에 붙는 값이라 등록 후 바꿀 수 없습니다.</li>
+  <li>(선택) <b>인증</b>: 명세가 게이트웨이 뒤에 있으면 헤더 이름과 값을 담은 환경변수 이름을 넣습니다. 값 자체는 저장하지 않습니다.</li>
+  <li>(선택) <b>CI 연동</b>: Jenkins 빌드 URL과 인증 환경변수를 넣으면, 등록하자마자 코드 분석을 요청합니다.</li>
+  <li><b>등록</b>. API가 바로 목록에 들어옵니다. 코드 분석은 빌드가 끝나면 채워집니다(새로고침).</li>
+</ol>
+<figure><img src="img/03-service-form.png" alt="서비스 추가"><figcaption>서비스 추가 화면.</figcaption></figure>
+<table>
+<tr><th>목록 항목</th><th>의미</th></tr>
+<tr><td>API</td><td>API 수와 힌트가 있는 API 수</td></tr>
+<tr><td>배포 버전</td><td>지금 돌고 있는 서비스의 커밋</td></tr>
+<tr><td>코드 분석</td><td>마지막으로 받은 분석의 커밋과 연결된 API 수. <b>배포 버전과 다름</b>이면 배포 대기 중이거나 분석이 빠진 것입니다.</td></tr>
+<tr><td>분석 요청</td><td>CI에 코드 분석을 다시 요청합니다.</td></tr>
+<tr><td>새로고침</td><td>명세를 지금 다시 읽습니다. 평소엔 CI 전송과 5분 주기 확인이 알아서 합니다.</td></tr>
+</table>
+<div class="note">새로 등록한 서비스는 <b>프로파일</b>의 대상 서비스에 추가해야 라우팅됩니다.</div>
+
+<h2 id="catalog">API 목록</h2>
+<p>서비스별, 업무 영역별로 API를 봅니다. API를 고르면 원본 설명과 라우팅 힌트를 나란히 보여 주고, <b>코드와 품질 점수</b>를 펼치면 CI가 보낸 코드와 점수 근거가 나옵니다.</p>
+<figure><img src="img/04-catalog.png" alt="API 목록"><figcaption>원본 설명 옆에 라우팅 힌트. 헷갈리는 API가 있으면 노란 안내가 붙습니다.</figcaption></figure>
+<p>힌트 상태: <b>힌트 없음</b>(빨강), <b>검토 대기</b>, <b>코드 변경됨</b>, 힌트 있음(표시 없음). <b>헷갈리는 API</b> 탭에는 라우팅 중 확률 차이가 작았던 API 쌍이 모입니다.</p>
+
+<h2 id="hints">힌트 생성과 검토</h2>
+<p><b>API 관리 &gt; 힌트 생성</b>에서 서비스와 LLM을 고르고 <b>힌트 생성</b>을 누릅니다. 힌트가 없거나 코드가 바뀐 API만 LLM에 보내고, 코드가 그대로인 API는 건너뜁니다.</p>
+<figure><img src="img/05-enrichment.png" alt="힌트 생성"><figcaption>검토 목록, 참고한 코드, 생성된 힌트(이전과 비교), 확신도.</figcaption></figure>
+<ul>
+  <li>항목마다 <b>승인</b>, <b>수정</b> 후 승인, <b>반려</b>를 고릅니다. 승인하면 바로 라우팅에 반영됩니다.</li>
+  <li>직접 고친 힌트는 "수정됨"으로 남고, 나중에 코드가 바뀌어 다시 만들 때 LLM이 그 문구를 유지합니다.</li>
+  <li><b>확신도</b>는 LLM이 스스로 매긴 값입니다. 높게 나오는 편이니 참고용으로 봅니다. 화면 위에서 기준(90/80/70/60% 이상)을 고르고 <b>N건 일괄 승인</b>을 누르면 기준 이상만 승인됩니다. 나머지는 하나씩 확인하세요.</li>
+</ul>
+
+<h2 id="playground">플레이그라운드</h2>
+<p><b>라우팅 &gt; 플레이그라운드</b>에서 문장을 넣고 어떤 API로 연결되는지 봅니다.</p>
+<figure><img src="img/06-playground.png" alt="플레이그라운드"><figcaption>두 후보의 차이가 작아 사람에게 넘긴 예. 1단계(업무 영역)와 2단계(API) 확률, 세로선이 임계값입니다.</figcaption></figure>
+<ul>
+  <li>판정은 <b>자동 처리</b>(임계값 이상), <b>사람 이관</b>(낮거나 애매함), <b>해당 없음</b>(맞는 API 없음) 중 하나입니다.</li>
+  <li>왼쪽 <b>임계값</b>을 펼쳐 바로 조정하고 <b>이 프로파일에 저장</b>할 수 있습니다.</li>
+  <li><b>요청 상세</b>에는 개인정보 가림 결과, 후속 작업, 판단 엔진에 보낸 요청·응답이 있습니다.</li>
+</ul>
+
+<h2 id="profiles">프로파일</h2>
+<p><b>라우팅 &gt; 프로파일</b>에서 용도별 설정을 봅니다. <b>편집</b>을 누르면 이름, 설명, 대상 서비스, 판단 엔진, 최대 선택 수, 임계값, 질문 문구, 개인정보 가림을 바꿀 수 있습니다.</p>
+<figure><img src="img/08-profile-edit.png" alt="프로파일 편집"><figcaption>프로파일 편집.</figcaption></figure>
+<div class="note">판정은 <b>프로파일의 임계값</b>을 씁니다. 설정의 기본 임계값은 새 프로파일을 만들 때만 적용됩니다.</div>
+<p><b>새 프로파일</b>은 4단계(기본 정보 → 대상과 질문 → 판단 방식과 엔진 → 후속 작업)로 만듭니다.</p>
+
+<h2 id="change">코드가 바뀌었을 때</h2>
+<ol class="steps">
+  <li>서비스 저장소에 커밋하면 Jenkins가 빌드 → 배포 → 코드 분석을 돌리고 결과를 SpecRoute로 보냅니다.</li>
+  <li>SpecRoute는 명세를 다시 읽고, 코드가 바뀐 API만 <b>코드 변경됨</b>으로 표시합니다.</li>
+  <li><b>힌트 생성</b>을 누르면 바뀐 API만 다시 만들고 나머지는 건너뜁니다. 검토 후 승인합니다.</li>
+</ol>
+<p>Jenkins 없이 같은 일을 하려면 <code>scripts/demo-ci.sh</code>를 실행합니다.</p>
+
+<h2 id="ops">모니터링 · 파이프라인 · 평가셋 (예시 화면)</h2>
+<figure><img src="img/09-monitor.png" alt="모니터링"><figcaption>모니터링: 판정 분포, 넘겨받은 요청에 정답 지정.</figcaption></figure>
+<figure><img src="img/10-pipelines.png" alt="파이프라인"><figcaption>파이프라인: 코드 변경 → 영향 분석 → 힌트 재생성 → 검증 → 검토.</figcaption></figure>
+<figure><img src="img/11-evaluation.png" alt="평가셋"><figcaption>평가셋: 정답 데이터, 회귀 추이, 엔진 비교.</figcaption></figure>
+
+<h2 id="settings">설정</h2>
+<table>
+<tr><th>탭</th><th>할 수 있는 것</th></tr>
+<tr><td>판단 엔진</td><td>기본 엔진, 다중 선택 방식(개별 판단 / 한 번에 판단), 엔진 추가·수정·삭제·테스트, 새 프로파일용 기본 임계값</td></tr>
+<tr><td>LLM</td><td>기본 LLM, 프롬프트 버전, LLM 추가·수정·삭제·테스트. API 키는 환경변수 이름으로 입력</td></tr>
+<tr><td>개인정보</td><td>판단 엔진에 보내기 전 가릴 항목(정규식), 외부 엔진 사용 정책</td></tr>
+<tr><td>권한</td><td>역할별 권한(예시)</td></tr>
+</table>
+<p>목록(엔진, LLM)은 바로 저장되고, 나머지는 오른쪽 위 <b>저장</b>을 눌러야 반영됩니다. 상단 바의 판단 엔진 선택으로 기본 엔진을 바로 바꿀 수도 있습니다.</p>
+<figure><img src="img/12-settings-engine.png" alt="판단 엔진 설정"><figcaption>판단 엔진.</figcaption></figure>
+<figure><img src="img/13-settings-llm.png" alt="LLM 설정"><figcaption>LLM.</figcaption></figure>
+<figure><img src="img/14-settings-privacy.png" alt="개인정보 설정"><figcaption>개인정보.</figcaption></figure>
+
+<h2 id="faq">자주 겪는 문제</h2>
+<table>
+<tr><th>증상</th><th>확인할 것</th></tr>
+<tr><td>명세를 읽지 못함</td><td>대상 서비스가 떠 있는지, 주소, 401/403이면 인증 설정</td></tr>
+<tr><td>코드 분석 없음</td><td>분석 요청, Jenkins 빌드 로그, CI에서 SpecRoute(8080)에 닿는지</td></tr>
+<tr><td>미연결 API가 있음</td><td>명세의 operationId가 컨트롤러 메서드 이름과 다른 경우</td></tr>
+<tr><td>힌트 생성 실패</td><td>설정 &gt; LLM 테스트, 키 환경변수, 크레딧</td></tr>
+<tr><td>CI 인증 값이 설정되지 않음</td><td><code>scripts/dev-live.sh</code>로 다시 띄우면 Jenkins 토큰을 넘깁니다</td></tr>
+<tr><td>임계값을 바꿨는데 그대로</td><td>설정의 기본 임계값은 새 프로파일용입니다. 프로파일 편집이나 플레이그라운드에서 바꾸세요</td></tr>
+<tr><td>판정이 흔들림</td><td>로컬 판단 엔진은 글자 겹침 기반 mock입니다. 실제 Kanana는 의미로 판단합니다</td></tr>
+</table>
+<p>시연 전 초기화: <code>scripts/demo-reset.sh</code>(힌트·기록만), <code>--disconnect</code>(서비스 등록까지).</p>
+
+<h2 id="adopt">실제 서비스에 붙이기</h2>
+<ol class="steps">
+  <li>서비스에 <code>io.specroute:specroute-springdoc</code>을 추가하고, 배포할 때 <code>SPECROUTE_COMMIT</code>에 커밋을 넘깁니다.</li>
+  <li>Jenkinsfile의 배포 단계 뒤에 코드 분석 단계를 추가합니다(<a href="developer.html#jenkins">개발자 매뉴얼</a>).</li>
+  <li>서비스 화면에서 명세 주소와 CI 연동을 등록합니다.</li>
+  <li>설정 &gt; LLM에 사내 vLLM을, 판단 엔진에 GPU의 Kanana 주소를 넣고 기본으로 지정합니다.</li>
+  <li>프로파일 대상 서비스에 추가하고 플레이그라운드로 확인합니다.</li>
+</ol>
+<footer>SpecRoute v0.1 · 개발자 매뉴얼은 <a href="developer.html">developer.html</a></footer>
+</main>
+</div>
+</body>
+</html>

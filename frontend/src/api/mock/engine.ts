@@ -187,19 +187,19 @@ export function simulateRoute(args: {
   let reason: string;
   if (stage1.none.selected || stage2.none.selected) {
     outcome = 'none';
-    reason = `"해당 없음" 확률 ${(Math.max(stage1.none.p, stage2.none.p) * 100).toFixed(0)}% — API 와 무관한 입력으로 판정`;
+    reason = `맞는 API가 없습니다 (해당 없음 ${(Math.max(stage1.none.p, stage2.none.p) * 100).toFixed(0)}%)`;
   } else if (ambiguity) {
     outcome = 'handoff';
-    reason = `상위 두 후보 확률 차이 ${(ambiguity.gap * 100).toFixed(0)}%p < 모호성 기준 ${(profile.thresholds.ambiguityGap * 100).toFixed(0)}%p`;
+    reason = `두 후보의 차이가 ${(ambiguity.gap * 100).toFixed(0)}%p로 작습니다 (기준 ${(profile.thresholds.ambiguityGap * 100).toFixed(0)}%p)`;
   } else if (tagBelow) {
     outcome = 'handoff';
-    reason = `1차(tag) 최고 확률 ${((s1Sorted[0]?.p ?? 0) * 100).toFixed(0)}% < 임계값 ${(tagThr * 100).toFixed(0)}%`;
+    reason = `업무 영역 확률이 ${((s1Sorted[0]?.p ?? 0) * 100).toFixed(0)}%로 임계값 ${(tagThr * 100).toFixed(0)}%보다 낮습니다`;
   } else if (chosenOps.length === 0) {
     outcome = 'handoff';
-    reason = `2차(operation) 최고 확률 ${((s2Sorted[0]?.p ?? 0) * 100).toFixed(0)}% < 임계값 ${(opThr * 100).toFixed(0)}%`;
+    reason = `API 확률이 ${((s2Sorted[0]?.p ?? 0) * 100).toFixed(0)}%로 임계값 ${(opThr * 100).toFixed(0)}%보다 낮습니다`;
   } else {
     outcome = 'auto';
-    reason = multi ? `임계값 ${(opThr * 100).toFixed(0)}% 이상 operation ${chosenOps.length}개 선택` : `최고 확률 ${(chosenOps[0].p * 100).toFixed(0)}% ≥ 임계값 ${(opThr * 100).toFixed(0)}%`;
+    reason = multi ? `API ${chosenOps.length}개 선택 (임계값 ${(opThr * 100).toFixed(0)}%)` : `확률 ${(chosenOps[0].p * 100).toFixed(0)}% (임계값 ${(opThr * 100).toFixed(0)}%)`;
   }
 
   const lat = engine.p50LatencyMs;

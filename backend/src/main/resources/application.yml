@@ -12,13 +12,13 @@ spring:
       mode: always
 
 specroute:
-  data-dir: ./data            # specroute.mv.db(서비스·보강 LLM·코드 분석 보고서) + state.json(힌트·보강 제안·설정·라우팅 기록)
+  data-dir: ./data            # specroute.mv.db — 모든 상태(H2 파일 DB)
   # CI 가 분석 보고서를 보낼 때 쓰는 토큰의 환경변수 이름. 그 환경변수가 비어 있으면 토큰 없이 받는다(로컬 데모)
   ingest-token-env: SPECROUTE_INGEST_TOKEN
   enrichment:
     memo-threshold-chars: 4000   # 이보다 긴 코드 조각은 요약 메모(코드 해시로 캐시)로 바꿔 넣는다
   spec-poll-minutes: 5           # 명세 해시 주기 확인(롤백·수동 배포 대비). 0 이면 끔
-  # 연결 서비스는 화면(명세 관리 > 연결 서비스)에서 등록하고 DB 에 둔다.
+  # 서비스는 화면(API 관리 > 서비스)에서 등록하고 DB 에 둔다.
   # 아래는 DB 가 처음 만들어질 때 한 번만 들어가는 초기값이다. 이후 여기를 고쳐도 반영되지 않는다.
   seed-services:
     - id: mes-service

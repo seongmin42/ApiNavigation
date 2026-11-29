@@ -114,6 +114,8 @@ flowchart LR
 | GET · POST | `/engines` | `Engine[]` · `Engine` | engines.json |
 | PUT · DELETE | `/engines/{id}` | `Engine` · `{ deleted }` (기본 엔진·프로파일이 쓰는 엔진은 삭제 거부) | (메모리) |
 | POST | `/engines/{id}/test` | `EngineTestResult` — systemone-v1 으로 작은 질문을 보내 응답 확인 | (고정 응답) |
+| GET | `/enrichment/prompt-preview?operationId=` | LLM 에 보낼 요청 본문(키 제외, LLM 호출 없음) | — |
+| PUT | `/profiles/{id}` | `Profile` — 프로파일 수정(임계값 등) | (메모리) |
 | POST | `/admin/reset-runtime` | 힌트·보강 제안·라우팅 기록·요약 메모 비움 (시연 초기화) | — |
 | GET · POST | `/llms` | `LlmProvider[]` · `LlmProvider` (요청 `LlmInput`) | llms.json |
 | PUT · DELETE | `/llms/{id}` | `LlmProvider` · `{ deleted }` (기본 LLM 은 삭제 거부) | (메모리) |
@@ -387,6 +389,12 @@ POST /v1/systemone
 - **프로파일 임계값**: 판정은 프로파일의 임계값을 쓴다(설정의 기본 임계값은 새 프로파일용). 플레이그라운드에서 바로 조정·저장(`PUT /profiles/{id}`), 설정 카드에도 이 점을 적었다.
 - **화면 문구**: 메뉴를 라우팅(플레이그라운드·프로파일·모니터링) / API 관리(서비스·API 목록·힌트 생성·파이프라인) / 관리(평가셋·설정)로 줄이고, 내부 구조를 설명하는 긴 안내·가운뎃점 나열·줄표를 걷어냈다. 버튼은 동사형(확인·등록·분석 요청·힌트 생성), 결과는 마침표가 있는 짧은 문장. 미리보기 결과는 초록 강조 박스, "분석 요청" 은 테두리 있는 버튼.
 
+### 8.9 프롬프트 미리보기, 프로파일 편집, HTML 매뉴얼 (2026-11-29)
+
+- **프롬프트 미리보기** `GET /enrichment/prompt-preview?operationId=&llmId=` — 실제로 보낼 요청 본문(model·temperature·max_tokens·response_format·messages)을 그대로 돌려준다. API 키는 넣지 않고 LLM 도 부르지 않는다(긴 코드의 요약 메모는 캐시가 있으면 그것, 없으면 자리 표시).
+- **프로파일 편집**: 프로파일 목록의 "편집"(또는 `#/profiles?edit=<id>`)에서 이름·설명·대상 서비스·판단 엔진·최대 선택 수·임계값·질문 문구·개인정보 가림을 바꾼다. 플레이그라운드의 임계값 조정도 그대로 둔다.
+- **매뉴얼**: `docs/manual/user.html`(목업 앱 스크린샷 14장), `docs/manual/developer.html`(구성도, 코드 분석 보고서 스키마·실제 산출물, 실제 Gemini 요청 본문과 프롬프트, systemone 요청·응답, 품질 점수 공식, REST API, 데이터 모델, 설정). 공통 스타일 `manual.css`.
+
 ## 10. 변경 이력
 - 2026-11-28 — 1단계: 화면 9종 + 마법사, 계약 타입, 목업 생성기·엔진 시뮬레이터, 이 문서 작성.
 - 2026-11-28 — UI 톤 개편: "AI 생성 UI" 특징(기본 서체, 짙은 남색 사이드바 + 흰 카드 반복, 아이콘 달린 KPI 상자 나열, 채색 배지 남발, 강조색 아이콘)을 걷어냄. IBM Plex Sans KR/Plex Mono 자체 호스팅, 무채색 크롬 + 데이터·상태에만 색, KPI 한 줄 스트립, 밝은 사이드바 + 단일 시트 레이아웃, 판정 헤더는 좌측 규칙선. `x-routing-hint` 저장 위치 제안(§6.1) 추가.
@@ -399,3 +407,4 @@ POST /v1/systemone
 - 2026-11-28 — 저장소를 모두 DB 로(state.json 자동 이전), 판단 엔진 DB화·연결 테스트, 명세 URL 인증 헤더, 명세 주기 확인, 긴 코드 대응(분석기 AST 축약·요약 메모 캐시·코드 예산·목록 축소), 실제 Gemini 보강 검증, 시연 스크립트(demo-ci·demo-reset), 시연 동선 개정, 낡은 문장 정리 (§6.2, §8.4, §8.6, §9).
 - 2026-11-28 — CI 첫 분석 요청(등록 시 자동), 로컬 Jenkins 스크립트(보안 켬, 실행은 확인 후), demo-deploy 분리, 다중 선택 확률 설정, 코드 예산·목록 축소 제거, 시연 시나리오 초안, git 저장소(본체·데모) (§8.7).
 - 2026-11-29 — 보강 확신도·일괄 승인, 플레이그라운드 프로파일 임계값 조정, 화면 문구 정리(메뉴 이름 변경), 미리보기 강조 (§8.8).
+- 2026-11-29 — 프롬프트 미리보기 API, 프로파일 편집, HTML 사용자·개발자 매뉴얼 (§8.9).
