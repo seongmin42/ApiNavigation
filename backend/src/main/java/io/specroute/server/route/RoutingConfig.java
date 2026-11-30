@@ -45,6 +45,11 @@ public class RoutingConfig {
       s.putObject("enrichment").put("activeLlmId", "gemini-flash-lite").put("promptVersion", pv);
       changed = true;
     }
+    if (!s.has("costModel")) {
+      // 비용 비교용 단가(가정). 설정 화면에서 실제 값으로 바꾼다
+      s.putObject("costModel").put("llmInputKrwPer1M", 300).put("llmOutputKrwPer1M", 1200).put("decisionKrwPer1kCalls", 0.5);
+      changed = true;
+    }
     if (s.path("decisionEngine").has("fallbackEngineId")) {
       ((ObjectNode) s.get("decisionEngine")).remove("fallbackEngineId");
       changed = true;
@@ -193,6 +198,18 @@ public class RoutingConfig {
         List.of(new Api.ProfileAction("report", "매핑 초안", "auto", Map.of("format", "csv")),
             new Api.ProfileAction("handoff", "연계 담당자 확인", "handoff", Map.of("queue", "연계 담당"))),
         "active", null, now, now));
+    profiles.put("mes-design", new Api.Profile("mes-design", "기존 API 재사용 확인", "api-reuse",
+        "기획·설계 단계에서 요구사항을 받아, 이미 있는 API 로 되는지 확인한다. 맞는 API 가 없으면 신규 개발이 필요하다고 판정한다.",
+        "natural-language", new Api.Scope(scope, "domain"),
+        new Api.Questions("이 요구사항은 어느 업무 영역의 기능인가?", "이 요구사항을 이미 처리하는 API 는?"),
+        "single", 1, new Api.Thresholds(0.5, 0.55, 0.12), "mock-kanana", false, new Api.FewShot(false, 0),
+        List.of(new Api.ProfileAction("report", "재사용 검토 의견", "auto", Map.of("format", "markdown")),
+            new Api.ProfileAction("handoff", "설계 검토", "handoff", Map.of("queue", "아키텍처 검토"))),
+        "active", null, now, now));
+    examples.put("mes-design", List.of(
+        new Api.PlaygroundExample("mes-design", "보류 사유 기록", "작업지시를 멈출 때 사유를 꼭 남기도록 하고 싶어요"),
+        new Api.PlaygroundExample("mes-design", "자재 반납", "생산이 끝나고 남은 자재를 창고로 돌려보내는 기능이 필요해요"),
+        new Api.PlaygroundExample("mes-design", "신규 기능", "협력사별 납품 일정을 달력으로 보여 주는 화면을 만들려고 해요")));
     examples.put("mes-cr", List.of(
         new Api.PlaygroundExample("mes-cr", "보류 사유 필수화", "CR-2026-118: 작업지시를 보류할 때 보류 사유를 필수로 받고, 보류 해제 시 사유를 지우도록 변경"),
         new Api.PlaygroundExample("mes-cr", "불량 처리 단계 추가", "CR-2026-121: 불량 등록 후 처리(재작업/폐기) 결과를 검사이력에 함께 남기도록 변경"),
@@ -212,7 +229,7 @@ public class RoutingConfig {
         new Api.PlaygroundExample("mes-voc", "불량 재작업", "불량 난 제품을 재작업으로 돌리려면 어떻게 하나요?"),
         new Api.PlaygroundExample("mes-voc", "해당 없음", "구내식당 저녁 운영 시간이 궁금해요")));
     // v2: 변경요청·외부 연계 프로파일 추가. 이미 있는 프로파일은 건드리지 않고 없는 것만 넣는다
-    if (store.setting("seed.profiles.v2").isEmpty()) {
+    if (store.setting("seed.profiles.v3").isEmpty()) {
       profiles.values().forEach(p -> {
         if (store.profile(p.id()).isEmpty()) {
           store.saveProfile(p);
@@ -220,6 +237,7 @@ public class RoutingConfig {
       });
       store.putSetting("seed.profiles", now);
       store.putSetting("seed.profiles.v2", now);
+      store.putSetting("seed.profiles.v3", now);
     }
   }
 

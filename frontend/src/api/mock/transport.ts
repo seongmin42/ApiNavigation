@@ -196,6 +196,18 @@ const routes: [string, string, Handler][] = [
     const engine = db.engines.find((e) => e.id === (body.engineId ?? profile.engineId)) ?? notFound('engine');
     return simulateRoute({ input: body.input, profile, engine, catalog: db.catalog, settings: db.settings });
   }],
+  ['POST', '/route/llm-baseline', (_p, _q, body: RouteRequest) => {
+    // 목업: 실제 LLM 호출 없이, API 목록 전체를 프롬프트에 넣었을 때의 토큰을 글자 수로 추정한다
+    const profile = db.profiles.find((x) => x.id === body.profileId) ?? notFound(body.profileId);
+    const ops = db.catalog.operations.filter((o) => profile.scope.serviceIds.includes(o.serviceId));
+    const chars = ops.reduce((a, o) => a + o.summary.length + o.path.length + 160, 0) + body.input.length + 400;
+    const promptTokens = Math.round(chars / 1.6), completionTokens = 60;
+    const cm = db.settings.costModel ?? { llmInputKrwPer1M: 300, llmOutputKrwPer1M: 1200, decisionKrwPer1kCalls: 0.5 };
+    const engine = db.engines.find((e) => e.id === (body.engineId ?? profile.engineId)) ?? db.engines[0];
+    const r = simulateRoute({ input: body.input, profile, engine, catalog: db.catalog, settings: db.settings });
+    return { model: 'llm-internal-32b (목업 추정)', apiCount: ops.length, selected: r.decision.selected, none: r.decision.outcome === 'none', reason: '목업: 판단 결과와 같다고 가정', promptTokens, completionTokens,
+      latencyMs: 1400 + (promptTokens % 900), costKrw: Math.round((promptTokens * cm.llmInputKrwPer1M + completionTokens * cm.llmOutputKrwPer1M) / 1e6 * 100) / 100, estimated: true };
+  }],
   ['GET', '/route/requests', (_p, q) => {
     const prof = q.get('profileId');
     const outcome = q.get('outcome');

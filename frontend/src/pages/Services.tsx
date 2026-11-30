@@ -135,7 +135,7 @@ export default function Services() {
         <summary>Jenkins 연동 방법</summary>
         <div className="col" style={{ gap: 10, paddingTop: 12 }}>
           <p className="small muted" style={{ margin: 0 }}>
-            파이프라인의 배포 단계 뒤에 아래 단계를 추가하세요. 빌드할 때마다 코드 분석 결과가 SpecRoute로 전송됩니다.
+            파이프라인의 배포 단계 뒤에 아래 단계를 추가하세요. 빌드할 때마다 코드 분석 결과가 ApiNavigation으로 전송됩니다.
           </p>
           <pre className="code" style={{ maxHeight: 220 }}>{`stage('SpecRoute 코드 분석') {
   when { branch 'main' }

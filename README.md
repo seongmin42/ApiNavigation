@@ -1,4 +1,4 @@
-# SpecRoute
+# ApiNavigation
 
 매뉴얼: [사용자](docs/manual/user.html) · [개발자](docs/manual/developer.html) (HTML, 브라우저로 열기). 시연 흐름은 [docs/demo-scenario.md](docs/demo-scenario.md).
 
@@ -18,7 +18,7 @@ scripts/dev-live.sh stop
 | 구성 | 포트 | 위치 |
 |---|---|---|
 | 프론트 (live 모드: 구현된 화면만 실제 API, 나머지 목업) | 5182 | `frontend/` |
-| SpecRoute 백엔드 (명세 동기화·정적 분석·명세 보강·라우팅) | 8080 | `backend/` |
+| ApiNavigation 백엔드 (명세 동기화·정적 분석·명세 보강·라우팅) | 8080 | `backend/` |
 | 대상 서비스: 가상 생산관리(MES), Spring Boot + MyBatis | 8081 | `demo/mes-service/` |
 | 판단 엔진: Kanana-2-v-decide 대체 mock (`POST /v1/systemone`) | 8090 | `engines/mock-decide/` |
 | CI 코드 분석기(`specroute-analyzer`, Jenkins 단계) · springdoc 배포 커밋 확장 | — | `libs/` |
@@ -47,7 +47,7 @@ npm run build      # 정적 빌드 → frontend/dist
 ```
 docs/ARCHITECTURE.md        설계 결정 · API 계약 · 데이터 모델 · 진행 상황
 docs/routing-hint-rules.md  x-routing-hint 운영 규칙 (R1~R8)
-backend/                    SpecRoute 서버 (Spring Boot 3.5, JavaParser)
+backend/                    ApiNavigation 서버 (Spring Boot 3.5, JavaParser)
 demo/mes-service/           실연동 대상 가상 서비스
 engines/mock-decide/        판단 엔진 mock (표준 라이브러리만)
 libs/                       specroute-analyzer(CI 코드 분석 CLI) + specroute-springdoc(배포 커밋 게시)

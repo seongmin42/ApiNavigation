@@ -257,7 +257,8 @@ public class RoutingService {
     return sb.toString();
   }
 
-  private String opCriterion(Op o) {
+  /** 선택지 설명 — LLM 직접 판단 비교(LlmBaselineService)도 같은 정보를 쓴다. */
+  public String opCriterion(Op o) {
     StringBuilder sb = new StringBuilder(o.summary());
     if (!o.description().isBlank()) {
       sb.append(" — ").append(o.description());

@@ -15,6 +15,7 @@ const TEMPLATES: Record<UseCase | 'blank', Partial<Draft>> = {
   'cr-impact': { inputType: 'change-request', selection: 'multi', maxSelections: 8, questions: { tag: '이 변경요청을 반영하려면 어떤 업무 영역을 수정해야 하는가?', operation: '이 변경요청으로 수정이 필요한 API 를 모두 고르시오.' }, thresholds: { tag: 0.45, operation: 0.6, ambiguityGap: 0.1 } },
   'interface-mapping': { inputType: 'interface-spec', selection: 'single', maxSelections: 1, questions: { tag: '이 외부 전문을 수신/처리하는 업무 영역은?', operation: '이 외부 전문에 대응하는 우리 측 API 는?' }, thresholds: { tag: 0.6, operation: 0.7, ambiguityGap: 0.15 } },
   voc: { inputType: 'inquiry', selection: 'single', maxSelections: 1, questions: { tag: '이 문의는 어떤 업무 영역에 해당하는가?', operation: '이 문의를 해결할 수 있는 API 는?' }, thresholds: { tag: 0.6, operation: 0.65, ambiguityGap: 0.15 } },
+  'api-reuse': { inputType: 'natural-language', selection: 'single', maxSelections: 1, questions: { tag: '이 요구사항은 어느 업무 영역의 기능인가?', operation: '이 요구사항을 이미 처리하는 API 는?' }, thresholds: { tag: 0.5, operation: 0.55, ambiguityGap: 0.12 } },
   blank: { inputType: 'natural-language', selection: 'single', maxSelections: 1, questions: { tag: '', operation: '' }, thresholds: { tag: 0.55, operation: 0.65, ambiguityGap: 0.15 } },
 };
 

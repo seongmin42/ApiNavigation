@@ -22,6 +22,7 @@ import Pipelines from './pages/Pipelines';
 import Evaluation from './pages/Evaluation';
 import SettingsPage from './pages/Settings';
 import Services from './pages/Services';
+import MapPage from './pages/MapPage';
 
 // 해시 라우터: 정적 파일만으로 배포/캡처 가능(서버 rewrite 불필요)
 const router = createHashRouter([
@@ -30,6 +31,7 @@ const router = createHashRouter([
     element: <App />,
     children: [
       { index: true, element: <Overview /> },
+      { path: 'map', element: <MapPage /> },
       { path: 'services', element: <Services /> },
       { path: 'catalog', element: <Catalog /> },
       { path: 'catalog/:opId', element: <Catalog /> },

@@ -361,7 +361,7 @@ export interface EnrichmentListResponse {
 }
 
 // ───────────────────────── 활용 프로파일 ─────────────────────────
-export type UseCase = 'agent-tools' | 'cr-impact' | 'interface-mapping' | 'voc';
+export type UseCase = 'agent-tools' | 'cr-impact' | 'interface-mapping' | 'voc' | 'api-reuse';
 export type InputType = 'natural-language' | 'change-request' | 'interface-spec' | 'inquiry';
 
 export interface ProfileAction {
@@ -443,6 +443,20 @@ export interface RouteResult {
   latencyMs: number;
   engineCalls: EngineCall[];
   actions: { type: ProfileAction['type']; label: string; status: 'done' | 'queued' | 'skipped'; detail: string }[];
+}
+
+/** POST /route/llm-baseline — 비교용 LLM 직접 판단 (API 목록 전체를 프롬프트에 넣음). costKrw 는 설정 costModel 단가(가정) */
+export interface LlmBaselineResult {
+  model: string;
+  apiCount: number;
+  selected: OperationRef[];
+  none: boolean;
+  reason: string;
+  promptTokens: number;
+  completionTokens: number;
+  latencyMs: number;
+  costKrw: number;
+  estimated?: boolean; // 목업: 실제 호출 없이 추정
 }
 
 export interface RouteLogEntry {
@@ -619,6 +633,8 @@ export interface Settings {
   /** 보강 LLM 목록은 GET /llms, 여기는 기본 LLM 과 프롬프트 버전만 */
   enrichment: { activeLlmId: string; promptVersion: string; bulkApproveMin?: number };
   thresholds: { tag: number; operation: number; ambiguityGap: number };
+  /** 비용 비교용 단가(가정) — LLM 입력·출력 1M 토큰당 원, 판단 모델 1천 회당 원 */
+  costModel?: { llmInputKrwPer1M: number; llmOutputKrwPer1M: number; decisionKrwPer1kCalls: number };
   externalPolicy: { allowExternal: boolean; allowedDataClasses: ('synthetic' | 'public')[]; requireMasking: boolean };
   masking: { applyTo: 'external-only' | 'all'; rules: MaskRule[] };
   roles: RoleDef[];

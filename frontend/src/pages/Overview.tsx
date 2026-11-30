@@ -42,7 +42,7 @@ export default function Overview() {
         <Card title="30일 비용 비교" sub="GPU 환산 · 가정치">
           <div className="col" style={{ gap: 14 }}>
             <div>
-              <div className="small muted">SpecRoute (판단 모델 + 변경분 LLM)</div>
+              <div className="small muted">ApiNavigation (판단 모델 + 변경분 LLM)</div>
               <div className="hero-num">{krw(c.actualCostKrw)}</div>
             </div>
             <div>
@@ -50,7 +50,7 @@ export default function Overview() {
               <div className="hero-num" style={{ color: 'var(--text-3)', fontSize: 32 }}>{krw(c.llmOnlyEstimateKrw)}</div>
             </div>
             <HBars format={krw} rows={[
-              { id: 'a', label: 'SpecRoute', value: c.actualCostKrw },
+              { id: 'a', label: 'ApiNavigation', value: c.actualCostKrw },
               { id: 'b', label: 'LLM 직접 라우팅', value: c.llmOnlyEstimateKrw },
             ]} highlightId="a" color="var(--none)" />
             <div className="small muted" style={{ borderTop: '1px solid var(--border)', paddingTop: 12 }}>요청 {fmt(totalReq)}건을 처리하는 동안 LLM 토큰은 {compact(c.llmTokens30d)}만 썼습니다.</div>

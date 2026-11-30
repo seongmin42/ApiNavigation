@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Bot, Check, FileText, Headphones, Pencil, Plus, Repeat, Wand2 } from 'lucide-react';
+import { Bot, Check, FileText, Headphones, Pencil, Plus, Repeat, Search, Wand2 } from 'lucide-react';
 import { api, useApi } from '../api/client';
 import type { Profile, UseCase } from '../api/types';
 import { useAppData } from '../AppData';
@@ -11,6 +11,7 @@ export const USECASE: Record<UseCase, { label: string; icon: typeof Bot; tone: '
   'cr-impact': { label: 'CR 영향 분석', icon: FileText, tone: 'violet' },
   'interface-mapping': { label: '연계 인터페이스 매핑', icon: Repeat, tone: 'green' },
   voc: { label: 'VOC/문의 라우팅', icon: Headphones, tone: 'amber' },
+  'api-reuse': { label: '기존 API 재사용 확인', icon: Search, tone: 'violet' },
 };
 const ACTION_LABEL = { 'mcp-expose': 'MCP 도구 노출', webhook: '웹훅', ticket: '티켓 생성', report: '리포트', handoff: '이관' };
 const INPUT_LABEL = { 'natural-language': '자연어 요청', 'change-request': '변경요청서', 'interface-spec': '연계 전문', inquiry: '문의' };

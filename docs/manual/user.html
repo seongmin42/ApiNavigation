@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpecRoute 사용자 매뉴얼</title>
+<title>ApiNavigation 사용자 매뉴얼</title>
 <link rel="stylesheet" href="manual.css">
 </head>
 <body>
 <div class="layout">
 <nav class="toc">
-  <div class="brand">SpecRoute</div>
+  <div class="brand">ApiNavigation</div>
   <div class="sub">사용자 매뉴얼</div>
-  <a href="#intro">SpecRoute 소개</a>
+  <a href="#intro">ApiNavigation 소개</a>
   <a href="#terms">용어</a>
   <a href="#start">실행하기</a>
   <a href="#overview">개요 화면</a>
@@ -27,10 +27,10 @@
   <a href="#adopt">실제 서비스에 붙이기</a>
 </nav>
 <main>
-<h1>SpecRoute 사용자 매뉴얼</h1>
+<h1>ApiNavigation 사용자 매뉴얼</h1>
 <p class="lead">요청 문장을 받아 처리할 API를 골라 주는 도구입니다. 화면 예시는 여러 서비스가 등록된 목업 앱(가상 데이터)에서 찍었습니다.</p>
 
-<h2 id="intro">SpecRoute 소개</h2>
+<h2 id="intro">ApiNavigation 소개</h2>
 <p>여러 서비스의 OpenAPI 명세를 모아 두고, 요청이 오면 작은 판단 모델이 그중 맞는 API를 고릅니다. LLM은 API 설명(라우팅 힌트)을 만들 때만 씁니다.</p>
 <table>
 <tr><th>흐름</th><th>언제</th><th>누가</th><th>하는 일</th></tr>
@@ -44,9 +44,9 @@
 <tr><th>용어</th><th>뜻</th></tr>
 <tr><td>명세</td><td>서비스가 배포한 OpenAPI 문서(<code>/v3/api-docs</code>). 주소만 알면 API 목록을 읽습니다.</td></tr>
 <tr><td>API (operation)</td><td>API 하나. ID는 <code>서비스key.operationId</code> 형식입니다(예: <code>mes.holdWorkOrder</code>).</td></tr>
-<tr><td>라우팅 힌트</td><td>"여러 API 중 언제 이것을 고르고, 언제 고르지 말아야 하는가"를 적은 설명. 목적(purpose), 사용 상황(useWhen), 제외(notFor), 예시(examples)로 이뤄집니다. 서비스 코드가 아니라 SpecRoute에 저장됩니다.</td></tr>
+<tr><td>라우팅 힌트</td><td>"여러 API 중 언제 이것을 고르고, 언제 고르지 말아야 하는가"를 적은 설명. 목적(purpose), 사용 상황(useWhen), 제외(notFor), 예시(examples)로 이뤄집니다. 서비스 코드가 아니라 ApiNavigation에 저장됩니다.</td></tr>
 <tr><td>힌트 생성</td><td>LLM이 명세와 코드를 읽고 힌트 초안을 만드는 일. 사람이 승인해야 쓰입니다.</td></tr>
-<tr><td>코드 분석</td><td>서비스의 CI(Jenkins)가 보내는 API별 호출 경로와 코드 조각. SpecRoute는 저장소를 직접 읽지 않습니다.</td></tr>
+<tr><td>코드 분석</td><td>서비스의 CI(Jenkins)가 보내는 API별 호출 경로와 코드 조각. ApiNavigation는 저장소를 직접 읽지 않습니다.</td></tr>
 <tr><td>코드 변경됨</td><td>힌트를 만든 뒤 그 API의 코드가 바뀐 상태. 힌트를 다시 생성하면 됩니다.</td></tr>
 <tr><td>프로파일</td><td>라우팅을 어디에 쓰는지에 따른 설정 묶음. 대상 서비스, 질문, 단일·다중 선택, 임계값, 후속 작업을 정합니다.</td></tr>
 <tr><td>판단 엔진</td><td>매 요청 확률을 내는 모델. <code>POST /v1/systemone</code> 형식이면 주소만 바꿔 교체합니다.</td></tr>
@@ -59,7 +59,7 @@ scripts/jenkins-local.sh hook    # 데모 저장소에 커밋하면 Jenkins 빌�
 <p>브라우저에서 <code>http://localhost:5182</code>를 엽니다. 목업 앱(가상 데이터, 저장 안 됨)은 <code>5180</code>입니다.</p>
 <table>
 <tr><th>구성</th><th>포트</th></tr>
-<tr><td>SpecRoute 화면 / 백엔드</td><td>5182 / 8080</td></tr>
+<tr><td>ApiNavigation 화면 / 백엔드</td><td>5182 / 8080</td></tr>
 <tr><td>데모 대상 서비스 (가상 MES)</td><td>8081</td></tr>
 <tr><td>판단 엔진 mock</td><td>8090</td></tr>
 <tr><td>로컬 Jenkins</td><td>8085 (계정 <code>specroute</code>, 비밀번호 <code>.run/jenkins/admin.password</code>)</td></tr>
@@ -121,8 +121,8 @@ scripts/jenkins-local.sh hook    # 데모 저장소에 커밋하면 Jenkins 빌�
 
 <h2 id="change">코드가 바뀌었을 때</h2>
 <ol class="steps">
-  <li>서비스 저장소에 커밋하면 Jenkins가 빌드 → 배포 → 코드 분석을 돌리고 결과를 SpecRoute로 보냅니다.</li>
-  <li>SpecRoute는 명세를 다시 읽고, 코드가 바뀐 API만 <b>코드 변경됨</b>으로 표시합니다.</li>
+  <li>서비스 저장소에 커밋하면 Jenkins가 빌드 → 배포 → 코드 분석을 돌리고 결과를 ApiNavigation로 보냅니다.</li>
+  <li>ApiNavigation는 명세를 다시 읽고, 코드가 바뀐 API만 <b>코드 변경됨</b>으로 표시합니다.</li>
   <li><b>힌트 생성</b>을 누르면 바뀐 API만 다시 만들고 나머지는 건너뜁니다. 검토 후 승인합니다.</li>
 </ol>
 <p>Jenkins 없이 같은 일을 하려면 <code>scripts/demo-ci.sh</code>를 실행합니다.</p>
@@ -149,7 +149,7 @@ scripts/jenkins-local.sh hook    # 데모 저장소에 커밋하면 Jenkins 빌�
 <table>
 <tr><th>증상</th><th>확인할 것</th></tr>
 <tr><td>명세를 읽지 못함</td><td>대상 서비스가 떠 있는지, 주소, 401/403이면 인증 설정</td></tr>
-<tr><td>코드 분석 없음</td><td>분석 요청, Jenkins 빌드 로그, CI에서 SpecRoute(8080)에 닿는지</td></tr>
+<tr><td>코드 분석 없음</td><td>분석 요청, Jenkins 빌드 로그, CI에서 ApiNavigation(8080)에 닿는지</td></tr>
 <tr><td>미연결 API가 있음</td><td>명세의 operationId가 컨트롤러 메서드 이름과 다른 경우</td></tr>
 <tr><td>힌트 생성 실패</td><td>설정 &gt; LLM 테스트, 키 환경변수, 크레딧</td></tr>
 <tr><td>CI 인증 값이 설정되지 않음</td><td><code>scripts/dev-live.sh</code>로 다시 띄우면 Jenkins 토큰을 넘깁니다</td></tr>
@@ -166,7 +166,7 @@ scripts/jenkins-local.sh hook    # 데모 저장소에 커밋하면 Jenkins 빌�
   <li>설정 &gt; LLM에 사내 vLLM을, 판단 엔진에 GPU의 Kanana 주소를 넣고 기본으로 지정합니다.</li>
   <li>프로파일 대상 서비스에 추가하고 플레이그라운드로 확인합니다.</li>
 </ol>
-<footer>SpecRoute v0.1 · 개발자 매뉴얼은 <a href="developer.html">developer.html</a></footer>
+<footer>ApiNavigation v0.1 · 개발자 매뉴얼은 <a href="developer.html">developer.html</a></footer>
 </main>
 </div>
 </body>

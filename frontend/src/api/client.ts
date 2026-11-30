@@ -21,6 +21,7 @@ const LIVE_ROUTES = [
   /^\/settings/,
   /^\/profiles/,
   /^\/route$/,
+  /^\/route\/llm-baseline/,
   /^\/enrichment\//,
   /^\/services/,
   /^\/llms/,
@@ -75,6 +76,7 @@ export const api = {
   createProfile: (p: Omit<T.Profile, 'stats' | 'createdAt' | 'updatedAt' | 'status'>) => post<T.Profile>('/profiles', p),
 
   route: (req: T.RouteRequest) => post<T.RouteResult>('/route', req),
+  llmBaseline: (req: T.RouteRequest) => post<T.LlmBaselineResult>('/route/llm-baseline', req),
   routeRequests: (f: { profileId?: string; outcome?: string } = {}) => get<T.Page<T.RouteLogEntry>>(`/route/requests${qs(f)}`),
   handoffQueue: () => get<T.Page<T.HandoffItem>>('/route/handoff-queue'),
   feedback: (routeId: string, body: T.FeedbackRequest) => post<T.FeedbackResponse>(`/route/requests/${routeId}/feedback`, body),

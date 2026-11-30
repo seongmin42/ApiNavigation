@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpecRoute 개발자 매뉴얼</title><link rel="stylesheet" href="manual.css"></head>
+<title>ApiNavigation 개발자 매뉴얼</title><link rel="stylesheet" href="manual.css"></head>
 <body><div class="layout">
 <nav class="toc">
-<div class="brand">SpecRoute</div><div class="sub">개발자 매뉴얼</div>
+<div class="brand">ApiNavigation</div><div class="sub">개발자 매뉴얼</div>
 <a href="#arch">구성</a><a href="#repo">저장소 구조</a><a href="#run">빌드와 실행</a><a href="#flow">데이터 흐름</a>
 <a href="#analysis">코드 분석 보고서</a><a class="l2" href="#analyzer">분석기 CLI</a><a class="l2" href="#report-schema">JSON 스키마</a><a class="l2" href="#report-example">산출물 예시</a><a class="l2" href="#report-rules">축약·해시·매칭 규칙</a><a class="l2" href="#report-use">저장과 사용처</a>
 <a href="#jenkins">Jenkins 연동</a>
@@ -12,7 +12,7 @@
 <a href="#route">라우팅 (판단 엔진)</a><a href="#quality">품질 점수</a><a href="#api">REST API</a><a href="#data">데이터 모델</a><a href="#config">설정과 환경변수</a><a href="#extend">확장</a>
 </nav>
 <main>
-<h1>SpecRoute 개발자 매뉴얼</h1>
+<h1>ApiNavigation 개발자 매뉴얼</h1>
 <p class="lead">구조, 코드 분석 보고서 형식, 힌트 생성 프롬프트, 라우팅 계약, API, 데이터 모델. 사용법은 <a href="user.html">사용자 매뉴얼</a>, 설계 결정은 <code>docs/ARCHITECTURE.md</code>, 힌트 규칙은 <code>docs/routing-hint-rules.md</code>.</p>
 
 <h2 id="arch">구성</h2>
@@ -20,14 +20,14 @@
 <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#55534e"/></marker></defs>
 <g fill="#fff" stroke="#c9c6bf"><rect x="20" y="30" width="190" height="96" rx="6"/><rect x="20" y="170" width="190" height="96" rx="6"/>
 <rect x="330" y="80" width="260" height="140" rx="6" stroke="#1f5fbf"/><rect x="710" y="30" width="190" height="70" rx="6"/><rect x="710" y="130" width="190" height="70" rx="6"/><rect x="710" y="230" width="190" height="56" rx="6"/></g>
-<g fill="#1d1c1a" font-weight="600"><text x="36" y="56">서비스 저장소 + Jenkins</text><text x="36" y="196">대상 서비스 (배포본)</text><text x="346" y="106">SpecRoute 백엔드 (8080)</text><text x="726" y="56">보강 LLM</text><text x="726" y="156">판단 엔진</text><text x="726" y="254">화면 (5182)</text></g>
+<g fill="#1d1c1a" font-weight="600"><text x="36" y="56">서비스 저장소 + Jenkins</text><text x="36" y="196">대상 서비스 (배포본)</text><text x="346" y="106">ApiNavigation 백엔드 (8080)</text><text x="726" y="56">보강 LLM</text><text x="726" y="156">판단 엔진</text><text x="726" y="254">화면 (5182)</text></g>
 <g fill="#55534e" font-size="12"><text x="36" y="78">specroute-analyzer (CLI)</text><text x="36" y="96">빌드 → 배포 → 코드 분석</text><text x="36" y="218">/v3/api-docs</text><text x="36" y="236">info.x-specroute-build.commit</text>
 <text x="346" y="130">서비스 · API 목록 · 코드 분석</text><text x="346" y="150">힌트 생성 · 검토 · 이력</text><text x="346" y="170">2단계 라우팅 · 프로파일</text><text x="346" y="196">H2 (PostgreSQL 모드)</text>
 <text x="726" y="78">OpenAPI 호환 /chat/completions</text><text x="726" y="178">POST /v1/systemone</text><text x="726" y="274">React</text></g>
 <g stroke="#55534e" fill="none" marker-end="url(#a)"><path d="M210,78 L328,120"/><path d="M328,180 L212,218"/><path d="M590,110 L708,66"/><path d="M590,165 L708,165"/><path d="M708,258 L592,200"/></g>
 <g fill="#8a877f" font-size="11.5"><text x="222" y="70">분석 보고서 POST</text><text x="220" y="244">명세 읽기 (CI 수신, 5분 확인)</text><text x="600" y="76">코드가 바뀔 때만</text><text x="606" y="158">요청마다</text><text x="604" y="246">REST /api/v1</text></g>
 </svg></div>
-<p>SpecRoute는 서비스 저장소를 읽지 않습니다. 코드 정보는 각 서비스 CI가 보낸 분석 보고서로만 받고, API 목록은 배포된 서비스의 <code>/v3/api-docs</code>에서 읽습니다. LLM은 힌트를 만들 때만, 판단 엔진은 요청마다 씁니다.</p>
+<p>ApiNavigation는 서비스 저장소를 읽지 않습니다. 코드 정보는 각 서비스 CI가 보낸 분석 보고서로만 받고, API 목록은 배포된 서비스의 <code>/v3/api-docs</code>에서 읽습니다. LLM은 힌트를 만들 때만, 판단 엔진은 요청마다 씁니다.</p>
 
 <h2 id="repo">저장소 구조</h2>
 <table>
@@ -50,14 +50,14 @@ cd frontend && npx tsc -b && npx vite build   # 화면 검사·빌드</pre>
 <h2 id="flow">데이터 흐름</h2>
 <ol class="steps">
 <li><b>등록</b>: 서비스 화면에서 명세 주소 등록 → 명세를 읽어 API 목록 생성. CI 연동이 있으면 Jenkins에 빌드 요청.</li>
-<li><b>코드 분석</b>: Jenkins가 빌드 → 배포 → <code>specroute-analyzer</code> 실행 → 보고서를 <code>POST /services/{id}/analysis</code>. SpecRoute는 저장하고 명세를 다시 읽어 API마다 코드 경로를 붙입니다.</li>
+<li><b>코드 분석</b>: Jenkins가 빌드 → 배포 → <code>specroute-analyzer</code> 실행 → 보고서를 <code>POST /services/{id}/analysis</code>. ApiNavigation는 저장하고 명세를 다시 읽어 API마다 코드 경로를 붙입니다.</li>
 <li><b>힌트 생성</b>: 힌트가 없거나 코드 해시가 바뀐 API만 LLM에 보내 초안 생성 → 검토 → 승인하면 <code>routing_hint</code>에 새 버전.</li>
 <li><b>라우팅</b>: 요청 → 1단계(업무 영역) → 2단계(API). 선택지 설명은 승인된 힌트로 만듭니다.</li>
 <li><b>코드 변경</b>: 새 보고서의 해시가 힌트를 만들 때의 해시와 다르면 "코드 변경됨" → 그 API만 다시 생성.</li>
 </ol>
 
 <h2 id="analysis">코드 분석 보고서</h2>
-<p>각 서비스 CI가 만들어 SpecRoute로 보내는 JSON입니다. Jenkins 빌드 산출물(<code>specroute-analysis.json</code>)로도 남습니다. 언어와 무관한 형식이라, 다른 언어는 같은 형식을 내는 분석기만 만들면 됩니다.</p>
+<p>각 서비스 CI가 만들어 ApiNavigation로 보내는 JSON입니다. Jenkins 빌드 산출물(<code>specroute-analysis.json</code>)로도 남습니다. 언어와 무관한 형식이라, 다른 언어는 같은 형식을 내는 분석기만 만들면 됩니다.</p>
 
 <h3 id="analyzer">분석기 CLI</h3>
 <p>Jenkins 플러그인이 아니라 독립 실행 jar입니다. 파이프라인의 <code>sh</code> 단계에서 부릅니다.</p>
@@ -67,7 +67,7 @@ cd frontend && npx tsc -b && npx vite build   # 화면 검사·빌드</pre>
   --resource-root &lt;경로&gt;   기본 src/main/resources (Mapper XML)
   --commit / --branch / --repo-url   기본은 Jenkins 환경변수(GIT_COMMIT, BRANCH_NAME, GIT_URL) → git
   --out &lt;파일&gt;             기본 specroute-analysis.json
-  --push &lt;SpecRoute URL&gt;   보고서 전송
+  --push &lt;ApiNavigation URL&gt;   보고서 전송
   --token-env &lt;이름&gt;       전송 토큰 환경변수 (기본 SPECROUTE_INGEST_TOKEN)
   --strict                 전송 실패 시 종료 코드 1 (기본은 경고만 하고 빌드 계속)</pre>
 <p>동작: 모든 <code>@RestController</code>의 <code>@*Mapping</code> 메서드에서 시작해 필드로 주입된 서비스 인터페이스 → 구현체 메서드(+ 같은 클래스 private 헬퍼 1단계) → Mapper 인터페이스 메서드 → 같은 namespace의 Mapper XML 구문을 따라갑니다. SQL에서 FROM·JOIN·INTO·UPDATE 뒤의 테이블 이름을 뽑습니다. 가상 MES 21개 API 기준 약 0.4초.</p>
@@ -89,13 +89,13 @@ cd frontend && npx tsc -b && npx vite build   # 화면 검사·빌드</pre>
 <details><summary>전체 JSON Schema (<code>docs/analysis-report.schema.json</code>)</summary><pre>{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://specroute.example/schemas/analysis-report-v1.json",
-  "title": "SpecRoute 코드 분석 보고서 v1",
-  "description": "서비스 CI 의 분석기가 만들어 POST /api/v1/services/{id}/analysis 로 보낸다. SpecRoute 는 저장소를 읽지 않고 이 보고서만 쓴다. 언어별 분석기는 이 형식만 맞추면 된다.",
+  "title": "ApiNavigation 코드 분석 보고서 v1",
+  "description": "서비스 CI 의 분석기가 만들어 POST /api/v1/services/{id}/analysis 로 보낸다. ApiNavigation 는 저장소를 읽지 않고 이 보고서만 쓴다. 언어별 분석기는 이 형식만 맞추면 된다.",
   "type": "object",
   "required": ["schemaVersion", "commit", "operations"],
   "properties": {
     "schemaVersion": { "const": 1 },
-    "serviceId": { "type": "string", "description": "SpecRoute 에 등록된 서비스 ID. 있으면 주소의 {id} 와 같아야 한다" },
+    "serviceId": { "type": "string", "description": "ApiNavigation 에 등록된 서비스 ID. 있으면 주소의 {id} 와 같아야 한다" },
     "commit": { "type": "string", "description": "분석한 커밋. 명세의 info.x-specroute-build.commit 과 비교해 시점 불일치를 경고한다(R6)" },
     "branch": { "type": "string" },
     "repoUrl": { "type": "string" },
@@ -207,7 +207,7 @@ cd frontend && npx tsc -b && npx vite build   # 화면 검사·빌드</pre>
 <ul>
 <li><b>해시</b>: 컨트롤러·서비스(+헬퍼)·Mapper 메서드는 JavaParser가 다시 출력한 코드로, XML은 구문 원문으로 계산합니다. 공백·줄바꿈·주석만 바뀐 커밋은 변경이 아닙니다. 해시는 언제나 원문으로 계산합니다(축약과 무관).</li>
 <li><b>축약</b>: 80줄을 넘는 메서드는 흐름(if·throw·return 등), 다른 계층 호출(…Mapper. / …Service.), 같은 클래스 헬퍼 호출, 대문자 상수, 한글 메시지, 상태 키 설정 줄만 남기고 나머지는 <code>// … N줄 생략</code>으로 접습니다. 로그 출력은 뺍니다. 예: 371줄 → 11줄.</li>
-<li><b>매칭</b>: SpecRoute는 명세의 operationId로 먼저 맞추고, 없으면 METHOD + 경로로 맞춥니다. 못 맞춘 API는 서비스 화면에 "미연결"로 보이고, 힌트 생성은 명세만으로 합니다.</li>
+<li><b>매칭</b>: ApiNavigation는 명세의 operationId로 먼저 맞추고, 없으면 METHOD + 경로로 맞춥니다. 못 맞춘 API는 서비스 화면에 "미연결"로 보이고, 힌트 생성은 명세만으로 합니다.</li>
 <li><b>아직 보지 않는 것</b>: DTO·enum·AOP·프로시저 등 호출 경로 밖 코드.</li>
 </ul>
 
@@ -220,7 +220,7 @@ cd frontend && npx tsc -b && npx vite build   # 화면 검사·빌드</pre>
 
 <h2 id="jenkins">Jenkins 연동</h2>
 <p>서비스 파이프라인에 단계 하나를 추가합니다. 분석은 저장소 안에서 돌고 결과만 나갑니다.</p>
-<pre>stage('SpecRoute 코드 분석') {          // 배포 단계 뒤
+<pre>stage('ApiNavigation 코드 분석') {          // 배포 단계 뒤
   steps {
     sh 'java -jar "$SPECROUTE_ANALYZER" --service mes-service --push "$SPECROUTE_URL"'
     archiveArtifacts artifacts: 'specroute-analysis.json', allowEmptyArchive: true
@@ -228,12 +228,12 @@ cd frontend && npx tsc -b && npx vite build   # 화면 검사·빌드</pre>
 }</pre>
 <table>
 <tr><th>Jenkins 전역 환경변수</th><th>설명</th></tr>
-<tr><td><code>SPECROUTE_URL</code></td><td>SpecRoute 백엔드 주소</td></tr>
+<tr><td><code>SPECROUTE_URL</code></td><td>ApiNavigation 백엔드 주소</td></tr>
 <tr><td><code>SPECROUTE_ANALYZER</code></td><td>분석기 jar 위치 (사내 Nexus에서 받아 에이전트에 배치)</td></tr>
 <tr><td><code>SPECROUTE_INGEST_TOKEN</code></td><td>(선택) 수신 토큰. Credentials로 주입</td></tr>
 <tr><td><code>DEPLOY_SCRIPT</code></td><td>로컬 시연용 배포 스크립트 (<code>scripts/demo-deploy.sh</code>)</td></tr>
 </table>
-<p>배포할 때 <code>SPECROUTE_COMMIT=&lt;커밋&gt;</code>을 넘기면 <code>specroute-springdoc</code>이 명세에 배포 커밋을 싣습니다. SpecRoute가 Jenkins에 빌드를 요청할 때는 <code>POST {jenkins}/job/{name}/build</code>에 <code>user:apiToken</code>을 HTTP Basic으로 보냅니다(서비스의 CI 인증 환경변수).</p>
+<p>배포할 때 <code>SPECROUTE_COMMIT=&lt;커밋&gt;</code>을 넘기면 <code>specroute-springdoc</code>이 명세에 배포 커밋을 싣습니다. ApiNavigation가 Jenkins에 빌드를 요청할 때는 <code>POST {jenkins}/job/{name}/build</code>에 <code>user:apiToken</code>을 HTTP Basic으로 보냅니다(서비스의 CI 인증 환경변수).</p>
 <h3>로컬 Jenkins 구성</h3>
 <p><code>scripts/jenkins-local.sh</code>: JRE 21 + Jenkins LTS 2.580.3, 보안 켬(관리자 계정, API 토큰, CSRF 유지), 저장소는 127.0.0.1 읽기 전용 git daemon으로 제공. 설치한 플러그인은 아래 7개이고, 의존성까지 56개입니다. 분석기는 플러그인이 아닙니다.</p>
 <table><tr><th>플러그인</th><th>ID</th><th>용도</th></tr><tr><td>Pipeline: Job</td><td><code>workflow-job</code></td><td>파이프라인 작업 유형</td></tr>
@@ -574,5 +574,5 @@ Map&lt;String, Object&gt; selectWorkOrder(Map&lt;String, Object&gt; param);
 <li><b>판단 엔진 교체</b>: <code>/v1/systemone</code> 형식이면 설정에서 endpoint만 추가. 다른 형식은 <code>route/SystemOneClient</code> 옆에 변환 어댑터를 둡니다.</li>
 <li><b>LLM 교체</b>: OpenAI 호환 <code>/chat/completions</code>이면 설정에서 추가. 구조화 출력을 못 쓰면 "JSON 스키마 강제"를 끕니다. 추론 모델은 max tokens를 넉넉히.</li>
 </ul>
-<footer>SpecRoute v0.1 · 사용자 매뉴얼은 <a href="user.html">user.html</a></footer>
+<footer>ApiNavigation v0.1 · 사용자 매뉴얼은 <a href="user.html">user.html</a></footer>
 </main></div></body></html>

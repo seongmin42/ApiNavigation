@@ -53,7 +53,7 @@
   {
     "id": "mock",
     "name": "Mock (키워드)",
-    "vendor": "SpecRoute",
+    "vendor": "ApiNavigation (로컬)",
     "kind": "mock",
     "protocol": "internal",
     "endpoint": "in-process",

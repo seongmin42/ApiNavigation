@@ -93,6 +93,10 @@ public final class Api {
     }
   }
 
+  /** LLM 직접 판단(비교 기준선) 결과. costKrw 는 설정 costModel 의 단가(가정)로 계산. */
+  public record LlmBaselineResult(String model, int apiCount, List<OperationRef> selected, boolean none, String reason, int promptTokens,
+      int completionTokens, long latencyMs, double costKrw) {}
+
   /** 확신도 기준 일괄 승인. */
   public record BulkApproveRequest(Double minConfidence, String serviceId) {}
 

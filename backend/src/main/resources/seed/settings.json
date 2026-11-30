@@ -137,5 +137,10 @@
         "catalog.read"
       ]
     }
-  ]
+  ],
+  "costModel": {
+    "llmInputKrwPer1M": 300,
+    "llmOutputKrwPer1M": 1200,
+    "decisionKrwPer1kCalls": 0.5
+  }
 }

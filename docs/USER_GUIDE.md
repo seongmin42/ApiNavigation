@@ -1,8 +1,8 @@
-# SpecRoute 사용자 매뉴얼
+# ApiNavigation 사용자 매뉴얼
 
 > 스크린샷이 있는 최신판은 [manual/user.html](manual/user.html) 이다. 이 파일은 텍스트 요약본.
 
-SpecRoute 는 요청 문장 하나를 받아 "이 요청을 처리할 API 는 무엇인가"를 골라 주는 도구다. 여러 서비스의 OpenAPI 명세를 모아 두고, 판단 모델이 그중에서 고른다.
+ApiNavigation 는 요청 문장 하나를 받아 "이 요청을 처리할 API 는 무엇인가"를 골라 주는 도구다. 여러 서비스의 OpenAPI 명세를 모아 두고, 판단 모델이 그중에서 고른다.
 
 일은 두 흐름으로 나뉜다.
 
@@ -19,11 +19,11 @@ SpecRoute 는 요청 문장 하나를 받아 "이 요청을 처리할 API 는 �
 
 | 용어 | 뜻 |
 |---|---|
-| 명세 | 서비스가 배포한 `/v3/api-docs`(OpenAPI). SpecRoute 는 이 주소만 알면 API 목록을 읽는다 |
+| 명세 | 서비스가 배포한 `/v3/api-docs`(OpenAPI). ApiNavigation 는 이 주소만 알면 API 목록을 읽는다 |
 | operation | API 하나. ID 는 `서비스key.operationId` (예: `mes.holdWorkOrder`) |
-| 힌트 (`x-routing-hint`) | "여러 API 중 언제 이걸 고르고, 언제 고르지 말아야 하는가"를 적은 설명. purpose · useWhen · notFor · examples. 서비스 코드가 아니라 SpecRoute 에 저장된다 |
+| 힌트 (`x-routing-hint`) | "여러 API 중 언제 이걸 고르고, 언제 고르지 말아야 하는가"를 적은 설명. purpose · useWhen · notFor · examples. 서비스 코드가 아니라 ApiNavigation 에 저장된다 |
 | 보강 | 보강 LLM 이 명세와 코드를 읽고 힌트 초안을 만드는 일. 사람이 승인해야 쓰인다 |
-| 코드 분석 보고서 | 서비스의 CI(Jenkins)가 보내는 operation 별 호출 경로·코드 조각·해시. SpecRoute 는 저장소를 직접 읽지 않는다 |
+| 코드 분석 보고서 | 서비스의 CI(Jenkins)가 보내는 operation 별 호출 경로·코드 조각·해시. ApiNavigation 는 저장소를 직접 읽지 않는다 |
 | stale | 힌트를 만든 뒤 그 API 의 코드가 바뀐 상태. 보강을 다시 하면 된다 |
 | 프로파일 | 라우팅을 어디에 쓰는지(에이전트 도구 고르기, 문의 분류 등)에 따른 설정 묶음 — 범위, 질문 문구, 단일/다중 선택, 임계값, 후속 액션 |
 | 판단 엔진 | 매 요청 확률을 내는 모델. `POST /v1/systemone` 형식이면 주소만 바꿔 교체 |
@@ -45,8 +45,8 @@ scripts/jenkins-local.sh hook    # 데모 저장소 커밋 → Jenkins 빌드 (�
 
 | 구성 | 주소 |
 |---|---|
-| SpecRoute 화면 | 5182 |
-| SpecRoute 백엔드 | 8080 |
+| ApiNavigation 화면 | 5182 |
+| ApiNavigation 백엔드 | 8080 |
 | 데모 대상 서비스(가상 MES) | 8081 (`/v3/api-docs`) |
 | 판단 엔진 mock (Kanana 대체) | 8090 |
 | 로컬 Jenkins | 8085 — 계정 `specroute`, 비밀번호 `.run/jenkins/admin.password` |
@@ -97,7 +97,7 @@ scripts/jenkins-local.sh hook    # 데모 저장소 커밋 → Jenkins 빌드 (�
 
 카탈로그의 힌트 상태: **힌트 없음**(빨강) · **검토 대기** · **코드 변경됨(stale)** · 승인(표시 없음).
 
-긴 메서드는 분석기가 조건 · 예외 · 호출 줄만 남겨 줄이고, 그래도 길면 SpecRoute 가 요약 메모를 먼저 만들어 넣는다(같은 코드면 메모를 재사용).
+긴 메서드는 분석기가 조건 · 예외 · 호출 줄만 남겨 줄이고, 그래도 길면 ApiNavigation 가 요약 메모를 먼저 만들어 넣는다(같은 코드면 메모를 재사용).
 
 ---
 
@@ -131,8 +131,8 @@ scripts/jenkins-local.sh hook    # 데모 저장소 커밋 → Jenkins 빌드 (�
 
 ## 7. 코드가 바뀌었을 때
 
-1. 서비스 저장소에 커밋 → Jenkins 가 빌드 → 배포 → **SpecRoute 코드 분석** 단계에서 보고서 전송.
-2. SpecRoute 는 받자마자 명세를 다시 읽고, 코드 해시가 바뀐 API 만 **stale** 로 표시한다.
+1. 서비스 저장소에 커밋 → Jenkins 가 빌드 → 배포 → **ApiNavigation 코드 분석** 단계에서 보고서 전송.
+2. ApiNavigation 는 받자마자 명세를 다시 읽고, 코드 해시가 바뀐 API 만 **stale** 로 표시한다.
 3. 힌트 생성에서 **힌트 생성** → 바뀐 API 만 다시 생성, 나머지는 캐시. 검토 후 승인.
 
 Jenkins 없이 같은 일을 하려면 `scripts/demo-ci.sh` (빌드 → 재기동 → 분석 전송).
@@ -178,9 +178,9 @@ Jenkins 없이 같은 일을 하려면 `scripts/demo-ci.sh` (빌드 → 재기�
 
 1. 서비스에 `io.specroute:specroute-springdoc` 의존성 추가, 배포 때 `SPECROUTE_COMMIT=<커밋>` 환경변수 전달 → 명세에 배포 커밋이 실린다.
 2. 서비스의 Jenkinsfile 배포 단계 뒤에 한 단계:
-   `java -jar specroute-analyzer.jar --service <서비스 ID> --push <SpecRoute URL>`
+   `java -jar specroute-analyzer.jar --service <서비스 ID> --push <ApiNavigation URL>`
    (Jenkins 전역 환경변수 `SPECROUTE_URL`, `SPECROUTE_ANALYZER`, 수신 토큰 `SPECROUTE_INGEST_TOKEN`)
-3. SpecRoute 서비스 화면에 명세 URL(+ 필요하면 인증, CI 빌드 URL) 등록.
+3. ApiNavigation 서비스 화면에 명세 URL(+ 필요하면 인증, CI 빌드 URL) 등록.
 4. 설정 > 보강 LLM 에 사내 vLLM 을 추가하고 기본으로. 판단 엔진은 GPU 의 Kanana 주소로.
 5. 활용 프로파일 범위에 서비스를 넣고 플레이그라운드로 확인.
 

@@ -2,13 +2,13 @@
 
 `x-routing-hint` 를 만들고, 저장하고, 라우팅에 쓰는 코드(CI 분석기 `libs/specroute-analyzer`, 분석 보고서 수신, 명세 보강, 라우터)를 고칠 때 지켜야 할 규칙이다.
 배경은 [ARCHITECTURE.md §6.1](ARCHITECTURE.md) 에 있다. 규칙은 바뀔 수 있다 — 바꾸면 이 파일과 ARCHITECTURE 변경 이력을 함께 고친다.
-(2026-11-28 개정: 힌트를 코드의 `@RoutingHint` 에서 SpecRoute 로 옮기고, 코드 분석을 서비스 CI 로 옮김. 이전 R1~R8 은 ARCHITECTURE 변경 이력 참고.)
+(2026-11-28 개정: 힌트를 코드의 `@RoutingHint` 에서 ApiNavigation 로 옮기고, 코드 분석을 서비스 CI 로 옮김. 이전 R1~R8 은 ARCHITECTURE 변경 이력 참고.)
 
 ## 전제
 
-- 원본 `@Operation(summary, description)` 은 개발자 소유다. SpecRoute 는 읽기만 한다.
-- **힌트의 원본은 SpecRoute 다.** 서비스 코드에 두지 않는다. 개발자가 읽는 주석·설명과, 판단 모델이 읽는 선택용 힌트는 독자와 갱신 주기가 달라서 분리한다.
-- **SpecRoute 는 서비스 저장소를 읽지 않는다.** 코드 정보는 각 서비스 CI 가 보내는 분석 보고서([analysis-report.schema.json](analysis-report.schema.json))로만 받는다.
+- 원본 `@Operation(summary, description)` 은 개발자 소유다. ApiNavigation 는 읽기만 한다.
+- **힌트의 원본은 ApiNavigation 다.** 서비스 코드에 두지 않는다. 개발자가 읽는 주석·설명과, 판단 모델이 읽는 선택용 힌트는 독자와 갱신 주기가 달라서 분리한다.
+- **ApiNavigation 는 서비스 저장소를 읽지 않는다.** 코드 정보는 각 서비스 CI 가 보내는 분석 보고서([analysis-report.schema.json](analysis-report.schema.json))로만 받는다.
 - 힌트를 읽는 쪽은 주로 판단 모델이다. LLM 은 코드가 바뀔 때 힌트 초안을 만드는 데만 쓴다.
 
 ## 규칙
@@ -16,7 +16,7 @@
 ### R1. 코드가 바뀌었는지는 operation 별 코드 해시로 판정한다
 CI 분석기가 operation 마다 호출 경로(컨트롤러 → 서비스 + 같은 클래스 헬퍼 1단계 → Mapper → SQL 구문)의 코드로 `sourceHash` 를 만든다. 승인된 힌트에는 만들 때의 해시를 기록하고, 새 보고서의 해시와 다르면 `stale` 이다.
 - 해시는 AST 를 다시 출력한 코드로 계산한다 — 공백·줄바꿈·주석만 바뀐 커밋은 변경이 아니다.
-- 해시는 언제나 **원문** 코드로 계산한다. 분석기가 긴 메서드를 프롬프트용으로 축약하거나, SpecRoute 가 요약 메모로 바꿔 넣어도 변경 판정은 그대로다.
+- 해시는 언제나 **원문** 코드로 계산한다. 분석기가 긴 메서드를 프롬프트용으로 축약하거나, ApiNavigation 가 요약 메모로 바꿔 넣어도 변경 판정은 그대로다.
 - 호출 경로 밖(DTO·enum·AOP·프로시저)은 아직 해시에 넣지 않는다(ARCHITECTURE §8.4 할 일).
 - 보고서가 없는 서비스는 바뀌었는지 판단하지 않는다(승인 상태 유지). 보강은 명세만으로 한다.
 
@@ -46,9 +46,9 @@ CI 분석기가 operation 마다 호출 경로(컨트롤러 → 서비스 + 같�
 - `POST /api/v1/services/{id}/analysis`. 백엔드에 `SPECROUTE_INGEST_TOKEN` 이 있으면 `Authorization: Bearer` 가 일치해야 한다.
 - `schemaVersion`(현재 1)·`serviceId`·`commit` 을 검사한다. 서비스별 최신 1건만 둔다(변경 판정은 R1 의 힌트 해시와 비교하므로 이전 보고서가 필요 없다).
 - 받으면 즉시 명세를 다시 읽는다 — 배포 뒤에 보내면 배포 알림을 겸한다.
-- CI 쪽 실패(SpecRoute 다운 등)가 배포를 깨지 않게 기본은 경고만 한다(`--strict` 는 선택).
+- CI 쪽 실패(ApiNavigation 다운 등)가 배포를 깨지 않게 기본은 경고만 한다(`--strict` 는 선택).
 
 ### R8. 언어 확장 = 분석기만 언어별로
-SpecRoute 본체는 OpenAPI 명세 + 분석 보고서만 읽는다. 새 언어·프레임워크는 **같은 보고서 스키마를 내는 분석기**만 있으면 된다(예: Python FastAPI 는 `ast`/`libcst` + SQLAlchemy 추적). 힌트 선언용 라이브러리는 필요 없다.
+ApiNavigation 본체는 OpenAPI 명세 + 분석 보고서만 읽는다. 새 언어·프레임워크는 **같은 보고서 스키마를 내는 분석기**만 있으면 된다(예: Python FastAPI 는 `ast`/`libcst` + SQLAlchemy 추적). 힌트 선언용 라이브러리는 필요 없다.
 - operationId 매칭이 안 되는 프레임워크는 보고서의 `httpMethod` + `path` 로 맞춘다.
 - 분석기가 없는 서비스는 명세만으로 보강하고, 변경 판정은 아직 없다(명세 diff 기준 재생성은 할 일).

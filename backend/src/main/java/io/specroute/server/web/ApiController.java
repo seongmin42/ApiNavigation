@@ -43,10 +43,12 @@ public class ApiController {
   private final String ingestTokenEnv;
   private final io.specroute.server.route.EngineRegistry engineRegistry;
   private final io.specroute.server.store.StateStore store;
+  private final io.specroute.server.route.LlmBaselineService baseline;
 
   public ApiController(CatalogService catalog, EnrichmentService enrichment, RoutingService routing, RoutingConfig config, LlmClient llm,
       LlmRegistry llms, SpecRouteProperties props, io.specroute.server.route.EngineRegistry engineRegistry,
-      io.specroute.server.store.StateStore store) {
+      io.specroute.server.store.StateStore store, io.specroute.server.route.LlmBaselineService baseline) {
+    this.baseline = baseline;
     this.llms = llms;
     this.engineRegistry = engineRegistry;
     this.store = store;
@@ -297,6 +299,12 @@ public class ApiController {
   @GetMapping("/profiles/{id}/examples")
   public List<Api.PlaygroundExample> examples(@PathVariable String id) {
     return config.examples(id);
+  }
+
+  /** 비교용: 같은 요청을 LLM 에 API 목록 전체와 함께 주고 고르게 한다 (라우팅에는 쓰지 않음). */
+  @PostMapping("/route/llm-baseline")
+  public Api.LlmBaselineResult llmBaseline(@RequestBody Api.RouteRequest req) {
+    return baseline.run(req);
   }
 
   @PostMapping("/route")

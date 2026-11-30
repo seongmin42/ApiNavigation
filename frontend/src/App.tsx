@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   Activity, BookOpen, ChevronDown, FlaskConical, GitPullRequest, LayoutDashboard,
-  Plug, Settings as SettingsIcon, Sparkles, SquareStack, Wand2,
+  Map as MapIcon, Plug, Settings as SettingsIcon, Sparkles, SquareStack, Wand2,
 } from 'lucide-react';
 import { API_MODE } from './api/client';
 import { useAppData } from './AppData';
@@ -10,7 +10,7 @@ import { NetBadge, useToast } from './components/ui';
 
 // 핵심 메시지대로 나눈다: 매 요청을 처리하는 쪽(판단 모델) / 코드가 바뀔 때만 도는 쪽(LLM) / 둘의 품질을 재는 쪽
 const NAV = [
-  { group: null, items: [{ to: '/', label: '개요', icon: LayoutDashboard }] },
+  { group: null, items: [{ to: '/map', label: 'API 지도', icon: MapIcon }, { to: '/', label: '개요', icon: LayoutDashboard }] },
   { group: '라우팅', items: [
     { to: '/playground', label: '플레이그라운드', icon: Wand2 },
     { to: '/profiles', label: '프로파일', icon: SquareStack },
@@ -39,8 +39,8 @@ export default function App() {
         <div className="brand">
           <BrandMark />
           <div>
-            <div className="brand-name">SpecRoute</div>
-            <div className="brand-sub">API 라우팅</div>
+            <div className="brand-name">ApiNavigation</div>
+            <div className="brand-sub">회사 API 내비게이션</div>
           </div>
         </div>
         <nav className="nav">
