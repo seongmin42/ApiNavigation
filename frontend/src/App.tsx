@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
-  Activity, BookOpen, ChevronDown, FlaskConical, GitPullRequest, LayoutDashboard,
+  Activity, BookOpen, BookText, ChevronDown, Lightbulb, FlaskConical, GitPullRequest, LayoutDashboard,
   Plug, Settings as SettingsIcon, Sparkles, SquareStack, Wand2,
 } from 'lucide-react';
 import { API_MODE } from './api/client';
@@ -14,10 +14,12 @@ const NAV = [
   { group: '라우팅', items: [
     { to: '/profiles', label: '프로파일', icon: SquareStack },
     { to: '/monitor', label: '모니터링', icon: Activity },
+    { to: '/demand', label: '개발 수요', icon: Lightbulb },
   ] },
   { group: 'API 관리', items: [
     { to: '/services', label: '서비스', icon: Plug },
     { to: '/catalog', label: 'API 목록', icon: BookOpen },
+    { to: '/guide', label: 'API 가이드', icon: BookText },
     { to: '/enrichment', label: '힌트 생성', icon: Sparkles, badge: 'enrich' },
     { to: '/pipelines', label: '파이프라인', icon: GitPullRequest, badge: 'pipeline' },
   ] },

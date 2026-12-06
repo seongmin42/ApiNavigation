@@ -402,3 +402,17 @@ input[type='checkbox'] { accent-color: var(--ink); }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .fl-ghost, .fl-fan { animation: none; opacity: .5; } }
 .map-compare td, .map-compare th { padding: 6px 8px; }
+
+/* ── 개발 수요 ── */
+.dm-list { border-top: 1px solid var(--border); }
+.dm-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 18px; padding: 14px 2px; border-bottom: 1px solid var(--border); align-items: start; }
+.dm-row.compact { padding: 10px 2px; }
+.dm-count b { font-size: 22px; font-weight: 600; margin-right: 3px; }
+.dm-bar { height: 8px; background: var(--surface-2); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.dm-bar i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: var(--accent); }
+.dm-bar i.hint-gap { background: var(--text-3); }
+.dm-bar i.out-of-scope { background: var(--none); }
+.dm-ex { margin: 6px 0 2px; padding: 0; list-style: none; color: var(--text-2); font-size: 13px; }
+.dm-ex li { padding: 1px 0; }
+.dm-act { padding-top: 2px; }
+.section-title > span:first-child { font-size: 14px; font-weight: 600; }

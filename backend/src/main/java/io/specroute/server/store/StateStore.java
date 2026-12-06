@@ -43,6 +43,8 @@ public class StateStore {
 
   public record RouteLog(String at, String profileId, String outcome, long latencyMs) {}
 
+  public record DemandRow(String at, String profileId, String outcome, String input, String topTag, String topOp, Double topP) {}
+
   public record PairStat(String key, String a, String b, int occurrences, double gapSum, String lastSeenAt, List<String> examples) {}
 
   public record Memo(String memo, String model) {}
@@ -166,9 +168,19 @@ public class StateStore {
         a, b, cur.map(PairStat::occurrences).orElse(0) + 1, cur.map(PairStat::gapSum).orElse(0.0) + gap, OffsetDateTime.now(), json(keep));
   }
 
-  public void addRouteLog(String profileId, String outcome, long latencyMs) {
-    jdbc.update("INSERT INTO route_log (routed_at, profile_id, outcome, latency_ms) VALUES (?,?,?,?)", OffsetDateTime.now(), profileId, outcome,
-        (int) latencyMs);
+  /** inputMasked 는 못 찾은 질문(none·handoff)만, 가린 문장으로. 자동 처리면 null */
+  public void addRouteLog(String profileId, String outcome, long latencyMs, String inputMasked, String topTag, String topOp, Double topP) {
+    jdbc.update("INSERT INTO route_log (routed_at, profile_id, outcome, latency_ms, input_masked, top_tag, top_op, top_p) VALUES (?,?,?,?,?,?,?,?)",
+        OffsetDateTime.now(), profileId, outcome, (int) latencyMs, inputMasked, topTag, topOp, topP);
+  }
+
+  /** 신규 개발 수요: 기간 안의 못 찾은 질문 (최신순) */
+  public List<DemandRow> demandRows(Instant since, int limit) {
+    return jdbc.query("SELECT routed_at, profile_id, outcome, input_masked, top_tag, top_op, top_p FROM route_log "
+            + "WHERE routed_at >= ? AND outcome <> 'auto' AND input_masked IS NOT NULL ORDER BY routed_at DESC LIMIT ?",
+        (rs, i) -> new DemandRow(iso(rs.getObject(1, OffsetDateTime.class)), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+            rs.getString(6), rs.getObject(7) == null ? null : rs.getDouble(7)),
+        since.atOffset(ZoneOffset.UTC), limit);
   }
 
   public List<RouteLog> routeLogs(String profileId, Instant since) {

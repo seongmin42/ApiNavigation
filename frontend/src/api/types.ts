@@ -696,3 +696,57 @@ export interface BulkApproveResult {
   noConfidence: number;
   minConfidence: number;
 }
+
+// ───────────────────────── 신규 개발 수요 ─────────────────────────
+/** 라우터가 못 찾은 질문 하나 (개인정보를 가린 문장). nearest* 는 판단 모델이 가장 가깝다고 본 것 */
+export interface DemandQuestion {
+  at: string;
+  profileId: string;
+  outcome: 'none' | 'handoff';
+  input: string;
+  nearestTag: string | null;
+  nearestOperation: OperationRef | null;
+  topP: number | null;
+}
+
+/** new-api: 새로 만들 기능 / hint-gap: API 는 있는데 힌트가 못 잡음 / out-of-scope: 업무 외 */
+export type DemandKind = 'new-api' | 'hint-gap' | 'out-of-scope';
+
+export interface DemandCluster {
+  id: string;
+  title: string;
+  summary: string;
+  kind: DemandKind;
+  count: number; // 서버가 질문 번호로 센 값
+  none: number;
+  handoff: number;
+  nearestTag: string | null;
+  examples: string[];
+  profileIds: string[];
+  suggestedApi: { method: string; path: string; summary: string } | null;
+  relatedOperation: OperationRef | null;
+}
+
+/** POST /demand/report — 묶음 정리 (LLM 1회) */
+export interface DemandReport {
+  id: string;
+  createdAt: string;
+  days: number;
+  questionCount: number;
+  uniqueCount: number;
+  model: string;
+  promptTokens: number;
+  completionTokens: number;
+  latencyMs: number;
+  clusters: DemandCluster[];
+}
+
+/** GET /demand?days=30 */
+export interface DemandOverview {
+  days: number;
+  total: number;
+  none: number;
+  handoff: number;
+  questions: DemandQuestion[];
+  report: DemandReport | null;
+}

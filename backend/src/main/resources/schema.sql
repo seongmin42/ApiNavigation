@@ -158,3 +158,9 @@ CREATE TABLE IF NOT EXISTS profile (
   created_at  TIMESTAMP WITH TIME ZONE NOT NULL,
   updated_at  TIMESTAMP WITH TIME ZONE NOT NULL
 );
+
+-- 신규 개발 수요 (2026-12-06): 못 찾은 질문(맞는 API 없음·담당자 확인)만 가린 문장으로 남긴다. 자동 처리된 질문은 남기지 않는다
+ALTER TABLE route_log ADD COLUMN IF NOT EXISTS input_masked VARCHAR(2000);
+ALTER TABLE route_log ADD COLUMN IF NOT EXISTS top_tag VARCHAR(200);
+ALTER TABLE route_log ADD COLUMN IF NOT EXISTS top_op VARCHAR(200);
+ALTER TABLE route_log ADD COLUMN IF NOT EXISTS top_p DOUBLE PRECISION;

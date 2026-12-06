@@ -26,6 +26,7 @@ import type {
 } from '../types';
 import type { Transport } from '../transport';
 import { simulateRoute } from './engine';
+import { mockDemand } from './demand';
 
 import catalog from '../../mocks/data/catalog.json';
 import operations from '../../mocks/data/operations.json';
@@ -103,6 +104,8 @@ const routes: [string, string, Handler][] = [
     const r = toRecord(svc);
     return { ...r, ci: r.ci && { ...r.ci, lastRequestedAt: new Date().toISOString(), lastResult: '요청됨 (목업)' } };
   }],
+  ['GET', '/demand', (_p, q) => mockDemand.overview(Number(q.get('days') ?? 30))],
+  ['POST', '/demand/report', () => mockDemand.run()],
   ['GET', '/catalog/confusable-pairs', () => confusablePairs],
   ['GET', '/catalog/tag-regroup-proposals', () => tagRegroup],
   ['GET', '/operations/:id', (p) => db.operations[p.id] ?? notFound(`operation ${p.id}`)],

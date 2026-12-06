@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -44,11 +45,14 @@ public class ApiController {
   private final io.specroute.server.route.EngineRegistry engineRegistry;
   private final io.specroute.server.store.StateStore store;
   private final io.specroute.server.route.LlmBaselineService baseline;
+  private final io.specroute.server.demand.DemandService demand;
 
   public ApiController(CatalogService catalog, EnrichmentService enrichment, RoutingService routing, RoutingConfig config, LlmClient llm,
       LlmRegistry llms, SpecRouteProperties props, io.specroute.server.route.EngineRegistry engineRegistry,
-      io.specroute.server.store.StateStore store, io.specroute.server.route.LlmBaselineService baseline) {
+      io.specroute.server.store.StateStore store, io.specroute.server.route.LlmBaselineService baseline,
+      io.specroute.server.demand.DemandService demand) {
     this.baseline = baseline;
+    this.demand = demand;
     this.llms = llms;
     this.engineRegistry = engineRegistry;
     this.store = store;
@@ -302,6 +306,18 @@ public class ApiController {
   }
 
   /** 비교용: 같은 요청을 LLM 에 API 목록 전체와 함께 주고 고르게 한다 (라우팅에는 쓰지 않음). */
+  /** 신규 개발 수요: 못 찾은 질문(가린 문장)과 마지막 정리 결과 */
+  @GetMapping("/demand")
+  public Api.DemandOverview demand(@RequestParam(defaultValue = "30") int days) {
+    return demand.overview(days);
+  }
+
+  /** 못 찾은 질문을 묶어 신규 개발 후보·힌트 보강 후보로 정리 (LLM 1회) */
+  @PostMapping("/demand/report")
+  public Api.DemandReport demandReport(@RequestBody(required = false) Api.DemandReportRequest req) {
+    return demand.report(req);
+  }
+
   @PostMapping("/route/llm-baseline")
   public Api.LlmBaselineResult llmBaseline(@RequestBody Api.RouteRequest req) {
     return baseline.run(req);

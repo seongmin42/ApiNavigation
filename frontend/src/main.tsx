@@ -22,6 +22,8 @@ import Pipelines from './pages/Pipelines';
 import Evaluation from './pages/Evaluation';
 import SettingsPage from './pages/Settings';
 import Services from './pages/Services';
+import Guide from './pages/Guide';
+import Demand from './pages/Demand';
 
 // 해시 라우터: 정적 파일만으로 배포/캡처 가능(서버 rewrite 불필요)
 const router = createHashRouter([
@@ -40,6 +42,8 @@ const router = createHashRouter([
       { path: 'profiles', element: <Profiles /> },
       { path: 'profiles/new', element: <ProfileWizard /> },
       { path: 'monitor', element: <Monitor /> },
+      { path: 'demand', element: <Demand /> },
+      { path: 'guide', element: <Guide /> },
       { path: 'pipelines', element: <Pipelines /> },
       { path: 'evaluation', element: <Evaluation /> },
       { path: 'settings', element: <SettingsPage /> },

@@ -94,6 +94,24 @@ public final class Api {
   }
 
   /** LLM 직접 판단(비교 기준선) 결과. costKrw 는 설정 costModel 의 단가(가정)로 계산. */
+  // ───────────────────────── 신규 개발 수요 ─────────────────────────
+  /** 못 찾은 질문 하나 (가린 문장). nearestTag·nearestOperation 은 판단 모델이 가장 가깝다고 본 것 */
+  public record DemandQuestion(String at, String profileId, String outcome, String input, String nearestTag, OperationRef nearestOperation,
+      Double topP) {}
+
+  public record SuggestedApi(String method, String path, String summary) {}
+
+  /** kind: new-api(새로 만들 기능) · hint-gap(API 는 있는데 힌트가 못 잡음) · out-of-scope(업무 외) */
+  public record DemandCluster(String id, String title, String summary, String kind, int count, int none, int handoff, String nearestTag,
+      List<String> examples, List<String> profileIds, SuggestedApi suggestedApi, OperationRef relatedOperation) {}
+
+  public record DemandReport(String id, String createdAt, int days, int questionCount, int uniqueCount, String model, int promptTokens,
+      int completionTokens, long latencyMs, List<DemandCluster> clusters) {}
+
+  public record DemandOverview(int days, int total, int none, int handoff, List<DemandQuestion> questions, DemandReport report) {}
+
+  public record DemandReportRequest(Integer days, String llmId) {}
+
   public record LlmBaselineResult(String model, int apiCount, List<OperationRef> selected, boolean none, String reason, int promptTokens,
       int completionTokens, long latencyMs, double costKrw) {}
 

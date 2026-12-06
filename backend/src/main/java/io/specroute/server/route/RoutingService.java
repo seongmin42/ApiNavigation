@@ -69,24 +69,8 @@ public class RoutingService {
     // ── 마스킹 ──
     JsonNode masking = config.settings().path("masking");
     boolean mustMask = engine.sendsDataExternally() || "all".equals(masking.path("applyTo").asText()) || p.masking();
-    String text = req.input();
     List<Api.MaskedField> maskedFields = new ArrayList<>();
-    if (mustMask) {
-      for (JsonNode r : masking.path("rules")) {
-        if (!r.path("enabled").asBoolean(true)) {
-          continue;
-        }
-        Matcher m = Pattern.compile(r.path("pattern").asText()).matcher(text);
-        int n = 0;
-        while (m.find()) {
-          n++;
-        }
-        if (n > 0) {
-          text = text.replaceAll(r.path("pattern").asText(), Matcher.quoteReplacement(r.path("replacement").asText()));
-          maskedFields.add(new Api.MaskedField(r.path("name").asText(), n));
-        }
-      }
-    }
+    String text = mustMask ? applyMask(req.input(), maskedFields) : req.input();
 
     // ── 1차: tag ──
     List<ServiceState> services = catalog.services().stream().filter(s -> p.scope().serviceIds().contains(s.def().id())).toList();
@@ -172,7 +156,15 @@ public class RoutingService {
 
     String now = Instant.now().toString();
     long latency = System.currentTimeMillis() - t0;
-    store.addRouteLog(p.id(), outcome, latency);
+    // 신규 개발 수요용: 못 찾은 질문만 가린 문장으로 남긴다(자동 처리된 질문은 남기지 않음). 엔진이 마스킹하지 않아도 저장할 땐 가린다.
+    String kept = "auto".equals(outcome) ? null : (mustMask ? text : applyMask(req.input(), new ArrayList<>()));
+    if (kept != null && kept.length() > 2000) {
+      kept = kept.substring(0, 2000);
+    }
+    store.addRouteLog(p.id(), outcome, latency, kept,
+        s1.sorted().isEmpty() ? null : s1.sorted().get(0).opt().id(),
+        s2.sorted().isEmpty() ? null : s2.sorted().get(0).opt().id(),
+        s2.sorted().isEmpty() ? null : s2.sorted().get(0).p());
     if (ambiguity != null && ambiguity.a().contains(".") && ambiguity.b().contains(".")) {
       recordPair(ambiguity, text);
     }
@@ -185,6 +177,26 @@ public class RoutingService {
     return new Api.RouteResult("rt-" + Long.toString(System.currentTimeMillis(), 36), p.id(), engine.id(), now,
         new Api.InputInfo(req.input(), text, maskedFields), engine.sendsDataExternally(), List.of(stage1, stage2),
         new Api.Decision(outcome, reason, selected), ambiguity, latency, calls, actions);
+  }
+
+  /** 설정의 마스킹 규칙(정규식)을 차례로 적용한다. 적용된 규칙과 건수는 fields 에 담는다 */
+  String applyMask(String in, List<Api.MaskedField> fields) {
+    String text = in;
+    for (JsonNode r : config.settings().path("masking").path("rules")) {
+      if (!r.path("enabled").asBoolean(true)) {
+        continue;
+      }
+      Matcher m = Pattern.compile(r.path("pattern").asText()).matcher(text);
+      int n = 0;
+      while (m.find()) {
+        n++;
+      }
+      if (n > 0) {
+        text = text.replaceAll(r.path("pattern").asText(), Matcher.quoteReplacement(r.path("replacement").asText()));
+        fields.add(new Api.MaskedField(r.path("name").asText(), n));
+      }
+    }
+    return text;
   }
 
   // ───────────────────────── 판단 엔진 호출 ─────────────────────────
