@@ -79,6 +79,18 @@ public class StateStore {
     hintCache = Collections.unmodifiableMap(next);
   }
 
+  /** 현재 힌트의 기준 해시만 채운다(새 버전을 만들지 않음). 분석 없이 승인한 힌트에 첫 보고서 해시를 기준으로 넣을 때 쓴다 */
+  public synchronized void setHintSourceHash(String operationId, String sourceHash) {
+    HintRecord cur = hintCache.get(operationId);
+    if (cur == null) {
+      return;
+    }
+    jdbc.update("UPDATE routing_hint SET source_hash = ? WHERE operation_id = ? AND is_current = TRUE", sourceHash, operationId);
+    Map<String, HintRecord> next = new HashMap<>(hintCache);
+    next.put(operationId, new HintRecord(cur.hint(), sourceHash, cur.approvedAt(), cur.approvedBy(), cur.edited()));
+    hintCache = Collections.unmodifiableMap(next);
+  }
+
   public int hintVersions(String operationId) {
     Integer n = jdbc.queryForObject("SELECT COUNT(*) FROM routing_hint WHERE operation_id = ?", Integer.class, operationId);
     return n == null ? 0 : n;

@@ -324,7 +324,27 @@ public class CatalogService {
     ServiceState st = new ServiceState(sp, spec.path("info").path("version").asText(""), sha(raw), now, commit, tags, null);
     services.put(serviceId, st);
     log.info("{} 동기화: operation {}개, tag {}개, 배포 커밋 {}", serviceId, tagOps.values().stream().mapToInt(List::size).sum(), tags.size(), commit);
+    adoptBaselineHashes(serviceId);
     return st;
+  }
+
+  /**
+   * 코드 분석 보고서가 없을 때 승인한 힌트는 기준 해시가 비어 있다. 처음 들어온 보고서의 해시를 기준으로 채운다(R1).
+   * 빈 해시와 실제 해시를 비교해 모두 "코드 변경됨"으로 판정하던 문제를 막는다. 그 뒤로는 실제로 바뀐 API 만 stale 이 된다.
+   */
+  private void adoptBaselineHashes(String serviceId) {
+    int n = 0;
+    for (Op o : opsOf(serviceId)) {
+      String now = o.codePath().sourceHash();
+      StateStore.HintRecord r = store.hint(o.id()).orElse(null);
+      if (r != null && (r.sourceHash() == null || r.sourceHash().isBlank()) && now != null && !now.isBlank()) {
+        store.setHintSourceHash(o.id(), now);
+        n++;
+      }
+    }
+    if (n > 0) {
+      log.info("{} 기준 해시가 없던 힌트 {}개에 첫 코드 분석 해시를 기준으로 채움", serviceId, n);
+    }
   }
 
   private List<Api.ParameterBrief> parameters(JsonNode o) {
@@ -442,9 +462,10 @@ public class CatalogService {
     if (r == null) {
       return "missing";
     }
-    // 코드 분석이 없으면(해시 없음) 바뀌었는지 판단할 수 없으므로 승인 상태로 둔다
+    // 코드 분석이 없거나(지금 해시 없음) 분석 없이 승인한 힌트(기준 해시 없음)는 바뀌었는지 판단할 수 없으므로 승인 상태로 둔다
     String now = o.codePath().sourceHash();
-    return now.isBlank() || now.equals(r.sourceHash()) ? "approved" : "stale";
+    String base = r.sourceHash();
+    return now.isBlank() || base == null || base.isBlank() || now.equals(base) ? "approved" : "stale";
   }
 
   // ───────────────────────── 품질 점수 ─────────────────────────

@@ -159,7 +159,9 @@ public class EnrichmentService {
     Api.RoutingHint after = toHint(r.json(), o, r.model(), promptVersion);
     store.addLlmCall("hint", r.model(), r.promptTokens(), r.completionTokens());
     Api.RoutingHint before = catalog.activeHint(o);
-    String reason = before == null ? "new-endpoint" : before.generatedBy().sourceHash().equals(o.codePath().sourceHash()) ? "manual" : "code-changed";
+    // 기준 해시는 승인 기록(routing_hint.source_hash)을 본다 — 분석 없이 승인한 힌트는 첫 보고서 해시로 채워지고, 힌트 본문의 generatedBy 는 빈 채로 남는다
+    String base = store.hint(o.id()).map(StateStore.HintRecord::sourceHash).orElse(before == null ? "" : before.generatedBy().sourceHash());
+    String reason = before == null ? "new-endpoint" : base == null || base.isBlank() || base.equals(o.codePath().sourceHash()) ? "manual" : "code-changed";
     return new Api.EnrichmentProposal("ep-" + UUID.randomUUID().toString().substring(0, 8), catalog.ref(o),
         new Api.Trigger("manual", null, o.codePath().commit(), null), reason, List.of(), o.codePath(), o.description(), before, after,
         new Api.LlmMeta(r.model(), cfg.baseUrl(), r.promptTokens(), r.completionTokens(), r.latencyMs()), "pending",
