@@ -16,7 +16,7 @@ public final class Api {
   // ── 연결 서비스 (DB 등록) ──
   public record SyncStatus(String version, String deployedCommit, String syncedAt, int operations, int hinted, String error) {}
 
-  public record ServiceRecord(String id, String key, String displayName, String baseUrl, String specUrl, SpecAuth specAuth, CiTrigger ci,
+  public record ServiceRecord(String id, String key, String displayName, String baseUrl, String specUrl, boolean enabled, SpecAuth specAuth, CiTrigger ci,
       String createdAt, String updatedAt, SyncStatus status, AnalysisStatus analysis) {}
 
   /** CI 분석 요청 설정과 마지막 요청 결과. 인증 값은 노출하지 않는다. */
@@ -44,7 +44,7 @@ public final class Api {
 
   public record TagNode(String id, String name, String kind, String description, List<String> operationIds) {}
 
-  public record CatalogService(String id, String key, String displayName, String baseUrl, SpecInfo spec, RepoInfo repo,
+  public record CatalogService(String id, String key, String displayName, String baseUrl, boolean enabled, SpecInfo spec, RepoInfo repo,
       Counts counts, int avgQuality, int avgQualityBefore, List<TagNode> tags, List<TagNode> domainTags) {}
 
   public record OperationSummary(String id, String serviceId, String operationId, String method, String path, String summary,
@@ -111,6 +111,8 @@ public final class Api {
   public record DemandOverview(int days, int total, int none, int handoff, List<DemandQuestion> questions, DemandReport report) {}
 
   public record DemandReportRequest(Integer days, String llmId) {}
+
+  public record ServiceEnabledRequest(boolean enabled) {}
 
   public record LlmBaselineResult(String model, int apiCount, List<OperationRef> selected, boolean none, String reason, int promptTokens,
       int completionTokens, long latencyMs, double costKrw) {}

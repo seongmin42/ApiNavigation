@@ -47,7 +47,7 @@ export function buildLayout(catalog: ReturnType<typeof useAppData>['catalog'], p
   const multi = catalog.services.length > 1;
   const tags = new Map<string, TNode>(), ops = new Map<string, ONode>(), services: Lay['services'] = [];
   let y = multi ? 20 : 24;
-  for (const s of catalog.services) {
+  for (const s of catalog.services.filter((x) => x.enabled !== false)) { // 비활성 서비스는 그리지 않는다
     if (multi) { y += 18; services.push({ name: s.displayName, y: y - 6 }); }
     for (const t of s.domainTags.length ? s.domainTags : s.tags) {
       const ids = t.operationIds.filter((id) => opMap.has(id) && !ops.has(id));

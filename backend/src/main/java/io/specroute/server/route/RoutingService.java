@@ -73,7 +73,10 @@ public class RoutingService {
     String text = mustMask ? applyMask(req.input(), maskedFields) : req.input();
 
     // ── 1차: tag ──
-    List<ServiceState> services = catalog.services().stream().filter(s -> p.scope().serviceIds().contains(s.def().id())).toList();
+    List<ServiceState> services = catalog.services().stream().filter(s -> p.scope().serviceIds().contains(s.def().id()) && s.def().on()).toList();
+    if (services.isEmpty() && catalog.services().stream().anyMatch(s -> p.scope().serviceIds().contains(s.def().id()))) {
+      throw new IllegalStateException("이 프로파일의 대상 서비스가 모두 비활성입니다. 서비스 화면에서 활성으로 바꾸세요.");
+    }
     List<Opt> tagOpts = new ArrayList<>();
     Map<String, List<String>> tagOpIds = new LinkedHashMap<>();
     for (ServiceState s : services) {

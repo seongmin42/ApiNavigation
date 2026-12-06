@@ -7,7 +7,12 @@ package io.specroute.server.registry;
  * application.yml 의 {@code specroute.seed-services} 는 DB 가 비어 있을 때 한 번만 넣는 초기값이다.
  */
 public record ServiceDef(String id, String key, String displayName, String baseUrl, String specUrl, String specAuthHeader,
-    String specAuthPrefix, String specAuthEnv, String ciTriggerUrl, String ciTriggerAuthEnv, String createdAt, String updatedAt) {
+    String specAuthPrefix, String specAuthEnv, String ciTriggerUrl, String ciTriggerAuthEnv, String createdAt, String updatedAt, Boolean enabled) {
+
+  /** 비활성 서비스는 라우팅·LLM 직접 판단 비교·개발 수요 정리에서 빠진다. 명세·힌트·분석 보고서는 그대로 둔다. null = 활성 */
+  public boolean on() {
+    return enabled == null || enabled;
+  }
 
   public boolean hasCi() {
     return ciTriggerUrl != null && !ciTriggerUrl.isBlank();

@@ -538,6 +538,7 @@ Map&lt;String, Object&gt; selectWorkOrder(Map&lt;String, Object&gt; param);
 <tr><td><code>GET · PUT</code></td><td><code>/settings</code></td><td>설정 (JSON 문서)</td></tr>
 <tr><td><code>GET · POST · PUT</code></td><td><code>/profiles · /profiles/{id}</code></td><td>프로파일 조회·생성·수정, GET /profiles/{id}/examples</td></tr>
 <tr><td><code>POST</code></td><td><code>/route</code></td><td>라우팅 {profileId, input, engineId?}</td></tr>
+<tr><td><code>PUT</code></td><td><code>/services/{id}/enabled</code></td><td>서비스 활성·비활성 {enabled}. 비활성은 라우팅·비교·수요 정리에서 빠지고 데이터는 유지</td></tr>
 <tr><td><code>POST</code></td><td><code>/route/llm-baseline</code></td><td>비교용 LLM 직접 판단 (API 목록 전체를 프롬프트에 넣음, 라우팅에는 안 씀)</td></tr>
 <tr><td><code>GET</code></td><td><code>/demand?days=30</code></td><td>개발 수요: 못 찾은 질문(가린 문장)과 마지막 정리 결과</td></tr>
 <tr><td><code>POST</code></td><td><code>/demand/report</code></td><td>못 찾은 질문을 묶어 신규 개발·힌트 보강·업무 외로 정리 {days?, llmId?} (LLM 1회)</td></tr>
@@ -545,7 +546,7 @@ Map&lt;String, Object&gt; selectWorkOrder(Map&lt;String, Object&gt; param);
 
 <h2 id="data">데이터 모델</h2>
 <p>H2 파일 DB(<code>backend/data/specroute.mv.db</code>, PostgreSQL 모드). 운영은 같은 DDL로 PostgreSQL에 옮깁니다.</p>
-<table><tr><th>테이블</th><th>내용</th></tr><tr><td><code>service</code></td><td>연결 서비스: 명세 주소, 인증 헤더·환경변수 이름, CI 빌드 URL·인증 환경변수 이름</td></tr>
+<table><tr><th>테이블</th><th>내용</th></tr><tr><td><code>service</code></td><td>연결 서비스: 활성 여부(<code>enabled</code>), 명세 주소, 인증 헤더·환경변수 이름, CI 빌드 URL·인증 환경변수 이름</td></tr>
 <tr><td><code>code_analysis</code></td><td>서비스별 최신 코드 분석 보고서(JSON 전문). 커밋·브랜치·받은 시각</td></tr>
 <tr><td><code>routing_hint</code></td><td>라우팅 힌트. 승인할 때마다 새 버전, is_current 로 현재본. source = generated | edited</td></tr>
 <tr><td><code>enrichment_proposal</code></td><td>LLM 초안과 검토 결과(JSON). 확신도 포함</td></tr>

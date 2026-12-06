@@ -48,6 +48,18 @@ export default function Services() {
       setBusy(null);
     }
   };
+  const toggle = async (s: ServiceRecord) => {
+    setBusy(`on-${s.id}`);
+    try {
+      await api.setServiceEnabled(s.id, !s.enabled);
+      await afterChange();
+      toast(s.enabled ? <>{s.displayName}을(를) 비활성으로 바꿨습니다. 라우팅에서 빠지고 명세·힌트는 그대로 남습니다.</> : <>{s.displayName}을(를) 다시 활성으로 바꿨습니다.</>);
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
   const remove = async (s: ServiceRecord) => {
     if (!window.confirm(`${s.displayName} 서비스를 삭제할까요?\n\nAPI 목록과 라우팅 대상에서 빠집니다. 승인한 힌트는 보관되며, 같은 key(${s.key})로 다시 등록하면 복원됩니다.`)) return;
     await api.deleteService(s.id);
@@ -77,12 +89,17 @@ export default function Services() {
         <table className="table">
           <thead>
             <tr>
-              <th>서비스</th><th>명세 주소</th><th className="num">API</th><th>배포 버전</th><th>코드 분석</th><th>마지막 확인</th><th />
+              <th style={{ width: 70 }}>사용</th><th>서비스</th><th>명세 주소</th><th className="num">API</th><th>배포 버전</th><th>코드 분석</th><th>마지막 확인</th><th />
             </tr>
           </thead>
           <tbody>
             {list.map((s) => (
-              <tr key={s.id}>
+              <tr key={s.id} className={s.enabled ? '' : 'svc-off'}>
+                <td>
+                  <button role="switch" aria-checked={s.enabled} className={`switch ${s.enabled ? 'on' : ''}`} disabled={busy === `on-${s.id}`} onClick={() => toggle(s)}
+                    title={s.enabled ? '비활성으로 바꾸기 (라우팅에서 뺌)' : '활성으로 바꾸기'}><i /></button>
+                  <div className="tiny faint" style={{ marginTop: 3 }}>{s.enabled ? '활성' : '비활성'}</div>
+                </td>
                 <td>
                   <b>{s.displayName}</b>
                   <div className="tiny faint mono" style={{ whiteSpace: 'nowrap' }}>{s.id} · key {s.key}</div>
@@ -122,13 +139,13 @@ export default function Services() {
               </tr>
             ))}
             {!list.length && (
-              <tr><td colSpan={7} className="faint small" style={{ padding: 24, textAlign: 'center' }}>등록된 서비스가 없습니다.</td></tr>
+              <tr><td colSpan={8} className="faint small" style={{ padding: 24, textAlign: 'center' }}>등록된 서비스가 없습니다.</td></tr>
             )}
           </tbody>
         </table>
       </div>
       <p className="tiny faint" style={{ marginTop: 10 }}>
-        새로 등록한 서비스는 <Link to="/profiles">프로파일</Link>의 대상 서비스에 추가해야 라우팅됩니다.
+        새로 등록한 서비스는 <Link to="/profiles">프로파일</Link>의 대상 서비스에 추가해야 라우팅됩니다. 비활성으로 바꾸면 라우팅·플레이그라운드에서 빠지고, 명세·힌트·코드 분석은 그대로 남아 다시 켜면 바로 쓰입니다.
       </p>
 
       <details className="disclosure" style={{ marginTop: 16 }}>

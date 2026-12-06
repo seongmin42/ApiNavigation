@@ -48,7 +48,7 @@ public class LlmBaselineService {
   public Api.LlmBaselineResult run(Api.RouteRequest req) {
     Api.Profile p = config.profile(req.profileId()).orElseThrow(() -> new IllegalArgumentException("프로파일 없음: " + req.profileId()));
     LlmDef cfg = llms.get(config.activeLlmId());
-    List<Op> ops = catalog.ops().stream().filter(o -> p.scope().serviceIds().contains(o.serviceId())).toList();
+    List<Op> ops = catalog.activeOps().stream().filter(o -> p.scope().serviceIds().contains(o.serviceId())).toList();
     StringBuilder user = new StringBuilder("## 요청\n").append(req.input()).append("\n\n## 최대 선택 수\n")
         .append("multi".equals(p.selection()) ? p.maxSelections() : 1).append("\n\n## API 목록 (").append(ops.size()).append("개)\n");
     for (Op o : ops) {

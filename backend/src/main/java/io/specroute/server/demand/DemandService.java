@@ -119,7 +119,7 @@ public class DemandService {
       user.append(") ").append(texts.get(i).replace('\n', ' ')).append('\n');
     }
     user.append("\n## 지금 있는 API\n");
-    catalog.ops().stream().limit(300).forEach(o -> user.append("- ").append(o.id()).append(": ").append(o.summary())
+    catalog.activeOps().stream().limit(300).forEach(o -> user.append("- ").append(o.id()).append(": ").append(o.summary())
         .append(" (").append(o.method()).append(' ').append(o.path()).append(")\n"));
 
     LlmDef cfg = llms.get(req != null && req.llmId() != null && !req.llmId().isBlank() ? req.llmId() : config.activeLlmId());

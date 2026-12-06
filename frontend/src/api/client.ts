@@ -53,6 +53,7 @@ export const api = {
   createService: (s: T.ServiceInput) => post<T.ServiceRecord>('/services', s),
   updateService: (id: string, s: T.ServiceInput) => t.request<T.ServiceRecord>('PUT', `/services/${id}`, s),
   deleteService: (id: string) => t.request<{ deleted: string }>('DELETE', `/services/${id}`),
+  setServiceEnabled: (id: string, enabled: boolean) => t.request<T.ServiceRecord>('PUT', `/services/${id}/enabled`, { enabled }),
   requestAnalysis: (id: string) => post<T.ServiceRecord>(`/services/${id}/analysis/request`),
   syncService: (serviceId: string) => post<T.CatalogResponse>(`/services/${serviceId}/sync`),
   approveBulk: (b: { minConfidence: number; serviceId?: string }) => post<T.BulkApproveResult>('/enrichment/proposals/approve-bulk', b),

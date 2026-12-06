@@ -163,6 +163,21 @@ public class CatalogService {
     return trySync(id);
   }
 
+  /** 활성·비활성 전환. 마지막으로 읽은 명세·tag 는 그대로 두고 등록 정보만 바꾼다. */
+  public synchronized ServiceState setEnabled(String id, boolean enabled) {
+    ServiceDef d = registry.setEnabled(id, enabled);
+    ServiceState prev = services.get(id);
+    ServiceState st = prev == null ? unsynced(d) : new ServiceState(d, prev.version(), prev.hash(), prev.syncedAt(), prev.deployedCommit(), prev.tags(),
+        prev.error());
+    services.put(id, st);
+    return st;
+  }
+
+  /** 활성 서비스의 operation 만 (라우팅·비교·수요 정리용) */
+  public List<Op> activeOps() {
+    return ops().stream().filter(o -> service(o.serviceId()).map(s -> s.def().on()).orElse(false)).toList();
+  }
+
   /** 등록만 지운다. 승인된 생성 힌트·보강 이력은 state.json 에 남아 같은 key 로 다시 등록하면 되살아난다. */
   public synchronized void remove(String id) {
     registry.delete(id);
@@ -183,7 +198,7 @@ public class CatalogService {
   public Api.SpecPreview preview(Api.SpecPreviewRequest req) {
     URI u = ServiceRegistry.checkSpecUrl(req.specUrl());
     String[] auth = ServiceRegistry.checkAuth(req.specAuthHeader(), req.specAuthPrefix(), req.specAuthEnv());
-    Fetched f = fetch(new ServiceDef("preview", "preview", "", "", u.toString(), auth[0], auth[1], auth[2], null, null, null, null));
+    Fetched f = fetch(new ServiceDef("preview", "preview", "", "", u.toString(), auth[0], auth[1], auth[2], null, null, null, null, true));
     JsonNode spec = f.spec();
     int opCount = 0;
     java.util.Set<String> tagNames = new java.util.TreeSet<>();
@@ -362,7 +377,7 @@ public class CatalogService {
       boolean authOk = d.ciTriggerAuthEnv() == null || (System.getenv(d.ciTriggerAuthEnv()) != null && !System.getenv(d.ciTriggerAuthEnv()).isBlank());
       ci = new Api.CiTrigger(d.ciTriggerUrl(), d.ciTriggerAuthEnv(), authOk, last[0], last[1]);
     }
-    return new Api.ServiceRecord(d.id(), d.key(), d.displayName(), d.baseUrl(), d.specUrl(), auth, ci, d.createdAt(), d.updatedAt(),
+    return new Api.ServiceRecord(d.id(), d.key(), d.displayName(), d.baseUrl(), d.specUrl(), d.on(), auth, ci, d.createdAt(), d.updatedAt(),
         new Api.SyncStatus(s.version(), s.deployedCommit(), s.syncedAt(), list.size(), hinted, s.error()), analysisStatus(s));
   }
 
@@ -525,7 +540,7 @@ public class CatalogService {
       List<Api.TagNode> domain = s.tags().stream()
           .map(t -> new Api.TagNode(t.id(), t.name(), "domain", t.description(), t.operationIds())).toList();
       ServiceDef p = s.def();
-      out.add(new Api.CatalogService(p.id(), p.key(), p.displayName(), p.baseUrl(),
+      out.add(new Api.CatalogService(p.id(), p.key(), p.displayName(), p.baseUrl(), p.on(),
           new Api.SpecInfo("springdoc", p.specUrl(), s.version(), s.hash(), s.syncedAt(), s.deployedCommit()),
           analyses.find(p.id()).map(st -> new Api.RepoInfo(st.report().repoUrl(), st.report().branch(), st.report().framework()))
               .orElse(new Api.RepoInfo("", "", "")),

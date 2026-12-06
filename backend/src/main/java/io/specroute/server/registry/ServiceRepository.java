@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
 public class ServiceRepository {
 
   private static final String COLS = "id, svc_key, display_name, base_url, spec_url, spec_auth_header, spec_auth_prefix, spec_auth_env, "
-      + "ci_trigger_url, ci_trigger_auth_env, created_at, updated_at";
+      + "ci_trigger_url, ci_trigger_auth_env, created_at, updated_at, enabled";
 
   private final JdbcTemplate jdbc;
 
@@ -36,8 +36,8 @@ public class ServiceRepository {
 
   public void insert(ServiceDef d) {
     OffsetDateTime now = OffsetDateTime.now();
-    jdbc.update("INSERT INTO service (" + COLS + ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", d.id(), d.key(), d.displayName(), d.baseUrl(), d.specUrl(),
-        d.specAuthHeader(), d.specAuthPrefix(), d.specAuthEnv(), d.ciTriggerUrl(), d.ciTriggerAuthEnv(), now, now);
+    jdbc.update("INSERT INTO service (" + COLS + ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", d.id(), d.key(), d.displayName(), d.baseUrl(), d.specUrl(),
+        d.specAuthHeader(), d.specAuthPrefix(), d.specAuthEnv(), d.ciTriggerUrl(), d.ciTriggerAuthEnv(), now, now, d.on());
   }
 
   /** id·key 는 바꾸지 않는다(operation ID 와 승인된 힌트가 key 에 묶여 있다). */
@@ -45,6 +45,10 @@ public class ServiceRepository {
     jdbc.update("UPDATE service SET display_name=?, base_url=?, spec_url=?, spec_auth_header=?, spec_auth_prefix=?, spec_auth_env=?, "
         + "ci_trigger_url=?, ci_trigger_auth_env=?, updated_at=? WHERE id=?", d.displayName(), d.baseUrl(), d.specUrl(), d.specAuthHeader(),
         d.specAuthPrefix(), d.specAuthEnv(), d.ciTriggerUrl(), d.ciTriggerAuthEnv(), OffsetDateTime.now(), d.id());
+  }
+
+  public void setEnabled(String id, boolean enabled) {
+    jdbc.update("UPDATE service SET enabled=?, updated_at=? WHERE id=?", enabled, OffsetDateTime.now(), id);
   }
 
   public boolean delete(String id) {
@@ -64,6 +68,6 @@ public class ServiceRepository {
     return new ServiceDef(rs.getString("id"), rs.getString("svc_key"), rs.getString("display_name"), rs.getString("base_url"),
         rs.getString("spec_url"), rs.getString("spec_auth_header"), rs.getString("spec_auth_prefix"), rs.getString("spec_auth_env"),
         rs.getString("ci_trigger_url"), rs.getString("ci_trigger_auth_env"), rs.getObject("created_at", OffsetDateTime.class).toInstant().toString(),
-        rs.getObject("updated_at", OffsetDateTime.class).toInstant().toString());
+        rs.getObject("updated_at", OffsetDateTime.class).toInstant().toString(), rs.getBoolean("enabled"));
   }
 }

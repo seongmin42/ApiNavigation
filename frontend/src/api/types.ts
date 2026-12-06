@@ -68,6 +68,7 @@ export interface ServiceSummary {
   key: string; // order
   displayName: string; // 주문
   baseUrl: string;
+  enabled?: boolean; // 없으면 활성
   spec: {
     source: 'springdoc' | 'file' | 'url';
     url: string;
@@ -90,6 +91,8 @@ export interface ServiceRecord {
   displayName: string;
   baseUrl: string;
   specUrl: string;
+  /** 비활성이면 라우팅·LLM 직접 판단 비교·개발 수요 정리에서 빠진다(명세·힌트는 그대로). PUT /services/{id}/enabled */
+  enabled: boolean;
   /** 명세 URL 인증 — 값은 노출하지 않고 환경변수 존재 여부만 */
   specAuth: { header: string; prefix: string | null; env: string; envPresent: boolean } | null;
   /** CI 분석 요청(예: Jenkins 빌드 URL). 등록 직후 첫 분석을 요청한다 */

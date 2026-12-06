@@ -98,6 +98,12 @@ public class ApiController {
     return catalog.record(catalog.update(id, body));
   }
 
+  /** 활성·비활성 전환. 비활성 서비스는 라우팅에서 빠지고 명세·힌트는 남는다 */
+  @PutMapping("/services/{id}/enabled")
+  public Api.ServiceRecord setServiceEnabled(@PathVariable String id, @RequestBody Api.ServiceEnabledRequest req) {
+    return catalog.record(catalog.setEnabled(id, req.enabled()));
+  }
+
   @DeleteMapping("/services/{id}")
   public Map<String, String> deleteService(@PathVariable String id) {
     catalog.remove(id);

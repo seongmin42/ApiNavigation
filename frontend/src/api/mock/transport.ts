@@ -93,6 +93,11 @@ const routes: [string, string, Handler][] = [
     Object.assign(svc, { displayName: b.displayName, baseUrl: b.baseUrl || svc.baseUrl, spec: { ...svc.spec, url: b.specUrl } });
     return toRecord(svc);
   }],
+  ['PUT', '/services/:id/enabled', (p, _q, b: { enabled: boolean }) => {
+    const svc = db.catalog.services.find((x) => x.id === p.id) ?? notFound(p.id);
+    svc.enabled = !!b.enabled;
+    return toRecord(svc);
+  }],
   ['DELETE', '/services/:id', (p) => {
     db.catalog.services = db.catalog.services.filter((x) => x.id !== p.id);
     db.catalog.operations = db.catalog.operations.filter((o) => o.serviceId !== p.id);
@@ -197,17 +202,17 @@ const routes: [string, string, Handler][] = [
   ['POST', '/route', (_p, _q, body: RouteRequest) => {
     const profile = db.profiles.find((x) => x.id === body.profileId) ?? notFound(body.profileId);
     const engine = db.engines.find((e) => e.id === (body.engineId ?? profile.engineId)) ?? notFound('engine');
-    return simulateRoute({ input: body.input, profile, engine, catalog: db.catalog, settings: db.settings });
+    return simulateRoute({ input: body.input, profile, engine, catalog: activeCatalog(), settings: db.settings });
   }],
   ['POST', '/route/llm-baseline', (_p, _q, body: RouteRequest) => {
     // 목업: 실제 LLM 호출 없이, API 목록 전체를 프롬프트에 넣었을 때의 토큰을 글자 수로 추정한다
     const profile = db.profiles.find((x) => x.id === body.profileId) ?? notFound(body.profileId);
-    const ops = db.catalog.operations.filter((o) => profile.scope.serviceIds.includes(o.serviceId));
+    const ops = activeCatalog().operations.filter((o) => profile.scope.serviceIds.includes(o.serviceId));
     const chars = ops.reduce((a, o) => a + o.summary.length + o.path.length + 160, 0) + body.input.length + 400;
     const promptTokens = Math.round(chars / 1.6), completionTokens = 60;
     const cm = db.settings.costModel ?? { llmInputKrwPer1M: 300, llmOutputKrwPer1M: 1200, decisionKrwPer1kCalls: 0.5 };
     const engine = db.engines.find((e) => e.id === (body.engineId ?? profile.engineId)) ?? db.engines[0];
-    const r = simulateRoute({ input: body.input, profile, engine, catalog: db.catalog, settings: db.settings });
+    const r = simulateRoute({ input: body.input, profile, engine, catalog: activeCatalog(), settings: db.settings });
     return { model: 'llm-internal-32b (목업 추정)', apiCount: ops.length, selected: r.decision.selected, none: r.decision.outcome === 'none', reason: '목업: 판단 결과와 같다고 가정', promptTokens, completionTokens,
       latencyMs: 1400 + (promptTokens % 900), costKrw: Math.round((promptTokens * cm.llmInputKrwPer1M + completionTokens * cm.llmOutputKrwPer1M) / 1e6 * 100) / 100, estimated: true };
   }],
@@ -258,12 +263,18 @@ const mockMeta: Record<string, { createdAt: string }> = {};
 function metaOf(id: string) {
   return mockMeta[id] ?? { createdAt: '2026-10-02T01:00:00Z' };
 }
+/** 비활성 서비스를 뺀 카탈로그 (라우팅·비교용) */
+function activeCatalog(): CatalogResponse {
+  const on = new Set(db.catalog.services.filter((s) => s.enabled !== false).map((s) => s.id));
+  return { services: db.catalog.services.filter((s) => on.has(s.id)), operations: db.catalog.operations.filter((o) => on.has(o.serviceId)) };
+}
+
 function toRecord(s: CatalogResponse['services'][number]): ServiceRecord {
   const m = metaOf(s.id);
   const synced = !!s.spec.version;
   const commit = s.spec.hash.slice(0, 7);
   return {
-    id: s.id, key: s.key, displayName: s.displayName, baseUrl: s.baseUrl, specUrl: s.spec.url,
+    id: s.id, key: s.key, displayName: s.displayName, baseUrl: s.baseUrl, specUrl: s.spec.url, enabled: s.enabled !== false,
     createdAt: m.createdAt, updatedAt: s.spec.lastSyncedAt,
     ci: { url: `http://jenkins.example.internal/job/${s.id}/build`, authEnv: 'SPECROUTE_JENKINS_AUTH', authPresent: true, lastRequestedAt: null, lastResult: null },
     specAuth: s.id === 'hr-service' ? { header: 'Authorization', prefix: 'Bearer ', env: 'HR_GATEWAY_TOKEN', envPresent: true } : null,
