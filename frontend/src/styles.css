@@ -425,3 +425,12 @@ input[type='checkbox'] { accent-color: var(--ink); }
 .switch.on i { transform: translateX(14px); }
 .switch:disabled { opacity: .5; cursor: default; }
 tr.svc-off td:not(:first-child):not(:last-child) { opacity: .5; }
+
+/* ── 개요: 메뉴별 요약 ── */
+.ov-sec { margin-top: 26px; }
+.ov-list { border-top: 1px solid var(--border); }
+.ov-row { display: flex; gap: 14px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.ov-row:hover { background: var(--hover); }
+.ov-n { width: 44px; flex: none; font-size: 18px; font-weight: 600; text-align: right; }
+.ov-n.warn { color: var(--warn-text); }
+.ov-table td, .ov-table th { padding: 8px 8px; }
