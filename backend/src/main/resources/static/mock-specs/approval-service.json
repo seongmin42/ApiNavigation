@@ -1,0 +1,338 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "전자결재 서비스 (가상)",
+    "version": "1.8.6",
+    "description": "ApiNavigation 목업 데이터로 만든 가상 명세. 실제 서비스가 아니다."
+  },
+  "servers": [
+    {
+      "url": "http://approval.svc.internal:8080"
+    }
+  ],
+  "tags": [
+    {
+      "name": "기안·상신",
+      "description": "기안 작성, 결재 상신, 상신 회수"
+    },
+    {
+      "name": "결재 처리",
+      "description": "결재 대기, 승인, 반려, 결재선/대결"
+    },
+    {
+      "name": "문서함",
+      "description": "결재 문서 조회·검색"
+    }
+  ],
+  "paths": {
+    "/api/drafts": {
+      "post": {
+        "tags": [
+          "기안·상신"
+        ],
+        "operationId": "createDraft",
+        "summary": "기안 작성",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/drafts/{draftId}/submit": {
+      "post": {
+        "tags": [
+          "기안·상신"
+        ],
+        "operationId": "submitDraft",
+        "summary": "결재 상신",
+        "description": "결재 요청",
+        "parameters": [
+          {
+            "name": "draftId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/drafts/{draftId}/withdraw": {
+      "post": {
+        "tags": [
+          "기안·상신"
+        ],
+        "operationId": "withdrawDraft",
+        "summary": "상신 회수",
+        "parameters": [
+          {
+            "name": "draftId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/approvals/pending": {
+      "get": {
+        "tags": [
+          "결재 처리"
+        ],
+        "operationId": "getPendingApprovals",
+        "summary": "결재 대기 목록",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/approvals/{docId}/approve": {
+      "post": {
+        "tags": [
+          "결재 처리"
+        ],
+        "operationId": "approveDocument",
+        "summary": "승인",
+        "parameters": [
+          {
+            "name": "docId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/approvals/{docId}/reject": {
+      "post": {
+        "tags": [
+          "결재 처리"
+        ],
+        "operationId": "rejectDocument",
+        "summary": "반려",
+        "parameters": [
+          {
+            "name": "docId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/approval-lines/{draftId}": {
+      "put": {
+        "tags": [
+          "결재 처리"
+        ],
+        "operationId": "updateApprovalLine",
+        "summary": "결재선 변경",
+        "parameters": [
+          {
+            "name": "draftId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/approval-lines/delegate": {
+      "post": {
+        "tags": [
+          "결재 처리"
+        ],
+        "operationId": "setDelegate",
+        "summary": "대결자 지정",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/{docId}": {
+      "get": {
+        "tags": [
+          "문서함"
+        ],
+        "operationId": "getDocument",
+        "summary": "문서 조회",
+        "parameters": [
+          {
+            "name": "docId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents": {
+      "get": {
+        "tags": [
+          "문서함"
+        ],
+        "operationId": "searchDocuments",
+        "summary": "문서함 검색",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

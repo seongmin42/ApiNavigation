@@ -1,0 +1,328 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "정산 서비스 (가상)",
+    "version": "1.6.4",
+    "description": "ApiNavigation 목업 데이터로 만든 가상 명세. 실제 서비스가 아니다."
+  },
+  "servers": [
+    {
+      "url": "http://settlement.svc.internal:8080"
+    }
+  ],
+  "tags": [
+    {
+      "name": "정산 집계",
+      "description": "정산 조회·실행·조정·다운로드"
+    },
+    {
+      "name": "세금계산서",
+      "description": "세금계산서 발행·조회·취소"
+    },
+    {
+      "name": "지급",
+      "description": "대금 지급 내역과 지급 보류"
+    }
+  ],
+  "paths": {
+    "/api/settlements": {
+      "get": {
+        "tags": [
+          "정산 집계"
+        ],
+        "operationId": "searchSettlements",
+        "summary": "정산 조회",
+        "description": "정산 목록",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/settlements/{stlId}": {
+      "get": {
+        "tags": [
+          "정산 집계"
+        ],
+        "operationId": "getSettlement",
+        "summary": "정산 상세",
+        "parameters": [
+          {
+            "name": "stlId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/settlements/run": {
+      "post": {
+        "tags": [
+          "정산 집계"
+        ],
+        "operationId": "runSettlement",
+        "summary": "정산 실행",
+        "description": "정산 배치 실행",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/settlements/export": {
+      "get": {
+        "tags": [
+          "정산 집계"
+        ],
+        "operationId": "exportSettlements",
+        "summary": "정산 내역 다운로드",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/settlements/{stlId}/adjust": {
+      "post": {
+        "tags": [
+          "정산 집계"
+        ],
+        "operationId": "adjustSettlement",
+        "summary": "정산 조정",
+        "parameters": [
+          {
+            "name": "stlId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/invoices": {
+      "post": {
+        "tags": [
+          "세금계산서"
+        ],
+        "operationId": "issueInvoice",
+        "summary": "세금계산서 발행",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/invoices/{invoiceNo}": {
+      "get": {
+        "tags": [
+          "세금계산서"
+        ],
+        "operationId": "getInvoice",
+        "summary": "세금계산서 조회",
+        "parameters": [
+          {
+            "name": "invoiceNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/invoices/{invoiceNo}/cancel": {
+      "post": {
+        "tags": [
+          "세금계산서"
+        ],
+        "operationId": "cancelInvoice",
+        "summary": "세금계산서 취소",
+        "parameters": [
+          {
+            "name": "invoiceNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/payouts": {
+      "get": {
+        "tags": [
+          "지급"
+        ],
+        "operationId": "searchPayouts",
+        "summary": "지급 내역 조회",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/payouts/{payoutId}/hold": {
+      "post": {
+        "tags": [
+          "지급"
+        ],
+        "operationId": "holdPayout",
+        "summary": "지급 보류",
+        "parameters": [
+          {
+            "name": "payoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

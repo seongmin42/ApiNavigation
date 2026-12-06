@@ -1,0 +1,341 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "인사 서비스 (가상)",
+    "version": "1.5.9",
+    "description": "ApiNavigation 목업 데이터로 만든 가상 명세. 실제 서비스가 아니다."
+  },
+  "servers": [
+    {
+      "url": "http://hr.svc.internal:8080"
+    }
+  ],
+  "tags": [
+    {
+      "name": "인사정보",
+      "description": "사원 정보 조회·변경, 발령"
+    },
+    {
+      "name": "근태·휴가",
+      "description": "휴가 신청/취소, 잔여 휴가, 근태 조회와 정정"
+    },
+    {
+      "name": "조직",
+      "description": "조직도와 부서원 조회"
+    }
+  ],
+  "paths": {
+    "/api/employees/{empNo}": {
+      "get": {
+        "tags": [
+          "인사정보"
+        ],
+        "operationId": "getEmployee",
+        "summary": "사원 조회",
+        "parameters": [
+          {
+            "name": "empNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/employees": {
+      "get": {
+        "tags": [
+          "인사정보"
+        ],
+        "operationId": "searchEmployees",
+        "summary": "사원 검색",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/employees/{empNo}/contact": {
+      "put": {
+        "tags": [
+          "인사정보"
+        ],
+        "operationId": "updateContact",
+        "summary": "연락처 변경",
+        "parameters": [
+          {
+            "name": "empNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/leaves": {
+      "post": {
+        "tags": [
+          "근태·휴가"
+        ],
+        "operationId": "requestLeave",
+        "summary": "휴가 신청",
+        "description": "휴가 신청",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/leaves/balance": {
+      "get": {
+        "tags": [
+          "근태·휴가"
+        ],
+        "operationId": "getLeaveBalance",
+        "summary": "잔여 휴가 조회",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/leaves/{leaveId}": {
+      "delete": {
+        "tags": [
+          "근태·휴가"
+        ],
+        "operationId": "cancelLeave",
+        "summary": "휴가 취소",
+        "parameters": [
+          {
+            "name": "leaveId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/attendance/{empNo}": {
+      "get": {
+        "tags": [
+          "근태·휴가"
+        ],
+        "operationId": "getAttendance",
+        "summary": "근태 조회",
+        "parameters": [
+          {
+            "name": "empNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/attendance/correction": {
+      "post": {
+        "tags": [
+          "근태·휴가"
+        ],
+        "operationId": "requestAttendanceCorrection",
+        "summary": "근태 정정 요청",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/org/units": {
+      "get": {
+        "tags": [
+          "조직"
+        ],
+        "operationId": "getOrgTree",
+        "summary": "조직도 조회",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "페이지 번호",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/org/units/{unitId}/members": {
+      "get": {
+        "tags": [
+          "조직"
+        ],
+        "operationId": "getOrgMembers",
+        "summary": "부서원 조회",
+        "parameters": [
+          {
+            "name": "unitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/employees/{empNo}/transfer": {
+      "post": {
+        "tags": [
+          "인사정보"
+        ],
+        "operationId": "transferEmployee",
+        "summary": "인사 발령",
+        "parameters": [
+          {
+            "name": "empNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}
