@@ -639,6 +639,8 @@ export interface Settings {
   decisionEngine: { activeEngineId: string; allowProfileOverride: boolean; multiSelectMode?: 'independent' | 'softmax' };
   /** 보강 LLM 목록은 GET /llms, 여기는 기본 LLM 과 프롬프트 버전만 */
   enrichment: { activeLlmId: string; promptVersion: string; bulkApproveMin?: number };
+  /** 플레이그라운드 "LLM 직접 판단" 비교에 쓸 LLM. null·빈 값이면 기본 LLM(enrichment.activeLlmId)과 같다 */
+  comparison?: { llmId: string | null };
   thresholds: { tag: number; operation: number; ambiguityGap: number };
   /** 비용 비교용 단가(가정) — LLM 입력·출력 1M 토큰당 원, 판단 모델 1천 회당 원 */
   costModel?: { llmInputKrwPer1M: number; llmOutputKrwPer1M: number; decisionKrwPer1kCalls: number };

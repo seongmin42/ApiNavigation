@@ -210,6 +210,9 @@ public class ApiController {
     if (id.equals(config.activeLlmId())) {
       throw new IllegalArgumentException("기본 보강 LLM 은 지울 수 없습니다. 다른 LLM 을 기본으로 바꾼 뒤 지우세요.");
     }
+    if (id.equals(config.settings().path("comparison").path("llmId").asText(""))) {
+      throw new IllegalArgumentException("비교용 LLM 으로 지정돼 있어 지울 수 없습니다. 설정 > LLM 에서 비교용 LLM 을 바꾼 뒤 지우세요.");
+    }
     llms.delete(id);
     return Map.of("deleted", id);
   }
@@ -276,6 +279,10 @@ public class ApiController {
     String active = s.path("enrichment").path("activeLlmId").asText("");
     if (!active.isBlank() && llms.find(active).isEmpty()) {
       throw new IllegalArgumentException("등록되지 않은 보강 LLM: " + active);
+    }
+    String cmp = s.path("comparison").path("llmId").asText("");
+    if (!cmp.isBlank() && llms.find(cmp).isEmpty()) {
+      throw new IllegalArgumentException("등록되지 않은 비교용 LLM: " + cmp);
     }
     String engine = s.path("decisionEngine").path("activeEngineId").asText("");
     if (!engine.isBlank() && engineRegistry.find(engine).isEmpty()) {

@@ -27,7 +27,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="설정"
+      <PageHeader title="설정" desc="판단 엔진, LLM, 개인정보 가림, 권한을 정합니다."
         actions={<button className="btn primary" disabled={!dirty} onClick={save}><Save size={14} />저장</button>} />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'engine', label: '판단 엔진' }, { value: 'llm', label: 'LLM' }, { value: 'security', label: '개인정보' }, { value: 'roles', label: '권한' }]} />
 
@@ -164,9 +164,15 @@ function LlmSettings({ s, setS }: { s: Settings; setS: (s: Settings) => void }) 
 
   return (
     <div className="col" style={{ gap: 16 }}>
-      <div className="grid g-2">
+      <div className="grid g-3">
         <Card title="기본 LLM" sub="힌트 생성에 사용">
           <select className="select" style={{ width: '100%' }} value={s.enrichment.activeLlmId} onChange={(e) => setS({ ...s, enrichment: { ...s.enrichment, activeLlmId: e.target.value } })}>
+            {llms.map((l) => <option key={l.id} value={l.id}>{l.name} ({l.network === 'external' ? '외부' : '사내'})</option>)}
+          </select>
+        </Card>
+        <Card title="비교용 LLM" sub="플레이그라운드의 LLM 직접 판단에 사용">
+          <select className="select" style={{ width: '100%' }} value={s.comparison?.llmId ?? ''} onChange={(e) => setS({ ...s, comparison: { llmId: e.target.value || null } })}>
+            <option value="">기본 LLM과 같음</option>
             {llms.map((l) => <option key={l.id} value={l.id}>{l.name} ({l.network === 'external' ? '외부' : '사내'})</option>)}
           </select>
         </Card>
@@ -194,15 +200,19 @@ function LlmSettings({ s, setS }: { s: Settings; setS: (s: Settings) => void }) 
               return (
                 <tr key={l.id}>
                   <td style={{ whiteSpace: 'nowrap' }}><b>{l.name}</b><div className="tiny faint">{l.vendor ?? '—'}</div></td>
-                  <td>
-                    <code className="small">{l.model}</code><div className="tiny faint mono">{l.baseUrl}</div>
+                  <td style={{ maxWidth: 300 }}>
+                    <code className="small">{l.model}</code><div className="tiny faint mono ellipsis" title={l.baseUrl}>{l.baseUrl}</div>
                     {t && t !== 'running' && <div className="tiny" style={{ marginTop: 3, color: t.ok && t.modelFound ? 'var(--good-text, var(--text-2))' : 'var(--crit-text)' }}>{t.message}{t.ok ? ` · ${t.latencyMs}ms` : ''}</div>}
                   </td>
                   <td><NetBadge external={l.network === 'external'} /></td>
                   <td className="small">{l.apiKeyEnv ? <><code>{l.apiKeyEnv}</code>{!l.keyPresent && <div className="tiny" style={{ color: 'var(--crit-text)' }}>값이 설정되지 않음</div>}</> : <span className="faint">없음</span>}</td>
                   <td className="small" style={{ whiteSpace: 'nowrap' }}>{l.structuredOutput ? 'JSON 스키마' : '프롬프트 지시'}</td>
                   <td className="num small">{l.maxTokens.toLocaleString()} · {l.parallelism}</td>
-                  <td>{l.id === s.enrichment.activeLlmId ? <Badge tone="green"><Check size={11} />기본</Badge> : <Badge tone="neutral">대기</Badge>}</td>
+                  <td className="nowrap">
+                    {l.id === s.enrichment.activeLlmId && <Badge tone="green"><Check size={11} />기본</Badge>}
+                    {l.id === s.comparison?.llmId && <> <Badge tone="neutral">비교용</Badge></>}
+                    {l.id !== s.enrichment.activeLlmId && l.id !== s.comparison?.llmId && <Badge tone="neutral">대기</Badge>}
+                  </td>
                   <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
                     <button className="btn sm ghost" disabled={t === 'running'} onClick={() => test(l)}><PlugZap size={12} />{t === 'running' ? '확인 중…' : '테스트'}</button>
                     <button className="btn sm ghost" onClick={() => setEditing(l)} title="수정"><Pencil size={12} /></button>

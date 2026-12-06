@@ -69,6 +69,12 @@ public class RoutingConfig {
     return settings().path("enrichment").path("activeLlmId").asText("");
   }
 
+  /** 플레이그라운드 "LLM 직접 판단" 비교에 쓸 LLM. 비우면 기본 LLM(힌트 생성용)과 같다 */
+  public String comparisonLlmId() {
+    String id = settings().path("comparison").path("llmId").asText("");
+    return id.isBlank() ? activeLlmId() : id;
+  }
+
   public String promptVersion() {
     return settings().path("enrichment").path("promptVersion").asText("hint-v1");
   }

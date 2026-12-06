@@ -213,7 +213,8 @@ const routes: [string, string, Handler][] = [
     const cm = db.settings.costModel ?? { llmInputKrwPer1M: 300, llmOutputKrwPer1M: 1200, decisionKrwPer1kCalls: 0.5 };
     const engine = db.engines.find((e) => e.id === (body.engineId ?? profile.engineId)) ?? db.engines[0];
     const r = simulateRoute({ input: body.input, profile, engine, catalog: activeCatalog(), settings: db.settings });
-    return { model: 'llm-internal-32b (목업 추정)', apiCount: ops.length, selected: r.decision.selected, none: r.decision.outcome === 'none', reason: '목업: 판단 결과와 같다고 가정', promptTokens, completionTokens,
+    const cmpLlm = db.llms.find((l) => l.id === (db.settings.comparison?.llmId || db.settings.enrichment.activeLlmId));
+    return { model: `${cmpLlm?.model ?? 'llm-internal-32b'} (목업 추정)`, apiCount: ops.length, selected: r.decision.selected, none: r.decision.outcome === 'none', reason: '목업: 판단 결과와 같다고 가정', promptTokens, completionTokens,
       latencyMs: 1400 + (promptTokens % 900), costKrw: Math.round((promptTokens * cm.llmInputKrwPer1M + completionTokens * cm.llmOutputKrwPer1M) / 1e6 * 100) / 100, estimated: true };
   }],
   ['GET', '/route/requests', (_p, q) => {
