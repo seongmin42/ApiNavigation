@@ -21,6 +21,8 @@
   <a href="#playground">플레이그라운드</a>
   <a href="#profiles">프로파일</a>
   <a href="#change">코드가 바뀌었을 때</a>
+  <a href="#guide">API 가이드</a>
+  <a href="#demand">개발 수요</a>
   <a href="#ops">모니터링 · 파이프라인 · 평가셋</a>
   <a href="#settings">설정</a>
   <a href="#faq">자주 겪는 문제</a>
@@ -130,6 +132,26 @@ scripts/jenkins-local.sh hook    # 데모 저장소에 커밋하면 Jenkins 빌�
   <li><b>힌트 생성</b>을 누르면 바뀐 API만 다시 만들고 나머지는 건너뜁니다. 검토 후 승인합니다.</li>
 </ol>
 <p>Jenkins 없이 같은 일을 하려면 <code>scripts/demo-ci.sh</code>를 실행합니다.</p>
+
+<h2 id="guide">API 가이드</h2>
+<p><b>API 관리 &gt; API 가이드</b>는 서비스별 업무 영역 안내서입니다. 승인된 힌트와 코드 분석을 모아 화면에서 바로 만들고, LLM은 쓰지 않습니다.</p>
+<figure><img src="img/15-guide.png" alt="API 가이드"><figcaption>업무 영역별 API 표와 API마다 "이럴 때 씁니다", "이럴 땐 다른 API", "이렇게 물어보면 됩니다", 입력 항목.</figcaption></figure>
+<ul>
+  <li><b>최근 바뀐 규칙</b>: 코드가 바뀌어 다시 만든 힌트에서 추가·삭제된 사용 상황, 아직 갱신 전인 API를 보여 줍니다.</li>
+  <li><b>헷갈리기 쉬운 API</b>: 실제 질문에서 확률이 비슷하게 나온 쌍과, 서로 아닌 이유.</li>
+  <li>독자를 <b>개발자</b>로 바꾸면 코드 경로·테이블·바뀐 파일이 함께 나옵니다.</li>
+  <li><b>HTML로 내려받기</b>는 한 파일짜리 문서를 저장합니다. 산출물이나 인수인계 자료로 쓸 수 있습니다. <b>인쇄</b>도 됩니다.</li>
+</ul>
+
+<h2 id="demand">개발 수요</h2>
+<p><b>라우팅 &gt; 개발 수요</b>는 라우터가 못 찾은 질문(맞는 API 없음·담당자 확인)을 모아 보여 줍니다. <b>지금 정리하기</b>를 누르면 LLM을 한 번 불러 비슷한 요구끼리 묶습니다.</p>
+<figure><img src="img/16-demand.png" alt="개발 수요"><figcaption>신규 개발 후보(새 API 제안 포함), 힌트 보강 후보, 업무 외. 건수 막대는 질문 수입니다(예시 화면은 가상 데이터).</figcaption></figure>
+<ul>
+  <li><b>신규 개발 후보</b>: 지금 API로는 처리할 수 없는 요구. <b>기존 API 다시 확인</b>을 누르면 기획자 프로파일로 플레이그라운드에서 한 번 더 확인합니다.</li>
+  <li><b>힌트 보강 후보</b>: API는 있는데 사람들의 표현을 힌트가 못 잡은 경우. 개발 없이 힌트만 고치면 됩니다.</li>
+  <li>질문은 개인정보를 가린 문장으로만 남고, 자동 처리된 질문은 저장하지 않습니다. 건수는 LLM이 아니라 서버가 셉니다.</li>
+  <li>시연용 가상 질문은 <code>scripts/demo-demand.sh</code>로 보냅니다.</li>
+</ul>
 
 <h2 id="ops">모니터링 · 파이프라인 · 평가셋 (예시 화면)</h2>
 <figure><img src="img/09-monitor.png" alt="모니터링"><figcaption>모니터링: 판정 분포, 넘겨받은 요청에 정답 지정.</figcaption></figure>
