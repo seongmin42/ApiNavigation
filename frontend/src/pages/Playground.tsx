@@ -286,7 +286,7 @@ function FocusResult({ f, scopeCount }: { f: Focus; scopeCount: number }) {
         <thead><tr><th /><th>고른 API</th><th className="num">LLM 호출</th><th className="num">LLM 토큰</th><th className="num">시간</th></tr></thead>
         <tbody>
           <tr>
-            <td><b>ApiNavigation</b><div className="tiny faint">판단 모델 {r?.engineCalls.length ?? 2}회</div></td>
+            <td><b>ApiNavigation</b><div className="tiny faint">판단 모델 {r?.engineCalls.length ?? 2}회 · {eng?.name}</div></td>
             {r ? (
               <>
                 <td className="small">{label(r)}</td>
@@ -297,7 +297,7 @@ function FocusResult({ f, scopeCount }: { f: Focus; scopeCount: number }) {
             ) : <td colSpan={4} className="small">{f.routeError ? <span className="faint">{f.routeError}</span> : <><span className="fl-reading">판단 중</span> <span className="num faint">{secs}초</span></>}</td>}
           </tr>
           <tr>
-            <td><b>LLM 직접 판단</b><div className="tiny faint">API {f.base?.apiCount ?? scopeCount}개를 프롬프트에 넣음{f.base?.estimated ? ' · 추정' : ''}</div></td>
+            <td><b>LLM 직접 판단</b><div className="tiny faint">API {f.base?.apiCount ?? scopeCount}개를 프롬프트에 넣음{f.base ? ` · ${f.base.model}` : ''}{f.base?.estimated ? ' · 추정' : ''}</div></td>
             {f.basePending ? (
               <td colSpan={4} className="small"><span className="fl-reading">API {scopeCount}개를 읽는 중</span> <span className="num faint">{secs}초</span></td>
             ) : f.base ? (
@@ -313,6 +313,7 @@ function FocusResult({ f, scopeCount }: { f: Focus; scopeCount: number }) {
       </table>
       {f.base && (
         <div className="tiny faint" style={{ marginTop: -4 }}>
+          시간은 실행 장비가 달라 그대로 비교하지 않습니다. 판단 모델은 소형 모델이라 작은 장비에서 돌고, LLM 직접 판단은 클라우드의 대형 LLM입니다. 같은 장비라면 API 목록 전체({fmt(f.base.promptTokens)} 토큰)를 읽는 대형 LLM이 훨씬 오래 걸립니다.{' '}
           API가 1,000개라면 LLM 직접 판단은 요청 1건에 약 {fmt(Math.round((f.base.promptTokens / Math.max(1, f.base.apiCount)) * 1000 / 1000) * 1000)} 토큰을 읽어야 합니다. ApiNavigation은 API 수와 상관없이 요청마다 LLM을 쓰지 않습니다.
         </div>
       )}
