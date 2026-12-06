@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Download, FileDown, Printer } from 'lucide-react';
+import { FileDown, Printer } from 'lucide-react';
 import { api } from '../api/client';
 import type { ConfusablePair, EnrichmentProposal, OperationDetail, OperationSummary, RoutingHint } from '../api/types';
 import { useAppData } from '../AppData';
-import { Loading, PageHeader, useToast } from '../components/ui'; // 독자 전환(Seg)을 다시 켜면 Seg 를 함께 가져온다
+import { Loading, PageHeader, Seg, useToast } from '../components/ui';
 
 /**
  * API 가이드 — 업무 영역별 안내서. 승인된 라우팅 힌트(목적·사용 상황·제외·예시), 파라미터, CI 코드 분석, 헷갈리는 API 쌍,
@@ -12,13 +12,20 @@ import { Loading, PageHeader, useToast } from '../components/ui'; // 독자 전�
  * 코드가 바뀌어 힌트를 다시 만들면 그 API 부분만 바뀐다. HTML 한 파일이나 PDF 로 내려받아 산출물·인수인계 자료로 쓸 수 있다.
  */
 type Reader = 'staff' | 'dev';
+type Format = 'pdf' | 'html';
+/** 보고서에 넣을 부분 */
+type Include = { changes: boolean; pairs: boolean; params: boolean; code: boolean };
 const RECENT_DAYS = 30;
+const A4_RATIO = 297 / 210; // 미리보기 폭 기준 쪽수 추정
 
 export default function Guide() {
   const { catalog } = useAppData();
   const [params] = useSearchParams();
   const [svcId, setSvcId] = useState(params.get('service') ?? catalog.services[0]?.id ?? '');
-  const [reader] = useState<Reader>(params.get('reader') === 'dev' ? 'dev' : 'staff');
+  const [format, setFormat] = useState<Format>('pdf');
+  const [inc, setInc] = useState<Include>({ changes: true, pairs: true, params: true, code: params.get('reader') === 'dev' });
+  const reader: Reader = inc.code ? 'dev' : 'staff';
+  const [pages, setPages] = useState<number | null>(null);
   const [details, setDetails] = useState<Record<string, OperationDetail> | null>(null);
   const [pairs, setPairs] = useState<ConfusablePair[]>([]);
   const [proposals, setProposals] = useState<EnrichmentProposal[]>([]);
@@ -43,6 +50,14 @@ export default function Guide() {
       setProposals(prs);
     }).catch((e: Error) => setError(e.message));
   }, [svc?.id, ops]);
+
+  // 미리보기 높이로 PDF 쪽수를 대략 잰다(A4 세로, 여백 포함)
+  useEffect(() => {
+    const el = docRef.current;
+    if (!el || !details) { setPages(null); return; }
+    const id = requestAnimationFrame(() => setPages(Math.max(1, Math.ceil(el.scrollHeight / (el.clientWidth * A4_RATIO * 0.9)))));
+    return () => cancelAnimationFrame(id);
+  }, [details, inc, svc?.id]);
 
   if (!svc) return <div className="empty">등록된 서비스가 없습니다.</div>;
 
@@ -83,33 +98,73 @@ export default function Guide() {
     URL.revokeObjectURL(a.href);
   };
 
+  const approved = ops.filter((o) => o.hintStatus === 'approved').length;
+  const tagCount = (svc.domainTags.length ? svc.domainTags : svc.tags).length;
+  const toggle = (k: keyof Include) => setInc({ ...inc, [k]: !inc[k] });
+  const INC: { k: keyof Include; label: string; sub: string }[] = [
+    { k: 'changes', label: '최근 바뀐 규칙', sub: `최근 ${RECENT_DAYS}일 코드 변경` },
+    { k: 'pairs', label: '헷갈리기 쉬운 API', sub: '확률이 비슷하게 나온 쌍' },
+    { k: 'params', label: '입력 항목', sub: 'API별 파라미터 표' },
+    { k: 'code', label: '코드 경로', sub: '개발자용, 호출 경로와 테이블' },
+  ];
+
   return (
     <>
       <style>{GUIDE_CSS}</style>
       <div className="guide-chrome">
         <PageHeader title="API 가이드" desc="승인된 힌트와 코드 분석으로 만든 업무 영역별 안내서입니다." />
-        <div className="row wrap" style={{ gap: 10, marginBottom: 14 }}>
-          {catalog.services.length > 1 && (
-            <select className="select" style={{ width: 'auto' }} value={svc.id} onChange={(e) => setSvcId(e.target.value)}>
-              {catalog.services.map((s) => <option key={s.id} value={s.id}>{s.displayName}</option>)}
-            </select>
-          )}
-          {/* <Seg value={reader} onChange={setReader} options={[{ value: 'staff', label: '실무자·신규 입사자' }, { value: 'dev', label: '개발자 (코드 경로 포함)' }]} /> */}
-          <span className="grow" />
-          <button className="btn sm" disabled={!details || pdfBusy} onClick={downloadPdf}><FileDown size={13} />{pdfBusy ? 'PDF 만드는 중…' : 'PDF로 내려받기'}</button>
-          <button className="btn sm" disabled={!details} onClick={download}><Download size={13} />HTML로 내려받기</button>
-          <button className="btn sm" disabled={!details} onClick={() => window.print()}><Printer size={13} />인쇄</button>
-        </div>
       </div>
       {error && <div className="callout crit">{error}</div>}
-      {!details ? <Loading /> : <GuideDoc ref={docRef} svc={svc} ops={ops} details={details} pairs={pairs} proposals={proposals} reader={reader} />}
+      <div className="g-export">
+        <aside className="card g-export-side guide-chrome">
+          <div className="card-body col" style={{ gap: 16, paddingTop: 16 }}>
+            <div className="field">
+              <label>대상 서비스</label>
+              <select className="select" style={{ width: '100%' }} value={svc.id} onChange={(e) => setSvcId(e.target.value)}>
+                {catalog.services.map((s) => <option key={s.id} value={s.id}>{s.displayName}{s.enabled === false ? ' (비활성)' : ''}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label>형식</label>
+              <Seg value={format} onChange={setFormat} options={[{ value: 'pdf', label: 'PDF' }, { value: 'html', label: 'HTML' }]} />
+              <span className="hint">{format === 'pdf' ? 'A4 문서. 글자는 이미지로 들어갑니다.' : '한 파일. 글자 검색·복사와 차례 링크가 됩니다.'}</span>
+            </div>
+            <div className="field">
+              <label>포함할 내용</label>
+              <div className="col" style={{ gap: 6 }}>
+                {INC.map((x) => (
+                  <label key={x.k} className="g-check">
+                    <input type="checkbox" checked={inc[x.k]} onChange={() => toggle(x.k)} />
+                    <span><b>{x.label}</b><span className="tiny faint" style={{ display: 'block' }}>{x.sub}</span></span>
+                  </label>
+                ))}
+                <span className="tiny faint">업무 영역별 API 설명은 늘 들어갑니다.</span>
+              </div>
+            </div>
+            <dl className="g-sum">
+              <dt>API</dt><dd>{ops.length}개 · 업무 영역 {tagCount}개</dd>
+              <dt>힌트 승인</dt><dd>{approved}개{approved < ops.length ? <span className="faint"> / 힌트 없음·갱신 전 {ops.length - approved}개</span> : null}</dd>
+              <dt>분량</dt><dd>{pages ? `약 ${pages}쪽` : '—'}</dd>
+              <dt>파일</dt><dd className="mono small ellipsis" title={`api-guide-${svc.id}-${new Date().toISOString().slice(0, 10)}.${format}`}>api-guide-{svc.id}-{new Date().toISOString().slice(0, 10)}{format === 'html' && reader === 'dev' ? '-dev' : ''}.{format}</dd>
+            </dl>
+            <button className="btn primary" style={{ height: 38, justifyContent: 'center' }} disabled={!details || pdfBusy} onClick={format === 'pdf' ? downloadPdf : download}>
+              <FileDown size={15} />{pdfBusy ? 'PDF 만드는 중…' : `${format.toUpperCase()} 내려받기`}
+            </button>
+            <button className="btn ghost" style={{ justifyContent: 'center' }} disabled={!details} onClick={() => window.print()}><Printer size={13} />인쇄</button>
+          </div>
+        </aside>
+        <div className="g-preview">
+          <div className="g-preview-bar tiny faint guide-chrome">미리보기{pages ? ` · 약 ${pages}쪽` : ''}</div>
+          {!details ? <Loading /> : <GuideDoc ref={docRef} svc={svc} ops={ops} details={details} pairs={pairs} proposals={proposals} reader={reader} inc={inc} />}
+        </div>
+      </div>
     </>
   );
 }
 
-function GuideDoc({ ref, svc, ops, details, pairs, proposals, reader }: {
+function GuideDoc({ ref, svc, ops, details, pairs, proposals, reader, inc }: {
   ref: React.Ref<HTMLElement>; svc: ReturnType<typeof useAppData>['catalog']['services'][number]; ops: OperationSummary[];
-  details: Record<string, OperationDetail>; pairs: ConfusablePair[]; proposals: EnrichmentProposal[]; reader: Reader;
+  details: Record<string, OperationDetail>; pairs: ConfusablePair[]; proposals: EnrichmentProposal[]; reader: Reader; inc: Include;
 }) {
   const tags = (svc.domainTags.length ? svc.domainTags : svc.tags).filter((t) => t.operationIds.some((id) => details[id]));
   const byId = new Map(ops.map((o) => [o.id, o]));
@@ -123,7 +178,7 @@ function GuideDoc({ ref, svc, ops, details, pairs, proposals, reader }: {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const seen = new Set<string>();
   const latestChanged = changed.filter((p) => !seen.has(p.operation.id) && seen.add(p.operation.id));
-  const myPairs = pairs.filter((p) => p.status !== 'ignored' && (byId.has(p.a.id) || byId.has(p.b.id)));
+  const myPairs = inc.pairs ? pairs.filter((p) => p.status !== 'ignored' && (byId.has(p.a.id) || byId.has(p.b.id))) : [];
   const now = new Date();
 
   return (
@@ -141,13 +196,13 @@ function GuideDoc({ ref, svc, ops, details, pairs, proposals, reader }: {
       <nav className="g-toc">
         <div className="g-h4">차례</div>
         <ol>
-          <li><a href="#g-changes">최근 바뀐 규칙</a></li>
+          {inc.changes && <li><a href="#g-changes">최근 바뀐 규칙</a></li>}
           {myPairs.length > 0 && <li><a href="#g-pairs">헷갈리기 쉬운 API</a></li>}
           {tags.map((t) => <li key={t.id}><a href={`#g-${cssId(t.id)}`}>{t.name}</a> <span className="g-dim">API {t.operationIds.filter((id) => details[id]).length}개</span></li>)}
         </ol>
       </nav>
 
-      <section id="g-changes">
+      {inc.changes && <section id="g-changes">
         <h2>최근 바뀐 규칙 <span className="g-dim">최근 {RECENT_DAYS}일, 코드 변경 기준</span></h2>
         {latestChanged.length === 0 && stale.length === 0 && <p className="g-dim">최근 {RECENT_DAYS}일 동안 코드 변경으로 바뀐 규칙이 없습니다.</p>}
         {stale.map((o) => {
@@ -175,7 +230,7 @@ function GuideDoc({ ref, svc, ops, details, pairs, proposals, reader }: {
             </div>
           );
         })}
-      </section>
+      </section>}
 
       {myPairs.length > 0 && (
         <section id="g-pairs">
@@ -213,7 +268,7 @@ function GuideDoc({ ref, svc, ops, details, pairs, proposals, reader }: {
                 })}
               </tbody>
             </table>
-            {ids.map((id) => <OpCard key={id} d={details[id]} reader={reader} findOp={findOp} />)}
+            {ids.map((id) => <OpCard key={id} d={details[id]} reader={reader} params={inc.params} findOp={findOp} />)}
           </section>
         );
       })}
@@ -223,7 +278,7 @@ function GuideDoc({ ref, svc, ops, details, pairs, proposals, reader }: {
   );
 }
 
-function OpCard({ d, reader, findOp }: { d: OperationDetail; reader: Reader; findOp: (k: string) => OperationSummary | undefined }) {
+function OpCard({ d, reader, params, findOp }: { d: OperationDetail; reader: Reader; params: boolean; findOp: (k: string) => OperationSummary | undefined }) {
   const h = d.routingHint;
   const stale = d.hintStatus === 'stale' || d.hintStatus === 'pending';
   return (
@@ -240,7 +295,7 @@ function OpCard({ d, reader, findOp }: { d: OperationDetail; reader: Reader; fin
           })}</ul></dd></>
         )}
         {h && h.examples.length > 0 && <><dt>이렇게 물어보면 됩니다</dt><dd>{h.examples.map((x) => <div key={x} className="g-q">“{x}”</div>)}</dd></>}
-        {d.parameters.length > 0 && (
+        {params && d.parameters.length > 0 && (
           <><dt>입력 항목</dt><dd>
             <table className="g-table small">
               <thead><tr><th>이름</th><th>위치</th><th>형식</th><th>필수</th><th>설명</th></tr></thead>
@@ -306,12 +361,24 @@ const GUIDE_CSS = `
 .guide .g-q { color: #5e5c57; }
 .guide .g-path { font-size: 13px; line-height: 1.9; }
 .guide .g-src { color: #8e8b84; font-size: 12px; margin: 8px 0 0; }
+.g-export { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.g-export-side { position: sticky; top: 64px; }
+.g-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; cursor: pointer; }
+.g-check input { margin-top: 3px; }
+.g-sum { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 10px; margin: 0; padding: 12px 0 0; border-top: 1px solid #e5e3de; font-size: 12.5px; }
+.g-sum dt { color: #8e8b84; }
+.g-sum dd { margin: 0; min-width: 0; }
+.g-preview { background: #f4f3f0; border: 1px solid #e5e3de; border-radius: 6px; padding: 10px 24px 24px; max-height: calc(100vh - 190px); overflow: auto; }
+.g-preview-bar { padding: 2px 0 10px; }
+.g-preview .guide { max-width: 760px; margin: 0 auto; }
 .guide.g-pdf { border: 0; border-radius: 0; padding: 0; max-width: 760px; margin: 0; }
 .guide .g-foot { margin-top: 36px; padding-top: 12px; border-top: 1px solid #e5e3de; color: #8e8b84; font-size: 12px; }
 @media print {
   .sidebar, .topbar, .guide-chrome { display: none !important; }
   .main, .app { display: block !important; margin: 0 !important; padding: 0 !important; }
   .guide { border: 0; padding: 0; max-width: none; }
+  .g-export { display: block; }
+  .g-preview { max-height: none; overflow: visible; border: 0; padding: 0; background: none; }
   .guide h2 { break-after: avoid; }
 }
 `;
