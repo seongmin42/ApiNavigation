@@ -57,6 +57,7 @@ export const api = {
   requestAnalysis: (id: string) => post<T.ServiceRecord>(`/services/${id}/analysis/request`),
   syncService: (serviceId: string) => post<T.CatalogResponse>(`/services/${serviceId}/sync`),
   approveBulk: (b: { minConfidence: number; serviceId?: string }) => post<T.BulkApproveResult>('/enrichment/proposals/approve-bulk', b),
+  deleteProfile: (id: string) => t.request<{ deleted: string }>('DELETE', `/profiles/${id}`),
   updateProfile: (id: string, p: T.Profile) => t.request<T.Profile>('PUT', `/profiles/${id}`, p),
   reviewEnrichment: (id: string, action: 'approve' | 'reject' | 'edit', after?: Partial<T.RoutingHint>) =>
     post<T.EnrichmentProposal>(`/enrichment/proposals/${id}/${action}`, { after }),

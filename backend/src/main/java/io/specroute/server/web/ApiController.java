@@ -313,6 +313,12 @@ public class ApiController {
     return config.update(id, p);
   }
 
+  @DeleteMapping("/profiles/{id}")
+  public Map<String, String> deleteProfile(@PathVariable String id) {
+    config.delete(id);
+    return Map.of("deleted", id);
+  }
+
   @GetMapping("/profiles/{id}/examples")
   public List<Api.PlaygroundExample> examples(@PathVariable String id) {
     return config.examples(id);

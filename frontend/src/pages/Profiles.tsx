@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Bot, Check, FileText, Headphones, Pencil, Plus, Repeat, Search, Wand2 } from 'lucide-react';
+import { Bot, Check, FileText, Headphones, Pencil, Plus, Repeat, Search, Trash2, Wand2 } from 'lucide-react';
 import { api, useApi } from '../api/client';
 import type { Profile, UseCase } from '../api/types';
 import { useAppData } from '../AppData';
@@ -21,7 +21,19 @@ export default function Profiles() {
   const { engine } = useAppData();
   const [params] = useSearchParams();
   const [editing, setEditing] = useState<string | null>(params.get('edit')); // #/profiles?edit=<id>
+  const toast = useToast();
   if (!data) return <Loading />;
+  const remove = async (p: Profile) => {
+    if (!window.confirm(`${p.name} 프로파일을 삭제할까요?\n\n라우팅 기록과 개발 수요 질문은 남습니다. 같은 ID(${p.id})로 다시 만들면 그대로 이어집니다.`)) return;
+    try {
+      await api.deleteProfile(p.id);
+      setData(data.filter((x) => x.id !== p.id));
+      toast(<>{p.name} 프로파일을 삭제했습니다.</>);
+    } catch (e) {
+      toast((e as Error).message);
+    }
+  };
+  const hasAcc = data.some((p) => p.stats.accuracy); // 정확도를 잰 프로파일이 없으면 열을 숨긴다
   const target = data.find((p) => p.id === editing);
   return (
     <>
@@ -33,7 +45,7 @@ export default function Profiles() {
       )}
       <Card flush>
         <table className="table">
-          <thead><tr><th>프로파일</th><th>입력</th><th>선택 · 임계값</th><th>판단 엔진</th><th>후속 작업</th><th className="num">7일 요청</th><th className="num">자동 처리</th><th className="num">정확도</th><th /></tr></thead>
+          <thead><tr><th>프로파일</th><th>입력</th><th>선택 · 임계값</th><th>판단 엔진</th><th>후속 작업</th><th className="num">7일 요청</th><th className="num">자동 처리</th>{hasAcc && <th className="num">정확도</th>}<th /></tr></thead>
           <tbody>
             {data.map((p) => (
               <tr key={p.id}>
@@ -44,10 +56,11 @@ export default function Profiles() {
                 <td className="small faint">{[...new Set(p.actions.map((a) => ACTION_LABEL[a.type]))].join(', ')}</td>
                 <td className="num">{fmt(p.stats.requests7d)}</td>
                 <td className="num">{p.stats.autoRate ? pct(p.stats.autoRate, 0) : '—'}</td>
-                <td className="num">{p.stats.accuracy ? pct(p.stats.accuracy) : '—'}</td>
+                {hasAcc && <td className="num">{p.stats.accuracy ? pct(p.stats.accuracy) : '—'}</td>}
                 <td className="nowrap" style={{ textAlign: 'right' }}>
                   <button className="btn sm" onClick={() => setEditing(p.id)}><Pencil size={12} />편집</button>{' '}
                   <Link to={`/playground?profile=${p.id}`} className="btn sm ghost"><Wand2 size={13} />테스트</Link>
+                  <button className="btn sm ghost danger" onClick={() => remove(p)} title="삭제"><Trash2 size={12} /></button>
                 </td>
               </tr>
             ))}

@@ -222,6 +222,10 @@ public class StateStore {
     }
   }
 
+  public boolean deleteProfile(String id) {
+    return jdbc.update("DELETE FROM profile WHERE id = ?", id) > 0;
+  }
+
   public boolean anyProfileUsesEngine(String engineId) {
     return profiles().stream().anyMatch(p -> engineId.equals(p.engineId()));
   }

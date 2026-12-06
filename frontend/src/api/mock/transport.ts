@@ -185,6 +185,11 @@ const routes: [string, string, Handler][] = [
 
   ['GET', '/profiles', () => db.profiles],
   ['GET', '/profiles/:id', (p) => db.profiles.find((x) => x.id === p.id) ?? notFound(p.id)],
+  ['DELETE', '/profiles/:id', (p) => {
+    if (!db.profiles.some((x) => x.id === p.id)) notFound(p.id);
+    db.profiles = db.profiles.filter((x) => x.id !== p.id);
+    return { deleted: p.id };
+  }],
   ['PUT', '/profiles/:id', (p, _q, body: Profile) => {
     const i = db.profiles.findIndex((x) => x.id === p.id);
     if (i < 0) notFound(p.id);

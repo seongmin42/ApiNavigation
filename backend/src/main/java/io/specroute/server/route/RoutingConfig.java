@@ -109,6 +109,13 @@ public class RoutingConfig {
     return withStats(saved);
   }
 
+  /** 프로파일만 지운다. 라우팅 기록(route_log)·개발 수요 질문은 남아, 같은 ID 로 다시 만들면 그대로 이어진다(예시 질문도). */
+  public void delete(String id) {
+    if (!store.deleteProfile(id)) {
+      throw new java.util.NoSuchElementException("프로파일 없음: " + id);
+    }
+  }
+
   public Api.Profile update(String id, Api.Profile p) {
     Api.Profile cur = store.profile(id).orElseThrow(() -> new java.util.NoSuchElementException("프로파일 없음: " + id));
     Api.Thresholds t = p.thresholds() == null ? cur.thresholds() : p.thresholds();
