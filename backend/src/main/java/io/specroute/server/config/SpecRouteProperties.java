@@ -25,6 +25,23 @@ public record SpecRouteProperties(String dataDir, String ingestTokenEnv, List<Se
   public record EngineProps(
       String id, String name, String vendor, String kind, String protocol, String endpoint, String network,
       boolean sendsDataExternally, int contextTokens, String license, String status, boolean specVerified,
-      int costPer1kCallsKrw, int p50LatencyMs, String note) {}
+      int costPer1kCallsKrw, int p50LatencyMs, String note,
+      /** 키를 담은 환경변수 이름. 키 값은 DB 에 두지 않는다. 비우면 Authorization 헤더 없음. */
+      String apiKeyEnv) {
+
+    public boolean needsKey() {
+      return apiKeyEnv != null && !apiKeyEnv.isBlank();
+    }
+
+    /** 키가 필요 없거나 환경변수에 값이 있으면 true (화면 표시용). */
+    @com.fasterxml.jackson.annotation.JsonProperty(value = "keyPresent", access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    public boolean keyPresent() {
+      if (!needsKey()) {
+        return true;
+      }
+      String k = System.getenv(apiKeyEnv);
+      return k != null && !k.isBlank();
+    }
+  }
 
 }

@@ -49,6 +49,10 @@ export interface Engine {
   costPer1kCallsKrw: number;
   p50LatencyMs: number;
   note?: string;
+  /** 키를 담은 환경변수 이름 (키 값은 저장하지 않음). 비우면 Authorization 없음 */
+  apiKeyEnv?: string | null;
+  /** 응답 전용: 키가 필요 없거나 환경변수에 값이 있으면 true */
+  keyPresent?: boolean;
 }
 
 /** POST /engines/{id}/test — systemone-v1 으로 작은 질문을 보내 응답 형식 확인 */

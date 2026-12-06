@@ -33,7 +33,8 @@ public class EngineRegistry {
   private static final Set<String> KINDS = Set.of("systemone", "llm", "embedding", "mock");
   private static final Set<String> STATUSES = Set.of("active", "standby", "evaluating", "disabled");
   private static final String COLS = "id, name, vendor, kind, protocol, endpoint, network, sends_data_externally, context_tokens, license, "
-      + "status, spec_verified, cost_per1k_calls_krw, p50_latency_ms, note, created_at, updated_at";
+      + "status, spec_verified, cost_per1k_calls_krw, p50_latency_ms, note, api_key_env, created_at, updated_at";
+  private static final Pattern ENV = Pattern.compile("^[A-Z_][A-Z0-9_]{0,99}$");
   private static final String SEEDED = "seed.engines";
 
   /** 연결 테스트 결과. */
@@ -83,11 +84,11 @@ public class EngineRegistry {
     get(id);
     EngineProps e = normalize(new EngineProps(id, in.name(), in.vendor(), in.kind(), in.protocol(), in.endpoint(), in.network(),
         in.sendsDataExternally(), in.contextTokens(), in.license(), in.status(), in.specVerified(), in.costPer1kCallsKrw(), in.p50LatencyMs(),
-        in.note()));
+        in.note(), in.apiKeyEnv()));
     jdbc.update("UPDATE decision_engine SET name=?, vendor=?, kind=?, protocol=?, endpoint=?, network=?, sends_data_externally=?, context_tokens=?, "
-            + "license=?, status=?, spec_verified=?, cost_per1k_calls_krw=?, p50_latency_ms=?, note=?, updated_at=? WHERE id=?",
+            + "license=?, status=?, spec_verified=?, cost_per1k_calls_krw=?, p50_latency_ms=?, note=?, api_key_env=?, updated_at=? WHERE id=?",
         e.name(), e.vendor(), e.kind(), e.protocol(), e.endpoint(), e.network(), e.sendsDataExternally(), e.contextTokens(), e.license(),
-        e.status(), e.specVerified(), e.costPer1kCallsKrw(), e.p50LatencyMs(), e.note(), OffsetDateTime.now(), id);
+        e.status(), e.specVerified(), e.costPer1kCallsKrw(), e.p50LatencyMs(), e.note(), e.apiKeyEnv(), OffsetDateTime.now(), id);
     return get(id);
   }
 
@@ -120,9 +121,9 @@ public class EngineRegistry {
 
   private void insert(EngineProps e) {
     OffsetDateTime now = OffsetDateTime.now();
-    jdbc.update("INSERT INTO decision_engine (" + COLS + ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", e.id(), e.name(), e.vendor(), e.kind(),
+    jdbc.update("INSERT INTO decision_engine (" + COLS + ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", e.id(), e.name(), e.vendor(), e.kind(),
         e.protocol(), e.endpoint(), e.network(), e.sendsDataExternally(), e.contextTokens(), e.license(), e.status(), e.specVerified(),
-        e.costPer1kCallsKrw(), e.p50LatencyMs(), e.note(), now, now);
+        e.costPer1kCallsKrw(), e.p50LatencyMs(), e.note(), e.apiKeyEnv(), now, now);
   }
 
   private EngineProps normalize(EngineProps in) {
@@ -139,17 +140,21 @@ public class EngineRegistry {
     if (!KINDS.contains(kind) || !STATUSES.contains(status)) {
       throw new IllegalArgumentException("종류는 systemone·llm·embedding·mock, 상태는 active·standby·evaluating·disabled 중 하나입니다.");
     }
+    String env = trim(in.apiKeyEnv());
+    if (env != null && !ENV.matcher(env).matches()) {
+      throw new IllegalArgumentException("API 키 항목에는 키 값이 아니라 환경변수 이름(대문자·숫자·_)을 넣습니다. 예: SPECROUTE_JEV_KEY");
+    }
     String network = in.sendsDataExternally() ? "external" : "internal";
     return new EngineProps(id, in.name().strip(), trim(in.vendor()), kind, trim(in.protocol()) == null ? "systemone-v1" : in.protocol().strip(),
         in.endpoint().strip(), network, in.sendsDataExternally(), Math.max(0, in.contextTokens()), trim(in.license()), status,
-        in.specVerified(), Math.max(0, in.costPer1kCallsKrw()), Math.max(0, in.p50LatencyMs()), trim(in.note()));
+        in.specVerified(), Math.max(0, in.costPer1kCallsKrw()), Math.max(0, in.p50LatencyMs()), trim(in.note()), env);
   }
 
   private EngineProps row(ResultSet rs, int i) throws SQLException {
     return new EngineProps(rs.getString("id"), rs.getString("name"), rs.getString("vendor"), rs.getString("kind"), rs.getString("protocol"),
         rs.getString("endpoint"), rs.getString("network"), rs.getBoolean("sends_data_externally"), rs.getInt("context_tokens"),
         rs.getString("license"), rs.getString("status"), rs.getBoolean("spec_verified"), rs.getInt("cost_per1k_calls_krw"),
-        rs.getInt("p50_latency_ms"), rs.getString("note"));
+        rs.getInt("p50_latency_ms"), rs.getString("note"), rs.getString("api_key_env"));
   }
 
   private static String trim(String s) {

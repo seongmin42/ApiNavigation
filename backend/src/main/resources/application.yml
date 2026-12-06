@@ -38,6 +38,22 @@ specroute:
       ci-trigger-auth-env: SPECROUTE_JENKINS_AUTH                  # specroute:<API 토큰> — dev-live.sh 가 .run/jenkins/api.token 에서 넣는다
   # 판단 엔진 — 화면(설정 > 판단 엔진)에서 관리하고 DB 에 둔다. 아래는 DB 최초 생성 때 한 번만 들어가는 초기값.
   seed-engines:
+    - id: jev
+      name: Jev
+      vendor: systemone 호환 서버 (macmini)
+      kind: systemone
+      protocol: systemone-v1
+      endpoint: http://macmini.tailccdff6.ts.net:8010/v1/systemone
+      api-key-env: SPECROUTE_JEV_KEY                              # 키 값은 루트 .env 에만 둔다
+      network: external
+      sends-data-externally: true
+      context-tokens: 20480
+      license: 외부 API
+      status: active
+      spec-verified: true
+      cost-per1k-calls-krw: 0
+      p50-latency-ms: 150
+      note: 실제 판단 모델(Kanana-2-v-decide) 응답. 사외 전송이라 마스킹 강제, 가상 데이터만 보낸다.
     - id: mock-kanana
       name: Kanana 대체 mock
       vendor: SpecRoute (로컬)
@@ -48,7 +64,7 @@ specroute:
       sends-data-externally: false
       context-tokens: 20480
       license: 내장
-      status: active
+      status: standby
       spec-verified: true
       cost-per1k-calls-krw: 0
       p50-latency-ms: 5

@@ -14,7 +14,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * 판단 엔진 어댑터 — Kanana-2-v-decide 의 POST /v1/systemone 형식.
- * 로컬 mock 과 실제 Kanana(GPU) 는 endpoint 만 다르다. 다른 형식의 엔진(Jev 등)은 이 클래스 옆에 변환 어댑터를 둔다.
+ * 로컬 mock 과 실제 Kanana(GPU)·Jev 는 endpoint 만 다르다. 다른 형식의 엔진은 이 클래스 옆에 변환 어댑터를 둔다.
+ * 키는 EngineProps.apiKeyEnv 가 가리키는 환경변수에서만 읽어 Bearer 로 붙이고, 로그·응답에 남기지 않는다.
  */
 @Component
 public class SystemOneClient {
@@ -31,11 +32,17 @@ public class SystemOneClient {
   public Call ask(EngineProps engine, Map<String, Object> request) {
     long t0 = System.currentTimeMillis();
     try {
-      HttpRequest req = HttpRequest.newBuilder(URI.create(engine.endpoint()))
+      HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(engine.endpoint()))
           .timeout(Duration.ofSeconds(20))
-          .header("Content-Type", "application/json")
-          .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(request), StandardCharsets.UTF_8))
-          .build();
+          .header("Content-Type", "application/json");
+      if (engine.needsKey()) {
+        String key = System.getenv(engine.apiKeyEnv());
+        if (key == null || key.isBlank()) {
+          throw new IllegalStateException("판단 엔진(" + engine.id() + ") 키 환경변수 " + engine.apiKeyEnv() + " 가 없습니다. 루트 .env 에 넣고 백엔드를 다시 실행하세요.");
+        }
+        b.header("Authorization", "Bearer " + key);
+      }
+      HttpRequest req = b.POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(request), StandardCharsets.UTF_8)).build();
       HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
       if (res.statusCode() != 200) {
         throw new IllegalStateException("판단 엔진 응답 HTTP " + res.statusCode() + ": " + res.body());

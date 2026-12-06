@@ -18,6 +18,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class RoutingConfig {
 
+  /** DB 최초 생성 때 기본 판단 엔진·시드 프로파일 엔진 (application.yml seed-engines 의 jev). 키는 .env 의 SPECROUTE_JEV_KEY. */
+  static final String DEFAULT_ENGINE = "jev";
+
   private final EngineRegistry engines;
   private final StateStore store;
   private final ObjectMapper mapper;
@@ -152,7 +155,7 @@ public class RoutingConfig {
     try (InputStream in = getClass().getResourceAsStream("/seed/settings.json")) {
       ObjectNode s = (ObjectNode) mapper.readTree(in);
       ObjectNode de = (ObjectNode) s.get("decisionEngine");
-      de.put("activeEngineId", "mock-kanana");
+      de.put("activeEngineId", DEFAULT_ENGINE);
       ((ObjectNode) s.get("enrichment")).put("activeLlmId", "gemini-flash-lite");
       return s;
     } catch (Exception e) {
@@ -169,7 +172,7 @@ public class RoutingConfig {
         "현장 요청 문장에서 필요한 API 만 골라 에이전트(MCP)에 도구로 노출한다. 요청 하나에 API 가 여러 개 필요할 수 있다.",
         "natural-language", new Api.Scope(scope, "domain"),
         new Api.Questions("이 요청을 처리하려면 어떤 업무 영역의 API 가 필요한가?", "이 요청을 처리하는 데 필요한 API 는?"),
-        "multi", 3, new Api.Thresholds(0.5, 0.55, 0.12), "mock-kanana", false, new Api.FewShot(false, 0),
+        "multi", 3, new Api.Thresholds(0.5, 0.55, 0.12), DEFAULT_ENGINE, false, new Api.FewShot(false, 0),
         List.of(new Api.ProfileAction("mcp-expose", "MCP 도구 노출", "auto", Map.of()),
             new Api.ProfileAction("handoff", "이관", "handoff", Map.of("queue", "MES 운영"))),
         "active", null, now, now));
@@ -177,7 +180,7 @@ public class RoutingConfig {
         "현장 문의를 담당 API(셀프서비스)로 연결한다. API 와 무관한 문의는 '해당 없음'으로 판정해 담당자에게 넘긴다.",
         "inquiry", new Api.Scope(scope, "domain"),
         new Api.Questions("이 문의는 어떤 업무 영역에 해당하는가?", "이 문의를 해결할 수 있는 API 는?"),
-        "single", 1, new Api.Thresholds(0.55, 0.6, 0.15), "mock-kanana", true, new Api.FewShot(false, 0),
+        "single", 1, new Api.Thresholds(0.55, 0.6, 0.15), DEFAULT_ENGINE, true, new Api.FewShot(false, 0),
         List.of(new Api.ProfileAction("webhook", "셀프서비스 안내", "auto", Map.of("channel", "현장 메신저")),
             new Api.ProfileAction("ticket", "헬프데스크 티켓", "handoff", Map.of("queue", "MES 헬프데스크"))),
         "active", null, now, now));
@@ -186,7 +189,7 @@ public class RoutingConfig {
         "변경요청서(CR)를 받아 손봐야 할 API 를 고른다. 수정 범위 산정과 테스트 대상 선정에 쓴다.",
         "change-request", new Api.Scope(scope, "domain"),
         new Api.Questions("이 변경요청은 어느 업무 영역의 기능을 바꾸는가?", "이 변경요청을 반영하려면 수정해야 하는 API 는?"),
-        "multi", 4, new Api.Thresholds(0.45, 0.5, 0.1), "mock-kanana", false, new Api.FewShot(false, 0),
+        "multi", 4, new Api.Thresholds(0.45, 0.5, 0.1), DEFAULT_ENGINE, false, new Api.FewShot(false, 0),
         List.of(new Api.ProfileAction("report", "영향 분석 리포트", "always", Map.of("format", "markdown")),
             new Api.ProfileAction("handoff", "분석 담당자 검토", "handoff", Map.of("queue", "MES 개발팀"))),
         "active", null, now, now));
@@ -194,7 +197,7 @@ public class RoutingConfig {
         "외부 시스템(ERP·설비·창고)이 보내는 전문 설명을 받아, 우리 쪽에서 처리할 API 하나를 찾는다. 연계 설계 초안에 쓴다.",
         "interface-spec", new Api.Scope(scope, "domain"),
         new Api.Questions("이 연계 전문은 어느 업무 영역에서 받아야 하는가?", "이 연계 전문을 처리할 API 는?"),
-        "single", 1, new Api.Thresholds(0.5, 0.6, 0.12), "mock-kanana", false, new Api.FewShot(false, 0),
+        "single", 1, new Api.Thresholds(0.5, 0.6, 0.12), DEFAULT_ENGINE, false, new Api.FewShot(false, 0),
         List.of(new Api.ProfileAction("report", "매핑 초안", "auto", Map.of("format", "csv")),
             new Api.ProfileAction("handoff", "연계 담당자 확인", "handoff", Map.of("queue", "연계 담당"))),
         "active", null, now, now));
@@ -202,7 +205,7 @@ public class RoutingConfig {
         "기획·설계 단계에서 요구사항을 받아, 이미 있는 API 로 되는지 확인한다. 맞는 API 가 없으면 신규 개발이 필요하다고 판정한다.",
         "natural-language", new Api.Scope(scope, "domain"),
         new Api.Questions("이 요구사항은 어느 업무 영역의 기능인가?", "이 요구사항을 이미 처리하는 API 는?"),
-        "single", 1, new Api.Thresholds(0.5, 0.55, 0.12), "mock-kanana", false, new Api.FewShot(false, 0),
+        "single", 1, new Api.Thresholds(0.5, 0.55, 0.12), DEFAULT_ENGINE, false, new Api.FewShot(false, 0),
         List.of(new Api.ProfileAction("report", "재사용 검토 의견", "auto", Map.of("format", "markdown")),
             new Api.ProfileAction("handoff", "설계 검토", "handoff", Map.of("queue", "아키텍처 검토"))),
         "active", null, now, now));

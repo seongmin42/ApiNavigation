@@ -144,9 +144,12 @@ CREATE TABLE IF NOT EXISTS decision_engine (
   cost_per1k_calls_krw   INTEGER      NOT NULL DEFAULT 0,
   p50_latency_ms         INTEGER      NOT NULL DEFAULT 0,
   note                   VARCHAR(500),
+  api_key_env            VARCHAR(100),                                 -- 키를 담은 환경변수 이름. 키 값은 DB 에 두지 않는다. 비우면 Authorization 없음
   created_at             TIMESTAMP WITH TIME ZONE NOT NULL,
   updated_at             TIMESTAMP WITH TIME ZONE NOT NULL
 );
+-- 기존 개발 DB 에 컬럼 추가 (2026-12-06)
+ALTER TABLE decision_engine ADD COLUMN IF NOT EXISTS api_key_env VARCHAR(100);
 
 -- 활용 프로파일 (질문 문구·범위·임계값·액션). 통계는 route_log 에서 계산한다
 CREATE TABLE IF NOT EXISTS profile (

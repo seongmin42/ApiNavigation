@@ -316,6 +316,7 @@ function EngineList({ s }: { s: Settings }) {
                   <td><Badge tone={e.kind === 'systemone' ? 'blue' : e.kind === 'llm' ? 'violet' : 'neutral'}>{e.kind}</Badge></td>
                   <td>
                     <code className="small">{e.protocol}</code><div className="tiny faint mono">{e.endpoint}</div>
+                    {e.apiKeyEnv && <div className="tiny faint">키 <code>{e.apiKeyEnv}</code>{e.keyPresent === false && <span style={{ color: 'var(--crit-text)' }}> 값이 설정되지 않음</span>}</div>}
                     {t && t !== 'running' && <div className="tiny" style={{ marginTop: 3, color: t.ok ? 'var(--good-text)' : 'var(--crit-text)' }}>{t.message}{t.ok ? ` · ${t.latencyMs}ms` : ''}</div>}
                   </td>
                   <td><NetBadge external={e.sendsDataExternally} /></td>
@@ -337,7 +338,7 @@ function EngineList({ s }: { s: Settings }) {
   );
 }
 
-const EMPTY_ENGINE: Engine = { id: '', name: '', vendor: '', kind: 'systemone', protocol: 'systemone-v1', endpoint: '', network: 'internal', sendsDataExternally: false, contextTokens: 20480, license: '', status: 'standby', specVerified: false, costPer1kCallsKrw: 0, p50LatencyMs: 0, note: '' };
+const EMPTY_ENGINE: Engine = { id: '', name: '', vendor: '', kind: 'systemone', protocol: 'systemone-v1', endpoint: '', network: 'internal', sendsDataExternally: false, contextTokens: 20480, license: '', status: 'standby', specVerified: false, costPer1kCallsKrw: 0, p50LatencyMs: 0, note: '', apiKeyEnv: null };
 
 function EngineForm({ initial, onCancel, onSaved }: { initial: Engine | null; onCancel: () => void; onSaved: (e: Engine, created: boolean) => void }) {
   const editing = !!initial;
@@ -349,14 +350,15 @@ function EngineForm({ initial, onCancel, onSaved }: { initial: Engine | null; on
     setSaving(true);
     setErr(null);
     try {
-      onSaved(editing ? await api.updateEngine(initial!.id, f) : await api.createEngine(f), !editing);
+      const body = { ...f, apiKeyEnv: f.apiKeyEnv || null };
+      onSaved(editing ? await api.updateEngine(initial!.id, body) : await api.createEngine(body), !editing);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
       setSaving(false);
     }
   };
-  const text = (k: 'id' | 'name' | 'vendor' | 'endpoint' | 'license' | 'note', label: string, ph: string, mono = false, disabled = false) => (
+  const text = (k: 'id' | 'name' | 'vendor' | 'endpoint' | 'apiKeyEnv' | 'license' | 'note', label: string, ph: string, mono = false, disabled = false) => (
     <div className="field">
       <label>{label}</label>
       <input className={`input ${mono ? 'mono' : ''}`} value={(f[k] as string) ?? ''} placeholder={ph} disabled={disabled} onChange={(e) => set({ [k]: e.target.value } as Partial<Engine>)} />
@@ -370,8 +372,9 @@ function EngineForm({ initial, onCancel, onSaved }: { initial: Engine | null; on
           {text('name', '이름', 'Kanana-2-v-decide 3B (GPU 2)')}
           {text('vendor', '제공', 'Kakao (오픈 모델)')}
         </div>
-        <div className="grid" style={{ gridTemplateColumns: '1.8fr 1fr', gap: 12 }}>
+        <div className="grid" style={{ gridTemplateColumns: '1.8fr 1fr 1fr', gap: 12 }}>
           {text('endpoint', '엔드포인트 (POST /v1/systemone)', 'http://gpu-host:8000/v1/systemone', true)}
+          {text('apiKeyEnv', 'API 키 환경변수 (선택)', 'SPECROUTE_JEV_KEY', true)}
           {text('license', '라이선스', 'Kanana Open License')}
         </div>
         <div className="row wrap" style={{ gap: 20, alignItems: 'flex-end' }}>

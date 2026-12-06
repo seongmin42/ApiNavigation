@@ -423,6 +423,14 @@ POST /v1/systemone
   - 사람별 색은 범주 팔레트 1·2·3·7·5번(노랑은 '공사 중' 상태색과 겹쳐 제외), 색약 검사 통과. 공사 중(stale) API 는 노란 막대와 "공사 중".
 - 딥링크: `#/flow?persona=<프로파일>&q=<질문>`(질문 하나), `#/flow?play=60|fast`(재생).
 
+### 8.13 실제 판단 엔진 Jev 연결 (2026-12-06)
+
+- 기본 판단 엔진을 `mock-kanana` → `jev` 로 교체. `jev` 는 같은 `POST /v1/systemone` 형식의 원격 서버(`http://macmini.tailccdff6.ts.net:8010/v1/systemone`, 응답 모델 `kanana-2-v-decide-3b-2611`). 시드 프로파일 5종의 `engineId` 도 `jev`.
+- 판단 엔진에 `apiKeyEnv`(DB `decision_engine.api_key_env`) 추가 — 보강 LLM 과 같은 규칙: DB 에는 환경변수 이름만, 키 값은 루트 `.env`(`SPECROUTE_JEV_KEY`)에서 백엔드 프로세스에만 넘긴다. 값이 있으면 `Authorization: Bearer` 로 붙이고, 이름만 있고 값이 없으면 호출 전에 실패. 응답에 `keyPresent`(읽기 전용).
+- `sendsDataExternally=true` → 마스킹 강제. 가상 데이터(demo/mes-service)만 보낸다.
+- 기존 개발 DB 는 `schema.sql` 의 `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` 로 컬럼만 추가(DB 를 지우지 않아도 됨). 엔진 등록·기본 엔진·프로파일 엔진은 API 로 바꿨고, 새 DB 는 `seed-engines` 의 `jev` 와 `RoutingConfig.DEFAULT_ENGINE` 으로 같은 상태가 된다.
+- 지연: 2단계 판단 한 건 약 4.5~5초(mock 은 수 ms). 원격 서버가 꺼져 있으면 설정 > 판단 엔진에서 기본을 `mock-kanana` 로 돌린다(프로파일이 엔진을 고정하므로 프로파일 엔진도 함께).
+
 ## 10. 변경 이력
 - 2026-11-28 — 1단계: 화면 9종 + 마법사, 계약 타입, 목업 생성기·엔진 시뮬레이터, 이 문서 작성.
 - 2026-11-28 — UI 톤 개편: "AI 생성 UI" 특징(기본 서체, 짙은 남색 사이드바 + 흰 카드 반복, 아이콘 달린 KPI 상자 나열, 채색 배지 남발, 강조색 아이콘)을 걷어냄. IBM Plex Sans KR/Plex Mono 자체 호스팅, 무채색 크롬 + 데이터·상태에만 색, KPI 한 줄 스트립, 밝은 사이드바 + 단일 시트 레이아웃, 판정 헤더는 좌측 규칙선. `x-routing-hint` 저장 위치 제안(§6.1) 추가.
@@ -439,3 +447,4 @@ POST /v1/systemone
 - 2026-11-29 — 변경요청 영향 분석·외부 연계 매핑 프로파일 추가, 시연 시나리오에 프로파일 단계 (§8.10).
 - 2026-11-30 — 제품명 ApiNavigation, API 지도 화면, LLM 직접 판단 비교 API·비용 단가 설정, 기획자 프로파일, mock 판단 엔진 IDF 가중치 (§8.11).
 - 2026-12-01 — API 지도를 라우팅 흐름 화면으로 대체: 요청 점 흐름, 확률 부채꼴, LLM 이 읽는 API 점선, 재생, 비용 경주 (§8.12).
+- 2026-12-06 — 기본 판단 엔진을 원격 Jev(systemone, Bearer 키)로 교체, 판단 엔진 `apiKeyEnv` 추가 (§8.13).
