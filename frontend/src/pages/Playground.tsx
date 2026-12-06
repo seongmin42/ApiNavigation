@@ -33,7 +33,7 @@ export default function Playground() {
   const [engineId, setEngineId] = useState<string | null>(null);
   const [examples, setExamples] = useState<Record<string, PlaygroundExample[]>>({});
   const [input, setInput] = useState('');
-  const [compare, setCompare] = useState(true);
+  const [compare, setCompare] = useState(false);
   const [focus, setFocus] = useState<Focus | null>(null);
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [agg, setAgg] = useState<Agg>(ZERO);
@@ -154,7 +154,7 @@ export default function Playground() {
 
   return (
     <>
-      <PageHeader title="플레이그라운드" desc="문장을 넣으면 어떤 API로 가는지 보여 줍니다. 요청마다 LLM을 부르지 않습니다." />
+      <PageHeader title="플레이그라운드" desc="질문을 넣으면 어떤 API로 라우팅되는지 보여 줍니다." />
 
       <TokenStrip agg={agg} playStat={playStat} />
 
@@ -192,7 +192,7 @@ export default function Playground() {
         )}
         {agg.n > 0 && !playing && <button className="btn sm ghost" onClick={reset}><RotateCcw size={12} />비우기</button>}
       </div>
-      {eng?.sendsDataExternally && <div className="tiny faint" style={{ marginTop: -6, marginBottom: 10 }}>외부로 전송되는 엔진입니다. 개인정보는 가려서 보냅니다.</div>}
+      {/* {eng?.sendsDataExternally && <div className="tiny faint" style={{ marginTop: -6, marginBottom: 10 }}>외부로 전송되는 엔진입니다. 개인정보는 가려서 보냅니다.</div>} */}
       {error && <div className="callout crit" style={{ marginBottom: 10 }}>{error}</div>}
 
       <div className="card fl-card">
@@ -216,22 +216,22 @@ export default function Playground() {
 const inputLabel = (p: Profile) => ({ 'natural-language': '자연어 요청', 'change-request': '변경요청서', 'interface-spec': '연계 전문이나 필드 설명', inquiry: '문의' })[p.inputType] ?? '질문';
 
 // ───────────────────────── 위: 누적 숫자 (금액은 단가가 가정값이라 보여 주지 않음) ─────────────────────────
-function TokenStrip({ agg, playStat }: { agg: Agg; playStat: { count: number; wallMs: number } | null }) {
+function TokenStrip({ agg }: { agg: Agg; playStat: { count: number; wallMs: number } | null }) {
   const baseTokens = agg.baseN ? (agg.baseTokens / agg.baseN) * agg.n : 0; // 같은 건수를 LLM 에 물었다면 (사람별 실측값 기준)
   return (
     <div className="fl-race">
       <div className="fl-race-head">
         <div><div className="tiny faint">질문</div><div className="num fl-big">{fmt(agg.n)}</div></div>
         <div><div className="tiny faint">판단 모델 호출</div><div className="num fl-big">{fmt(agg.calls)}</div></div>
-        <div><div className="tiny faint">LLM 호출 · 토큰</div><div className="num fl-big" style={{ color: 'var(--good-text)' }}>0</div></div>
-        <span className="map-vs">vs</span>
+        {/* <div><div className="tiny faint">LLM 호출 · 토큰</div><div className="num fl-big" style={{ color: 'var(--good-text)' }}>0</div></div> */}
+        {/* <span className="map-vs">vs</span> */}
         <div><div className="tiny faint">LLM에 직접 물었다면</div><div className="num fl-big">{agg.n && agg.baseN ? `${fmt(agg.n)}회 · ${fmt(Math.round(baseTokens))} 토큰` : '—'}</div></div>
       </div>
       <div className="tiny faint">
         {agg.n === 0 ? '질문을 하거나 재생을 누르면 쌓입니다.' : (
           <>
-            {playStat && <>방금 {fmt(playStat.count)}건을 {(playStat.wallMs / 1000).toFixed(1)}초 동안 보냈습니다. </>}
-            ApiNavigation은 LLM을 코드가 바뀐 API의 힌트를 만들 때만 씁니다.{agg.baseN > 0 && agg.baseN < agg.n && ' LLM 직접 판단 토큰은 사람별로 1번 실측한 값을 건수만큼 센 것입니다.'}
+            {/* {playStat && <>방금 {fmt(playStat.count)}건을 {(playStat.wallMs / 1000).toFixed(1)}초 동안 보냈습니다. </>}
+            ApiNavigation은 LLM을 코드가 바뀐 API의 힌트를 만들 때만 씁니다.{agg.baseN > 0 && agg.baseN < agg.n && ' LLM 직접 판단 토큰은 사람별로 1번 실측한 값을 건수만큼 센 것입니다.'} */}
           </>
         )}
       </div>
@@ -311,12 +311,12 @@ function FocusResult({ f, scopeCount }: { f: Focus; scopeCount: number }) {
           </tr>
         </tbody>
       </table>
-      {f.base && (
+      {/* {f.base && (
         <div className="tiny faint" style={{ marginTop: -4 }}>
           시간은 실행 장비가 달라 그대로 비교하지 않습니다. 판단 모델은 소형 모델이라 작은 장비에서 돌고, LLM 직접 판단은 클라우드의 대형 LLM입니다. 같은 장비라면 API 목록 전체({fmt(f.base.promptTokens)} 토큰)를 읽는 대형 LLM이 훨씬 오래 걸립니다.{' '}
           API가 1,000개라면 LLM 직접 판단은 요청 1건에 약 {fmt(Math.round((f.base.promptTokens / Math.max(1, f.base.apiCount)) * 1000 / 1000) * 1000)} 토큰을 읽어야 합니다. ApiNavigation은 API 수와 상관없이 요청마다 LLM을 쓰지 않습니다.
         </div>
-      )}
+      )} */}
       {r && <Details r={r} />}
     </div>
   );

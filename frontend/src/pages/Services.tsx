@@ -53,7 +53,7 @@ export default function Services() {
     try {
       await api.setServiceEnabled(s.id, !s.enabled);
       await afterChange();
-      toast(s.enabled ? <>{s.displayName}을(를) 비활성으로 바꿨습니다. 라우팅에서 빠지고 명세·힌트는 그대로 남습니다.</> : <>{s.displayName}을(를) 다시 활성으로 바꿨습니다.</>);
+      toast(s.enabled ? <>{s.displayName}을(를) 비활성으로 바꿨습니다.</> : <>{s.displayName}을(를) 다시 활성으로 바꿨습니다.</>);
     } catch (e) {
       toast((e as Error).message);
     } finally {

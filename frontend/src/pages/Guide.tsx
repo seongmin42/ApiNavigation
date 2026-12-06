@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Download, Printer } from 'lucide-react';
+import { Download, FileDown, Printer } from 'lucide-react';
 import { api } from '../api/client';
 import type { ConfusablePair, EnrichmentProposal, OperationDetail, OperationSummary, RoutingHint } from '../api/types';
 import { useAppData } from '../AppData';
-import { Loading, PageHeader, Seg } from '../components/ui';
+import { Loading, PageHeader, useToast } from '../components/ui'; // 독자 전환(Seg)을 다시 켜면 Seg 를 함께 가져온다
 
 /**
  * API 가이드 — 업무 영역별 안내서. 승인된 라우팅 힌트(목적·사용 상황·제외·예시), 파라미터, CI 코드 분석, 헷갈리는 API 쌍,
  * 코드 변경으로 바뀐 힌트 이력을 조립한다. 만드는 데 LLM 을 쓰지 않는다(이미 승인된 내용을 모을 뿐).
- * 코드가 바뀌어 힌트를 다시 만들면 그 API 부분만 바뀐다. HTML 한 파일로 내려받아 산출물·인수인계 자료로 쓸 수 있다.
+ * 코드가 바뀌어 힌트를 다시 만들면 그 API 부분만 바뀐다. HTML 한 파일이나 PDF 로 내려받아 산출물·인수인계 자료로 쓸 수 있다.
  */
 type Reader = 'staff' | 'dev';
 const RECENT_DAYS = 30;
@@ -18,12 +18,14 @@ export default function Guide() {
   const { catalog } = useAppData();
   const [params] = useSearchParams();
   const [svcId, setSvcId] = useState(params.get('service') ?? catalog.services[0]?.id ?? '');
-  const [reader, setReader] = useState<Reader>(params.get('reader') === 'dev' ? 'dev' : 'staff');
+  const [reader] = useState<Reader>(params.get('reader') === 'dev' ? 'dev' : 'staff');
   const [details, setDetails] = useState<Record<string, OperationDetail> | null>(null);
   const [pairs, setPairs] = useState<ConfusablePair[]>([]);
   const [proposals, setProposals] = useState<EnrichmentProposal[]>([]);
   const [error, setError] = useState<string | null>(null);
   const docRef = useRef<HTMLElement>(null);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const toast = useToast();
   const svc = catalog.services.find((s) => s.id === svcId) ?? catalog.services[0];
   const ops = useMemo(() => catalog.operations.filter((o) => o.serviceId === svc?.id), [catalog, svc?.id]);
 
@@ -44,6 +46,33 @@ export default function Guide() {
 
   if (!svc) return <div className="empty">등록된 서비스가 없습니다.</div>;
 
+  /** PDF: 브라우저에서 화면을 그대로 A4 로 옮긴다(html2pdf.js, 누를 때만 불러옴). 글자는 이미지로 들어가 검색·복사는 안 된다 — 필요하면 HTML 을 쓴다 */
+  const downloadPdf = async () => {
+    const el = docRef.current;
+    if (!el) return;
+    setPdfBusy(true);
+    el.classList.add('g-pdf');
+    try {
+      const html2pdf = (await import('html2pdf.js')).default;
+      const opt = {
+        margin: [12, 10, 14, 10],
+        filename: `api-guide-${svc.id}-${new Date().toISOString().slice(0, 10)}.pdf`,
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'], avoid: ['.g-op', '.g-change', '.g-pair', '.g-table tr', 'h2', 'h3'] },
+      };
+      // pagebreak 은 라이브러리 타입에 없어 옵션 타입을 넓힌다
+      const worker = html2pdf() as unknown as { set: (o: object) => { from: (e: HTMLElement) => { save: () => Promise<void> } } };
+      await worker.set(opt).from(el).save();
+    } catch (e) {
+      toast(`PDF를 만들지 못했습니다. ${(e as Error).message}`);
+    } finally {
+      el.classList.remove('g-pdf');
+      setPdfBusy(false);
+    }
+  };
+
   const download = () => {
     if (!docRef.current) return;
     const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(svc.displayName)} API 가이드</title><style>${GUIDE_CSS}</style></head><body>${docRef.current.outerHTML}</body></html>`;
@@ -58,15 +87,16 @@ export default function Guide() {
     <>
       <style>{GUIDE_CSS}</style>
       <div className="guide-chrome">
-        <PageHeader title="API 가이드" desc="승인된 힌트와 코드 분석으로 만든 업무 영역별 안내서입니다. 만드는 데 LLM을 쓰지 않고, 코드가 바뀌면 그 API 부분만 갱신됩니다." />
+        <PageHeader title="API 가이드" desc="승인된 힌트와 코드 분석으로 만든 업무 영역별 안내서입니다." />
         <div className="row wrap" style={{ gap: 10, marginBottom: 14 }}>
           {catalog.services.length > 1 && (
             <select className="select" style={{ width: 'auto' }} value={svc.id} onChange={(e) => setSvcId(e.target.value)}>
               {catalog.services.map((s) => <option key={s.id} value={s.id}>{s.displayName}</option>)}
             </select>
           )}
-          <Seg value={reader} onChange={setReader} options={[{ value: 'staff', label: '실무자·신규 입사자' }, { value: 'dev', label: '개발자 (코드 경로 포함)' }]} />
+          {/* <Seg value={reader} onChange={setReader} options={[{ value: 'staff', label: '실무자·신규 입사자' }, { value: 'dev', label: '개발자 (코드 경로 포함)' }]} /> */}
           <span className="grow" />
+          <button className="btn sm" disabled={!details || pdfBusy} onClick={downloadPdf}><FileDown size={13} />{pdfBusy ? 'PDF 만드는 중…' : 'PDF로 내려받기'}</button>
           <button className="btn sm" disabled={!details} onClick={download}><Download size={13} />HTML로 내려받기</button>
           <button className="btn sm" disabled={!details} onClick={() => window.print()}><Printer size={13} />인쇄</button>
         </div>
@@ -276,6 +306,7 @@ const GUIDE_CSS = `
 .guide .g-q { color: #5e5c57; }
 .guide .g-path { font-size: 13px; line-height: 1.9; }
 .guide .g-src { color: #8e8b84; font-size: 12px; margin: 8px 0 0; }
+.guide.g-pdf { border: 0; border-radius: 0; padding: 0; max-width: 760px; margin: 0; }
 .guide .g-foot { margin-top: 36px; padding-top: 12px; border-top: 1px solid #e5e3de; color: #8e8b84; font-size: 12px; }
 @media print {
   .sidebar, .topbar, .guide-chrome { display: none !important; }

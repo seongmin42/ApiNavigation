@@ -43,23 +43,30 @@ export default function Demand() {
   const max = Math.max(1, ...(r?.clusters ?? []).map((c) => c.count));
   const pmap = new Map(profiles.map((p) => [p.id, p]));
   const planner = profiles.find((p) => p.useCase === 'api-reuse');
+  const firstKind = (['new-api', 'hint-gap', 'out-of-scope'] as DemandKind[]).find((k) => byKind(k).length);
+  const runBtn = (
+    <button className="btn primary" disabled={running || data.total === 0} onClick={run}><Sparkles size={14} />{running ? '정리하는 중…' : r ? '다시 정리하기' : '지금 정리하기'}</button>
+  );
 
   return (
     <>
-      <PageHeader title="개발 수요" desc="라우터가 못 찾은 질문을 모아 새로 만들 기능과 힌트를 보강할 API로 나눕니다. 정리할 때만 LLM을 한 번 씁니다." />
+      <PageHeader title="개발 수요" desc="라우터가 못 찾은 질문을 모아 새로 만들 기능과 힌트를 보강할 API로 나눕니다." />
 
       <KpiStrip>
         <Stat label={`못 찾은 질문 (${DAYS}일)`} value={fmt(data.total)} unit="건" sub={`맞는 API 없음 ${data.none} · 담당자 확인 ${data.handoff}`} />
         <Stat label="신규 개발 후보" value={r ? byKind('new-api').length : '—'} unit={r ? '개' : ''} sub={r ? `질문 ${sum(byKind('new-api'))}건` : '정리 전'} />
         <Stat label="힌트 보강 후보" value={r ? byKind('hint-gap').length : '—'} unit={r ? '개' : ''} sub={r ? `질문 ${sum(byKind('hint-gap'))}건 · 개발 없이 해결` : '정리 전'} />
-        <Stat label="마지막 정리" value={r ? new Date(r.createdAt).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }) : '—'}
+        <Stat label="마지막 정리" value={r ? new Date(r.createdAt).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }) : '—'}
           sub={r ? `LLM 1회 · ${fmt(r.promptTokens + r.completionTokens)} 토큰 · ${(r.latencyMs / 1000).toFixed(1)}초` : '아직 없음'} />
       </KpiStrip>
 
-      <div className="row wrap" style={{ gap: 12, margin: '14px 0 6px' }}>
-        <button className="btn primary" disabled={running || data.total === 0} onClick={run}><Sparkles size={14} />{running ? '정리하는 중…' : r ? '다시 정리하기 (LLM 1회)' : '지금 정리하기 (LLM 1회)'}</button>
-        <span className="tiny faint">질문은 개인정보를 가린 문장으로만 남고, 자동 처리된 질문은 저장하지 않습니다. 건수는 LLM이 아니라 서버가 셉니다.</span>
-      </div>
+      {/* 정리 전에는 KPI 아래에, 정리 후에는 첫 묶음 제목 줄 오른쪽 끝에 둔다 */}
+      {!r && (
+        <div className="row wrap" style={{ gap: 12, margin: '14px 0 6px' }}>
+          {runBtn}
+          {/* <span className="tiny faint">질문은 개인정보를 가린 문장으로만 남고, 자동 처리된 질문은 저장하지 않습니다.</span> */}
+        </div>
+      )}
 
       {!r && <div className="empty" style={{ marginTop: 20 }}>{data.total ? '정리하기를 누르면 비슷한 요구끼리 묶습니다.' : '아직 못 찾은 질문이 없습니다.'}</div>}
 
@@ -68,7 +75,7 @@ export default function Demand() {
         if (!cs.length) return null;
         return (
           <section key={k} style={{ marginTop: 22 }}>
-            <div className="section-title"><span>{KIND[k].title}</span><span className="sub">{KIND[k].desc}</span></div>
+            <div className="section-title" style={{ alignItems: 'center' }}><span>{KIND[k].title}</span><span className="sub">{KIND[k].desc}</span>{k === firstKind && <span className="actions">{runBtn}</span>}</div>
             <div className="dm-list">
               {cs.map((c) => <ClusterRow key={c.id} c={c} max={max} pmap={pmap} planner={planner} compact={k === 'out-of-scope'} />)}
             </div>

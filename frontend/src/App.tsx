@@ -10,7 +10,7 @@ import { NetBadge, useToast } from './components/ui';
 
 // 핵심 메시지대로 나눈다: 매 요청을 처리하는 쪽(판단 모델) / 코드가 바뀔 때만 도는 쪽(LLM) / 둘의 품질을 재는 쪽
 const NAV = [
-  { group: null, items: [{ to: '/playground', label: '플레이그라운드', icon: Wand2 }, { to: '/', label: '개요', icon: LayoutDashboard }] },
+  { group: null, items: [{ to: '/', label: '개요', icon: LayoutDashboard }, { to: '/playground', label: '플레이그라운드', icon: Wand2 }] },
   { group: '라우팅', items: [
     { to: '/profiles', label: '프로파일', icon: SquareStack },
     { to: '/monitor', label: '모니터링', icon: Activity },
@@ -41,7 +41,7 @@ export default function App() {
           <BrandMark />
           <div>
             <div className="brand-name">ApiNavigation</div>
-            <div className="brand-sub">회사 API 내비게이션</div>
+            <div className="brand-sub">API 길잡이</div>
           </div>
         </div>
         <nav className="nav">
@@ -66,7 +66,7 @@ export default function App() {
         <div className="sheet">
           <header className="topbar">
             {API_MODE === 'mock' && <span className="env-flag" title="모든 서비스명·수치는 가상입니다">가상 데이터</span>}
-            {API_MODE === 'live' && <span className="env-flag live" title="개요, 모니터링, 파이프라인, 평가셋은 예시 화면입니다">일부 예시 화면 포함</span>}
+            {/* {API_MODE === 'live' && <span className="env-flag live" title="개요, 모니터링, 파이프라인, 평가셋은 예시 화면입니다">일부 예시 화면 포함</span>} */}
             <div className="spacer" />
             <EngineSwitcher />
             <button className="user-chip btn ghost">관리자</button>

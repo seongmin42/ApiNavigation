@@ -36,7 +36,17 @@ function TreeView() {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const opMap = useMemo(() => new Map(catalog.operations.map((o) => [o.id, o])), [catalog]);
   // 기본 선택: 목업 데모는 주문 취소, 실연동은 트리 맨 위(첫 서비스의 첫 operation)
-  const selected = opId ?? (opMap.has('order.cancelOrder') ? 'order.cancelOrder' : catalog.services[0]?.domainTags[0]?.operationIds[0] ?? catalog.operations[0]?.id);
+  // 처음 열면 목록 맨 위 API 를 고른다(목록과 상세가 어긋나지 않게)
+  const firstInTree = () => {
+    for (const s of catalog.services) {
+      for (const t of mode === 'domain' && s.domainTags.length ? s.domainTags : s.tags) {
+        const id = t.operationIds.find((x) => opMap.has(x));
+        if (id) return id;
+      }
+    }
+    return catalog.operations[0]?.id;
+  };
+  const selected = opId ?? firstInTree();
   const match = (o: OperationSummary) => !q || `${o.summary} ${o.path} ${o.operationId}`.toLowerCase().includes(q.toLowerCase());
 
   return (

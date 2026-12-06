@@ -112,9 +112,15 @@ export default function Enrichment() {
               <div className="tiny faint" style={{ marginTop: 3, paddingLeft: 50 }}>{REASON[i.reason][0]} · {ago(i.createdAt)}</div>
             </div>
           ))}
-          {!items.length && <div className="empty">검토할 항목이 없습니다.</div>}
+          {!items.length && <div className="empty">{filter === 'pending' ? '대기 중인 항목이 없습니다.' : '항목이 없습니다.'}</div>}
         </div>
-        {current ? <ProposalDetail key={current.id} p={current} onReviewed={onReviewed} /> : <div />}
+        {current ? <ProposalDetail key={current.id} p={current} onReviewed={onReviewed} /> : (
+          <div className="card">
+            <div className="empty" style={{ padding: '56px 24px' }}>
+              {items.length ? '왼쪽 목록에서 항목을 고르세요.' : '검토할 힌트가 없습니다. 위에서 서비스를 고르고 힌트 생성을 누르면 코드가 바뀌었거나 힌트가 없는 API만 만듭니다.'}
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
