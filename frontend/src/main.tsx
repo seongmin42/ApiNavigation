@@ -22,7 +22,6 @@ import Pipelines from './pages/Pipelines';
 import Evaluation from './pages/Evaluation';
 import SettingsPage from './pages/Settings';
 import Services from './pages/Services';
-import FlowPage from './pages/FlowPage';
 
 // 해시 라우터: 정적 파일만으로 배포/캡처 가능(서버 rewrite 불필요)
 const router = createHashRouter([
@@ -31,8 +30,8 @@ const router = createHashRouter([
     element: <App />,
     children: [
       { index: true, element: <Overview /> },
-      { path: 'flow', element: <FlowPage /> },
-      { path: 'map', element: <FlowPage /> }, // 예전 링크
+      { path: 'flow', element: <Playground /> }, // 예전 링크 (라우팅 흐름 → 플레이그라운드로 합침)
+      { path: 'map', element: <Playground /> },
       { path: 'services', element: <Services /> },
       { path: 'catalog', element: <Catalog /> },
       { path: 'catalog/:opId', element: <Catalog /> },

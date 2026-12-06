@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   Activity, BookOpen, ChevronDown, FlaskConical, GitPullRequest, LayoutDashboard,
-  Waypoints, Plug, Settings as SettingsIcon, Sparkles, SquareStack, Wand2,
+  Plug, Settings as SettingsIcon, Sparkles, SquareStack, Wand2,
 } from 'lucide-react';
 import { API_MODE } from './api/client';
 import { useAppData } from './AppData';
@@ -10,9 +10,8 @@ import { NetBadge, useToast } from './components/ui';
 
 // 핵심 메시지대로 나눈다: 매 요청을 처리하는 쪽(판단 모델) / 코드가 바뀔 때만 도는 쪽(LLM) / 둘의 품질을 재는 쪽
 const NAV = [
-  { group: null, items: [{ to: '/flow', label: '라우팅 흐름', icon: Waypoints }, { to: '/', label: '개요', icon: LayoutDashboard }] },
+  { group: null, items: [{ to: '/playground', label: '플레이그라운드', icon: Wand2 }, { to: '/', label: '개요', icon: LayoutDashboard }] },
   { group: '라우팅', items: [
-    { to: '/playground', label: '플레이그라운드', icon: Wand2 },
     { to: '/profiles', label: '프로파일', icon: SquareStack },
     { to: '/monitor', label: '모니터링', icon: Activity },
   ] },
