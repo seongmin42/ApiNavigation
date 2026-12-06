@@ -363,7 +363,8 @@ input[type='checkbox'] { accent-color: var(--ink); }
 .fl-col { font-size: 11px; fill: var(--text-3); letter-spacing: .02em; }
 .fl-svc { font-size: 10.5px; fill: var(--text-3); font-weight: 600; }
 .fl-struct { fill: none; stroke: #ebe8e2; stroke-width: .8; }
-.fl-link { fill: none; opacity: .3; stroke-linecap: butt; transition: stroke-width .3s; }
+.fl-link { fill: none; opacity: .3; stroke-linecap: butt; transition: stroke-width .3s, stroke .3s, opacity .3s; }
+.fl-link.dim { opacity: .35; }
 .fl-fan { fill: none; opacity: 0; animation: fl-in .45s ease-out forwards; }
 .fl-fan.s2 { animation-delay: .45s; }
 @keyframes fl-in { to { opacity: .5; } }

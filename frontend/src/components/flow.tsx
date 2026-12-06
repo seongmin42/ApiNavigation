@@ -158,7 +158,6 @@ export function FlowSvg({ svgRef, layerRef, lay, profiles, links, hits, focus, a
   svgRef: React.RefObject<SVGSVGElement | null>; layerRef: React.RefObject<SVGGElement | null>; lay: Lay; profiles: Profile[];
   links: Record<string, number>; hits: Record<string, number>; focus: FlowFocus | null; activePid: string; onPick: (id: string) => void;
 }) {
-  const maxLink = Math.max(1, ...Object.values(links));
   const colorOf = new Map(profiles.map((p) => [p.id, who(p).color]));
   // 부채꼴: 판단 모델의 확률
   const tagP = new Map<string, number>(), opP = new Map<string, number>();
@@ -199,7 +198,9 @@ export function FlowSvg({ svgRef, layerRef, lay, profiles, links, hits, focus, a
         const s = linkSeg(lay, k);
         if (!s) return null;
         const [kind, a] = k.split('|');
-        return <path key={k} d={segD(s)} className="fl-link" style={{ stroke: kind === 'p' ? colorOf.get(a) : '#8e8b84', strokeWidth: 1.2 + 11 * Math.sqrt(c / maxLink) }} />;
+        // 굵기는 건수 기준(1건 약 2px → 100건 12px). 질문 하나를 볼 때는 이번 부채꼴과 헷갈리지 않게 옅은 회색으로 낮춘다
+        const dim = !!focus?.route;
+        return <path key={k} d={segD(s)} className={`fl-link ${dim ? 'dim' : ''}`} style={{ stroke: dim ? '#c6c3bc' : kind === 'p' ? colorOf.get(a) : '#8e8b84', strokeWidth: Math.min(12, 1 + 1.1 * Math.sqrt(c)) }} />;
       })}
 
       {/* LLM 직접 판단: 읽는 동안 모든 API 로 점선 */}
