@@ -7,13 +7,16 @@ import type { useAppData } from '../AppData';
  * 요청은 점으로 흐르고(선 굵기 = 누적 건수), 질문 하나는 판단 확률을 부채꼴로 펼친다.
  * LLM 직접 판단이 답하는 동안에는 대상 API 전부로 점선이 흐른다.
  */
-/** 사람별 색 — 범주 팔레트 1·2·3·7·5번(노랑은 '공사 중' 상태색과 겹쳐 뺌). 검증: validate_palette.js 통과 */
+/**
+ * 사람별 색 — 같은 채도(OKLCH C 0.125)의 차분한 다섯 색. 밝기를 조금씩 엇갈려(0.54~0.66) 색약에서도 구분되게 했다.
+ * 노랑·초록·빨강은 상태색(공사 중·성공·실패)과 겹쳐 쓰지 않는다. 검증: validate_palette.js --pairs all 통과(최소 CVD ΔE 8.8).
+ */
 export const PERSONA: Record<UseCase, { who: string; color: string }> = {
-  'api-reuse': { who: '기획자', color: '#257de0' },
-  'cr-impact': { who: '개발자', color: '#f47230' },
-  'interface-mapping': { who: '연계 담당', color: '#00b894' },
-  voc: { who: '현장 직원', color: '#6a4ce2' },
-  'agent-tools': { who: 'AI 에이전트', color: '#ee7fac' },
+  'api-reuse': { who: '기획자', color: '#387ec1' }, // 스틸 블루
+  'cr-impact': { who: '개발자', color: '#dc8653' }, // 테라코타
+  'interface-mapping': { who: '연계 담당', color: '#a48ee4' }, // 라벤더
+  voc: { who: '현장 직원', color: '#10b7a1' }, // 청록
+  'agent-tools': { who: 'AI 에이전트', color: '#b45777' }, // 로즈
 };
 export const ORDER: UseCase[] = ['api-reuse', 'cr-impact', 'interface-mapping', 'voc', 'agent-tools'];
 export const who = (p: Profile) => PERSONA[p.useCase] ?? { who: p.name, color: '#8e8b84' };

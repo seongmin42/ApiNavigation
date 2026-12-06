@@ -345,7 +345,7 @@ input[type='checkbox'] { accent-color: var(--ink); }
 .lg-dot.work { background: #d68a00; }
 .lg-line { width: 18px; height: 0; border-top: 3px solid var(--accent); }
 .lg-line.old { border-top: 1.5px dashed #8e8b84; }
-.lg-fan { width: 14px; height: 10px; background: linear-gradient(100deg, transparent 30%, #b6d5f8 30%, #257de0 70%, transparent 70%); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.lg-fan { width: 14px; height: 10px; background: linear-gradient(100deg, transparent 30%, #c4d6ee 30%, #387ec1 70%, transparent 70%); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
 .fl-race { padding: 4px 2px 14px; margin: -6px 0 14px; border-bottom: 1px solid var(--border); }
 .fl-race-head { display: flex; gap: 32px; align-items: flex-end; margin-bottom: 6px; }
 .fl-big { font-size: 22px; font-weight: 600; }
