@@ -1,0 +1,7 @@
+/* 앱과 같은 IBM Plex Sans KR / Plex Mono (frontend 의 @fontsource 를 그대로 읽는다).
+   build.py 가 쓰인 글자에 해당하는 조각만 골라 HTML 안에 넣는다. */
+@import url('../../frontend/node_modules/@fontsource/ibm-plex-sans-kr/400.css');
+@import url('../../frontend/node_modules/@fontsource/ibm-plex-sans-kr/600.css');
+@import url('../../frontend/node_modules/@fontsource/ibm-plex-sans-kr/700.css');
+@import url('../../frontend/node_modules/@fontsource/ibm-plex-mono/400.css');
+@import url('../../frontend/node_modules/@fontsource/ibm-plex-mono/600.css');

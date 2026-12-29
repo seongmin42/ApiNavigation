@@ -1,0 +1,15 @@
+{
+  "name": "specroute-demo-video",
+  "private": true,
+  "type": "module",
+  "description": "시연 영상 자동 제작: 대본(scenes.mjs) → TTS → 녹화 → 합치기",
+  "scripts": {
+    "tts": "node build.mjs tts",
+    "record": "node build.mjs record",
+    "assemble": "node build.mjs assemble",
+    "all": "node build.mjs all"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

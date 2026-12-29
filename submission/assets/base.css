@@ -1,0 +1,22 @@
+/* 제출물 공통 — 앱과 같은 톤: 무채색 틀, 색은 데이터·상태에만, 상자 대신 선과 여백 */
+:root {
+  --ink: #1d1c1a; --ink-2: #3a3833; --muted: #6d6a63; --faint: #8a877f;
+  --line: #dcd9d2; --line-2: #ebe9e4; --canvas: #f4f3f0; --paper: #fff; --code-bg: #f7f6f3;
+  --nav: #387ec1;      /* ApiNavigation · 판단 모델 */
+  --llm: #dc8653;      /* LLM 사용 */
+  --stale: #c38a00;    /* 공사 중(코드 변경) */
+  --good: #137a26; --bad: #b3261e;
+  --p-plan: #387ec1; --p-dev: #dc8653; --p-if: #a48ee4; --p-field: #10b7a1; --p-agent: #b45777;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+img { display: block; max-width: 100%; }
+b, strong { font-weight: 600; }
+code, .mono { font-family: var(--mono); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.c-nav { color: var(--nav); } .c-llm { color: var(--llm); } .c-stale { color: var(--stale); }
+.c-muted { color: var(--muted); } .c-faint { color: var(--faint); } .c-good { color: var(--good); } .c-bad { color: var(--bad); }
+.sw { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -.05em; margin-right: .35em; }

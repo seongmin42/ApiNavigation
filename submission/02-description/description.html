@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApiNavigation — AX 결과물 설명서</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* A4 가로 한 장 = 한 쪽. 화면에서는 쪽을 세로로 늘어놓고, 인쇄·PDF 는 쪽마다 끊는다 */
+  @page { size: 297mm 210mm; margin: 0; }
+  html { background: #8d8a84; }
+  body { padding: 20px 0 40px; }
+  .page {
+    width: 297mm; height: 210mm; margin: 0 auto 18px; background: var(--paper); position: relative; overflow: hidden;
+    padding: 13mm 17mm 11mm; display: flex; flex-direction: column;
+    font-size: 3.55mm; line-height: 1.55; break-after: page;
+  }
+  @media print { html { background: none; } body { padding: 0; } .page { margin: 0; zoom: 1 !important; } }
+  .ph { display: flex; justify-content: space-between; font-size: 2.7mm; color: var(--faint); margin-bottom: 6mm; }
+  .ph b { color: var(--muted); font-weight: 600; }
+  .kick { font-size: 3mm; font-weight: 600; color: var(--nav); letter-spacing: .15mm; }
+  h2 { font-size: 7.4mm; line-height: 1.25; margin: 1.2mm 0 0; letter-spacing: -.15mm; font-weight: 700; }
+  .lead { color: var(--ink-2); margin: 2.4mm 0 0; font-size: 3.7mm; }
+  .body { flex: 1; min-height: 0; margin-top: 6mm; }
+  .cols { display: grid; gap: 9mm; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .c-6-4 { grid-template-columns: 1.5fr 1fr; } .c-4-6 { grid-template-columns: 1fr 1.5fr; } .c-45-55 { grid-template-columns: .82fr 1fr; }
+  h3 { font-size: 4.1mm; margin: 0 0 1.8mm; font-weight: 700; }
+  h3 .n { font: 600 3mm var(--mono); color: var(--faint); margin-right: 1.6mm; }
+  p { margin: 0 0 2.2mm; }
+  .muted { color: var(--muted); } .small { font-size: 3.05mm; } .tiny { font-size: 2.7mm; color: var(--faint); }
+  ul.l { margin: 0; padding-left: 4.2mm; } ul.l li { margin: .8mm 0; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 7mm; margin: 0 0 2.4mm; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: .5mm; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--ink); color: #fff; font-size: 2.7mm; text-align: center; line-height: 4.6mm; font-weight: 600; }
+  figure { margin: 0; }
+  figure .shot { border: .25mm solid var(--line); border-radius: 1mm; overflow: hidden; }
+  figcaption { font-size: 2.85mm; color: var(--muted); margin-top: 1.6mm; line-height: 1.45; }
+  figcaption b { color: var(--ink); }
+  table.t { width: 100%; border-collapse: collapse; font-size: 3.1mm; line-height: 1.45; }
+  table.t th { text-align: left; font-weight: 600; color: var(--faint); font-size: 2.75mm; padding: 0 2.4mm 1.4mm 0; border-bottom: .3mm solid var(--line); }
+  table.t td { padding: 1.5mm 2.4mm 1.5mm 0; border-bottom: .25mm solid var(--line-2); vertical-align: top; }
+  table.t td.k { font-weight: 600; white-space: nowrap; }
+  table.t .r { text-align: right; } table.t td.r { font-family: var(--mono); }
+  pre { font: 2.6mm/1.5 var(--mono); background: var(--code-bg); border: .25mm solid var(--line); border-radius: 1mm; padding: 2.4mm 3mm; margin: 0; white-space: pre-wrap; word-break: break-all; color: var(--ink-2); }
+  .msg { border-left: 1.1mm solid var(--nav); padding: .5mm 0 .5mm 4mm; }
+  .msg .t { font-size: 6.2mm; font-weight: 700; line-height: 1.3; }
+  .msg .t em { font-style: normal; color: var(--nav); }
+  .msg .s { font-size: 3.6mm; color: var(--ink-2); font-weight: 600; margin-top: 1.6mm; }
+  .tiles { display: grid; gap: 5mm 6mm; align-content: start; }
+  .tile { border-top: .6mm solid var(--ink); padding-top: 2mm; }
+  .tile .big { font: 700 8.4mm/1.05 var(--sans); letter-spacing: -.2mm; }
+  .tile .big small { font-size: 4.4mm; color: var(--faint); font-weight: 600; letter-spacing: 0; }
+  .tile .c1 { font-weight: 600; margin-top: 1.2mm; font-size: 3.3mm; line-height: 1.35; }
+  .tile .c2 { color: var(--muted); font-size: 2.85mm; margin-top: .6mm; line-height: 1.4; }
+  .hint dt { font: 600 2.6mm var(--mono); color: var(--faint); margin-top: 2mm; }
+  .hint dd { margin: .4mm 0 0; }
+  .bar { display: flex; align-items: center; gap: 1.6mm; margin: .5mm 0; font-size: 2.9mm; }
+  .bar i { display: block; height: 3.6mm; border-radius: 0 .6mm .6mm 0; }
+  .bar span { font: 600 3mm var(--mono); }
+  .rule { border-top: .25mm solid var(--line); margin: 4mm 0; }
+  .spread { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm 7mm; }
+  .spread > div { border-left: .3mm solid var(--line); padding-left: 3mm; }
+  .spread .k { font-size: 2.8mm; color: var(--faint); font-weight: 600; }
+  .spread .v { font-weight: 700; font-size: 3.7mm; line-height: 1.3; margin-top: .4mm; }
+  .spread .s { color: var(--muted); font-size: 3mm; margin-top: .8mm; line-height: 1.45; }
+  .toc { columns: 2; column-gap: 10mm; font-size: 3.2mm; }
+  .toc div { break-inside: avoid; padding: .7mm 0; border-bottom: .25mm solid var(--line-2); display: flex; gap: 3mm; }
+  .toc .n { font-family: var(--mono); color: var(--faint); width: 6mm; }
+  svg text { font-family: var(--sans); }
+  .foot { margin-top: auto; padding-top: 3mm; font-size: 2.6mm; color: var(--faint); }
+</style>
+</head>
+<body>
+
+<!-- 1 표지 -->
+<section class="page">
+  <div class="ph"><span><b>숨은 고수 찾기</b> · AX 결과물 설명서</span><span>박성민 · 2026. 12.</span></div>
+  <div class="cols c-45-55" style="flex:1;align-items:center">
+    <div>
+      <div class="kick">사내 API 내비게이션</div>
+      <div style="font-size:19mm;font-weight:700;letter-spacing:-.7mm;line-height:1;margin-top:3mm">ApiNavigation</div>
+      <div style="font-size:7.4mm;font-weight:600;margin-top:4mm;letter-spacing:-.2mm">누가 무엇을 물어도, 적합한 API로</div>
+      <p class="lead" style="margin-top:5mm">OpenAPI 명세를 모아 두고, 작은 결정 모델(System One)이 요청마다 업무 영역과 API를 확률로 고릅니다. LLM은 코드가 바뀐 API의 설명(라우팅 힌트)을 다시 쓸 때만 부릅니다.</p>
+      <div class="msg" style="margin-top:8mm"><div class="tiny" style="font-weight:600">핵심 메시지</div><div class="t"><em>결정 모델(System One)</em>로<br>OpenAPI 명세 기반 API를<br>자동 라우팅합니다</div><div class="s">LLM 비용은 요청 수가 아니라 코드 변경량을 따라갑니다</div></div>
+    </div>
+    <div>
+      <svg viewBox="0 0 640 296" width="100%" style="display:block" role="img" aria-label="개념도: 요청이 늘면 LLM 직접 판단의 사용량은 같이 늘고, ApiNavigation은 코드가 바뀔 때만 계단처럼 조금 오른다">
+  <line x1="56" y1="24" x2="56" y2="226" stroke="#dcd9d2" stroke-width="1.5"/>
+  <line x1="56" y1="226" x2="612" y2="226" stroke="#dcd9d2" stroke-width="1.5"/>
+  <text transform="translate(40 125.0) rotate(-90)" text-anchor="middle" font-size="12" fill="#8a877f">LLM 사용량</text>
+  <line x1="64" y1="236" x2="64" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="73" y1="236" x2="73" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="82" y1="236" x2="82" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="91" y1="236" x2="91" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="100" y1="236" x2="100" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="109" y1="236" x2="109" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="118" y1="236" x2="118" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="127" y1="236" x2="127" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="136" y1="236" x2="136" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="145" y1="236" x2="145" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="154" y1="236" x2="154" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="163" y1="236" x2="163" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="172" y1="236" x2="172" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="181" y1="236" x2="181" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="190" y1="236" x2="190" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="199" y1="236" x2="199" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="208" y1="236" x2="208" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="217" y1="236" x2="217" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="226" y1="236" x2="226" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="235" y1="236" x2="235" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="244" y1="236" x2="244" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="253" y1="236" x2="253" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="262" y1="236" x2="262" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="271" y1="236" x2="271" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="280" y1="236" x2="280" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="289" y1="236" x2="289" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="298" y1="236" x2="298" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="307" y1="236" x2="307" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="316" y1="236" x2="316" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="325" y1="236" x2="325" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="334" y1="236" x2="334" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="343" y1="236" x2="343" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="352" y1="236" x2="352" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="361" y1="236" x2="361" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="370" y1="236" x2="370" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="379" y1="236" x2="379" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="388" y1="236" x2="388" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="397" y1="236" x2="397" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="406" y1="236" x2="406" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="415" y1="236" x2="415" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="424" y1="236" x2="424" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="433" y1="236" x2="433" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="442" y1="236" x2="442" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="451" y1="236" x2="451" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="460" y1="236" x2="460" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="469" y1="236" x2="469" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="478" y1="236" x2="478" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="487" y1="236" x2="487" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="496" y1="236" x2="496" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="505" y1="236" x2="505" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="514" y1="236" x2="514" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="523" y1="236" x2="523" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="532" y1="236" x2="532" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="541" y1="236" x2="541" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="550" y1="236" x2="550" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="559" y1="236" x2="559" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="568" y1="236" x2="568" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="577" y1="236" x2="577" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="586" y1="236" x2="586" y2="244" stroke="#c9c5bc" stroke-width="1.5"/><line x1="595" y1="236" x2="595" y2="244" stroke="#c9c5bc" stroke-width="1.5"/>
+  <text x="48" y="244" text-anchor="end" font-size="12" fill="#8a877f">요청</text>
+  <text x="48" y="266" text-anchor="end" font-size="12" fill="#8a877f">커밋</text>
+  <path d="M56 226 L600 38" stroke="#dc8653" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M56 226 L76 226 L76 192 L270 192 L270 185 L425 185 L425 178 L548 178 L548 171 L600 171" stroke="#387ec1" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M70 266 L82 266 L76 255 Z" fill="#387ec1"/><text x="76" y="284" text-anchor="middle" font-size="12" fill="#6d6a63">처음 연결</text><path d="M264 266 L276 266 L270 255 Z" fill="#387ec1"/><text x="270" y="284" text-anchor="middle" font-size="12" fill="#6d6a63">코드 변경</text><path d="M419 266 L431 266 L425 255 Z" fill="#387ec1"/><text x="425" y="284" text-anchor="middle" font-size="12" fill="#6d6a63">코드 변경</text><path d="M542 266 L554 266 L548 255 Z" fill="#387ec1"/><text x="548" y="284" text-anchor="middle" font-size="12" fill="#6d6a63">코드 변경</text>
+  <text x="400" y="73" text-anchor="end" font-size="15" font-weight="700" fill="#1d1c1a">LLM에 직접 물을 때</text>
+  <text x="400" y="90" text-anchor="end" font-size="12.5" fill="#6d6a63">요청마다 API 목록 전체를 읽음</text>
+  <text x="610" y="143" text-anchor="end" font-size="15" font-weight="700" fill="#1d1c1a">ApiNavigation</text>
+  <text x="610" y="160" text-anchor="end" font-size="12.5" fill="#6d6a63">요청은 결정 모델, LLM은 바뀐 API만</text>
+  <text x="610" y="30" text-anchor="end" font-size="11" fill="#8a877f">개념도</text>
+</svg>
+
+      <div class="toc" style="margin-top:8mm">
+        <div><span class="n">02</span>배경과 문제</div>
+        <div><span class="n">03</span>해결 개요: 두 흐름</div>
+        <div><span class="n">04</span>2단계 확률 판단</div>
+        <div><span class="n">05</span>라우팅 힌트</div>
+        <div><span class="n">06</span>코드가 바뀌면</div>
+        <div><span class="n">07</span>사용자별 활용(프로파일)</div>
+        <div><span class="n">08</span>API 가이드와 개발 수요</div>
+        <div><span class="n">09</span>성과</div>
+        <div><span class="n">10</span>확산 가능성과 보안</div>
+        <div><span class="n">11</span>구현 현황과 다음 단계</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">서비스 · 인물 · 데이터는 모두 가상입니다. 수치는 2026-12-06 실연동 환경(가상 MES 서비스 · 로컬 Jenkins · 로컬 PC의 Kanana-2-v-decide 3B)에서 잰 값입니다.</div>
+</section>
+
+<!-- 2 배경과 문제 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>02 / 11</span></div>
+  <div class="kick">배경과 문제</div>
+  <h2>사내 API를 찾는 일은 매일, 사람마다 다른 말로 일어납니다</h2>
+  <p class="lead">서비스마다 OpenAPI 명세는 있지만 설명은 개발자가 쓴 짧은 한 줄입니다. 이름이 비슷한 API(취소·보류, 고장 신고·정비 요청)를 명세만으로 판단하기 어렵고, 그래서 문서를 뒤지거나 담당자에게 묻습니다.</p>
+  <div class="body cols c-6-4">
+    <div>
+      <table class="t">
+        <tr><th style="width:21mm">누가</th><th>무엇을 찾나</th><th>지금은</th></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-plan)"></span>기획자</td><td>이 기능이 이미 있나? 새로 만들어야 하나?</td><td class="muted">담당자에게 묻고 문서를 뒤짐. 못 찾으면 중복 개발</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-if)"></span>연계 담당</td><td>외부 시스템이 보낸 전문을 어느 API가 받나?</td><td class="muted">연계 명세서를 들고 담당 개발자와 회의</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-dev)"></span>개발자</td><td>이 변경요청이 어떤 API에 영향을 주나?</td><td class="muted">코드와 문서를 뒤져 영향 범위를 파악</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-field)"></span>현장 직원</td><td>이 문의는 어느 시스템·담당이 처리하나?</td><td class="muted">메신저로 묻고 답을 기다림</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-agent)"></span>AI 에이전트</td><td>이 작업에 필요한 도구(API)는?</td><td class="muted">API 전체를 도구로 받아 컨텍스트가 넘침</td></tr>
+      </table>
+      <div class="rule"></div>
+      <h3>목표</h3>
+      <ul class="l">
+        <li><b>같은 판단 구조</b>로 누구의 말이든 맞는 API에 연결한다.</li>
+        <li>전사 규모로 요청이 늘어도 <b>LLM 비용이 늘지 않게</b> 한다.</li>
+        <li>코드가 바뀌어도 <b>API 설명이 지속적으로 갱신되게</b>한다.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>LLM에 통째로 맡기면</h3>
+      <p class="muted small">API 목록 전체를 프롬프트에 넣고 LLM에게 고르게 하면, 요청마다 목록 전체를 다시 읽습니다. 같은 로컬 PC의 qwen2.5:7b로 측정한 요청 1건의 토큰입니다.</p>
+      <div style="margin-top:3mm">
+        <div class="small" style="font-weight:600;margin-top:2.4mm">API 21개 (생산관리)</div>
+        <div class="bar"><i style="width:30%;background:var(--llm)"></i><span>4,589</span></div>
+        <div class="small" style="font-weight:600;margin-top:2.4mm">API 32개 (+ 인사)</div>
+        <div class="bar"><i style="width:43%;background:var(--llm)"></i><span>6,588</span></div>
+        <div class="small" style="font-weight:600;margin-top:2.4mm">API 74개 (서비스 6개)</div>
+        <div class="bar"><i style="width:86%;background:var(--llm)"></i><span>14,047</span></div>
+      </div>
+      <p class="small" style="margin-top:4mm">API 하나에 약 190토큰씩 늘어납니다. 같은 비율이면 API 1,000개에서는 요청 1건에 <b>약 19만 토큰</b>(선형 추정)으로, 대부분의 LLM 컨텍스트를 넘습니다.</p>
+      <p class="small muted">시간도 마찬가지입니다. 같은 로컬 PC에서 LLM 직접 판단은 API 21개에 18.8초, 74개에 51.0초가 걸렸습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 해결 개요 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>03 / 11</span></div>
+  <div class="kick">해결 개요</div>
+  <h2>판단은 System One 결정 모델이, 설명은 LLM이 맡도록 두 흐름으로 나눴습니다</h2>
+  <p class="lead">요청이 올 때마다 도는 일과 코드가 바뀔 때만 도는 일을 분리했습니다. LLM은 아래 흐름에만 있습니다.</p>
+  <div class="body">
+    <svg viewBox="0 0 1080 256" width="100%" style="display:block">
+      <defs>
+        <marker id="ah_d" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d1c1a"/></marker>
+        <marker id="ahb_d" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#387ec1"/></marker>
+      </defs>
+      <!-- 흐름 A: 요청마다 -->
+      <text x="0" y="86" font-size="19" font-weight="700" fill="#1d1c1a">요청마다</text>
+      <text x="0" y="107" font-size="14" font-weight="600" fill="#387ec1">결정 모델 · LLM 0회</text>
+      <line x1="160" y1="92" x2="1064" y2="92" stroke="#387ec1" stroke-width="4"/>
+      <path d="M1066 92 l-12 -7 v14 z" fill="#387ec1"/>
+      <g font-size="15" text-anchor="middle">
+        <circle cx="210" cy="92" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="210" y="50" font-weight="700">질문</text><text x="210" y="69" fill="#6d6a63" font-size="13">누가 · 무엇을</text>
+        <circle cx="350" cy="92" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="350" y="50" font-weight="700">개인정보 마스킹</text><text x="350" y="69" fill="#6d6a63" font-size="13">정규식 기반 개인정보 마스킹</text>
+        <circle cx="503" cy="92" r="10" fill="#387ec1"/>
+        <text x="503" y="31" font-weight="700">1단계 업무 영역 라우팅</text><text x="503" y="50" fill="#6d6a63" font-size="13">선택지마다 확률</text><text x="503" y="69" fill="#6d6a63" font-size="13">+ 해당 없음</text>
+        <circle cx="660" cy="92" r="10" fill="#387ec1"/>
+        <text x="660" y="31" font-weight="700">2단계 API 라우팅</text><text x="660" y="50" fill="#6d6a63" font-size="13">업무 영역 안에서만</text><text x="660" y="69" fill="#6d6a63" font-size="13">단일 · 다중 선택</text>
+        <circle cx="818" cy="92" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="818" y="31" font-weight="700">판정</text><text x="818" y="50" fill="#6d6a63" font-size="13">임계값 이상 자동 분류</text><text x="818" y="69" fill="#6d6a63" font-size="13">애매하면 담당자 확인</text>
+        <circle cx="972" cy="92" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="972" y="31" font-weight="700">후속 작업</text><text x="972" y="50" fill="#6d6a63" font-size="13">개발 수요 파악 · 담당자 확인</text><text x="972" y="69" fill="#6d6a63" font-size="13"></text>
+      </g>
+      <!-- 카탈로그 -->
+      <rect x="160" y="120" width="906" height="32" rx="5" fill="#f4f3f0" stroke="#dcd9d2"/>
+      <text x="613" y="141" font-size="14.5" text-anchor="middle" fill="#1d1c1a"><tspan font-weight="700">명세 카탈로그</tspan><tspan fill="#6d6a63">  OpenAPI 명세 + LLM 생성 라우팅 힌트(목적 · 사용 상황 · 제외 · 예시)</tspan></text>
+      <line x1="581" y1="120" x2="581" y2="103" stroke="#387ec1" stroke-width="2.5" marker-end="url(#ahb_d)"/>
+      <text x="590" y="115" font-size="12" fill="#387ec1" font-weight="600">힌트 = 결정 모델이 읽는 선택지 설명</text>
+      <!-- 흐름 B: 코드가 바뀔 때만 -->
+      <text x="0" y="186" font-size="19" font-weight="700" fill="#1d1c1a">코드가 바뀔 때만</text>
+      <text x="0" y="207" font-size="14" font-weight="600" fill="#dc8653">LLM · 바뀐 API만</text>
+      <line x1="160" y1="180" x2="1064" y2="180" stroke="#1d1c1a" stroke-width="3"/>
+      <g font-size="15" text-anchor="middle">
+        <circle cx="210" cy="180" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="210" y="213" font-weight="700">커밋</text><text x="210" y="232" fill="#6d6a63" font-size="13">서비스 저장소</text>
+        <circle cx="350" cy="180" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="350" y="213" font-weight="700">Jenkins</text><text x="350" y="232" fill="#6d6a63" font-size="13">빌드 · 배포</text>
+        <circle cx="503" cy="180" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="503" y="213" font-weight="700">CI 코드 분석</text><text x="503" y="232" fill="#6d6a63" font-size="13">Controller → Service</text><text x="503" y="250" fill="#6d6a63" font-size="13">→ Mapper → SQL</text>
+        <circle cx="660" cy="180" r="8" fill="#fff" stroke="#c38a00" stroke-width="3"/>
+        <text x="660" y="213" font-weight="700">바뀐 API만</text><text x="660" y="232" fill="#6d6a63" font-size="13">호출 경로 코드 해시 비교</text><text x="660" y="250" fill="#c38a00" font-size="13" font-weight="600">‘공사 중’ 표시</text>
+        <circle cx="818" cy="180" r="10" fill="#dc8653"/>
+        <text x="818" y="213" font-weight="700">LLM 힌트 초안</text><text x="818" y="232" fill="#6d6a63" font-size="13">구조화 출력 · 확신도</text><text x="818" y="250" fill="#6d6a63" font-size="13"></text>
+        <circle cx="972" cy="180" r="8" fill="#fff" stroke="#1d1c1a" stroke-width="3"/>
+        <text x="972" y="213" font-weight="700">사람 승인</text><text x="972" y="232" fill="#6d6a63" font-size="13">승인 즉시 라우팅 반영</text><text x="972" y="250" fill="#6d6a63" font-size="13">API 가이드도 자동</text>
+      </g>
+      <line x1="972" y1="170" x2="972" y2="156" stroke="#1d1c1a" stroke-width="2.5" marker-end="url(#ah_d)"/>
+    </svg>
+    <div class="cols c3" style="margin-top:6mm">
+      <div><h3><span class="n">A</span>요청마다: 결정 모델</h3><p class="small">Kanana-2-v-decide 3B 같은 결정 모델이 <code>POST /v1/systemone</code> 형식으로 선택지별 확률을 냅니다. 글을 생성하지 않고 확률만 내므로 작은 장비에서 돕니다. 요청 1건 = 결정 모델 호출 2회, LLM 0회.</p></div>
+      <div><h3><span class="n">B</span>코드가 바뀔 때만: LLM</h3><p class="small">서비스 CI(Jenkins)의 분석기가 API별 호출 경로 코드와 해시를 보내면, 해시가 바뀐 API만 LLM이 라우팅 힌트를 다시 씁니다. OpenAI 호환이면 어느 LLM이든 호환됩니다.</p></div>
+      <div><h3><span class="n">C</span>사람: 승인</h3><p class="small">LLM이 쓴 힌트는 사람이 승인해야 쓰입니다. 승인 즉시 라우팅에 반영되고, 사람이 고친 문구는 다음에 코드가 바뀌어도 유지됩니다. 확신도 기준 일괄 승인도 됩니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 2단계 확률 판단 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>04 / 11</span></div>
+  <div class="kick">핵심 기술 ① 2단계 확률 판단</div>
+  <h2>업무 영역을 먼저, 그 안에서 API를 고릅니다</h2>
+  <div class="body cols c-4-6">
+    <div>
+      <ol class="steps">
+        <li><b>1단계 업무 영역.</b> 선택지 = 대상 서비스의 업무 영역(tag) + “해당 없음”. 영역 설명은 그 안 API들의 힌트를 요약해 만듭니다.</li>
+        <li><b>2단계 API.</b> 고른 업무 영역 안의 API + “해당 없음”. 단일 선택은 선택지끼리 확률을 나누고(choice), 다중 선택은 API마다 따로 묻습니다(독립 확률).</li>
+        <li><b>판정.</b> 임계값 이상이면 자동 분류 처리, 상위 두 후보의 차이가 모호성 기준보다 작으면 담당자 확인, 해당 없음이 높으면 “맞는 API 없음”으로 개발 수요에 쌓습니다.</li>
+        <li><b>후속 작업.</b> 프로파일에 따라 연계 매핑 초안, 영향 분석 리포트, 웹훅 등</li>
+      </ol>
+      <p class="small muted" style="margin-top:3mm">2단계라 API가 수백 개로 늘어도 한 번에 보는 선택지는 업무 영역 수, 또는 한 영역의 API 수뿐입니다. 3B 결정 모델과 20K 컨텍스트로 충분한 이유입니다.</p>
+      <pre style="margin-top:2mm;white-space:pre;font-size:2.4mm">// 2단계 요청 (실제 호출, 선택지 설명은 줄임)
+{ "state": "IF-SD-021 (ERP → MES) 수주 취소 통보 …",
+  "questions": { "q": { "type": "choice",
+    "instructions": "이 연계 전문을 처리할 API 는?",
+    "criteria": {
+      "mes.cancelWorkOrder": "작업지시 취소 …",
+      "mes.holdWorkOrder": "작업지시 보류 …", …,
+      "__none__": "해당 없음" } } } }
+
+// 응답: 글을 만들지 않고 확률만 낸다 (출력 토큰 0)
+{ "choice": "mes.cancelWorkOrder",
+  "probabilities": { "mes.cancelWorkOrder": 0.912,
+    "mes.updateWorkOrder": 0.042, "mes.holdWorkOrder": 0.018,
+    …, "__none__": 0.001 } }</pre>
+    </div>
+    <div>
+      <figure><div class="shot"><img src="../assets/fig/pg-multi-flow.png" alt="다중 선택"></div>
+        <figcaption><b>개발자의 변경요청서 → 영향 API 4개.</b> “CR-2026-121 불량 등록 후 처리 결과를 검사이력에 함께 남기도록 변경”. 1단계 품질 99%, 2단계 불량 처리 82% · 불량 등록 74% · 검사결과 등록 73% · 검사이력 조회 61%(임계값 50%). 판단 5.0초, LLM 0회.</figcaption></figure>
+      <figure style="margin-top:4mm"><div class="shot"><img src="../assets/fig/pg-table.png" alt="비교표"></div>
+        <figcaption><b>같은 로컬 PC에서 LLM 직접 판단과 비교.</b> 연계 담당의 수주 취소 전문을 결정 모델은 작업지시 취소(93%)로, LLM(qwen2.5:7b, API 21개 4,589토큰)은 작업지시 보류로 골랐습니다.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 라우팅 힌트 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>05 / 11</span></div>
+  <div class="kick">핵심 기술 ② 라우팅 힌트</div>
+  <h2>LLM이 쓰고 사람이 승인하는 ‘언제 이 API를 고르나’</h2>
+  <p class="lead">원본 설명이 “무엇을 하는가”라면 라우팅 힌트는 “여럿 중 언제 이것을 고르고, 언제 고르지 말아야 하는가”입니다. 결정 모델이 읽는 선택지 설명이 됩니다.</p>
+  <div class="body cols c-4-6">
+    <div>
+      <div class="small"><b>작업지시 보류</b> <code>POST /api/work-orders/{woNo}/hold</code></div>
+      <div class="small muted" style="margin-top:1.4mm">원본 설명: (비어 있음) · 품질 점수 <b class="num" style="color:var(--ink)">11 → 72</b></div>
+      <dl class="hint small" style="margin:1mm 0 0">
+        <dt>purpose · 목적</dt><dd>특정 작업지시의 상태를 ‘HOLD’로 변경하여 생산을 일시 중단합니다. 이미 보류되었거나 취소된 작업지시는 보류할 수 없으며, 반드시 보류 사유를 입력해야 합니다.</dd>
+        <dt>useWhen · 이럴 때</dt><dd>설비 고장이나 자재 부족 등으로 진행 중인 생산을 일시적으로 멈춰야 할 때</dd>
+        <dt>notFor · 이럴 땐 다른 API</dt><dd>작업지시를 완전히 취소 → <code>mes.cancelWorkOrder</code><br>보류를 풀고 다시 진행 → <code>mes.releaseWorkOrder</code></dd>
+        <dt>examples · 이렇게 물어봄</dt><dd>“작업지시 WO-20231001을 자재 부족 사유로 보류 처리해줘.”</dd>
+      </dl>
+      <div class="rule"></div>
+      <ul class="l small">
+        <li>힌트는 서비스 코드가 아니라 ApiNavigation에 둡니다. 서비스마다 MR을 올릴 필요가 없습니다.</li>
+        <li>LLM 입력은 명세 + CI가 보낸 호출 경로 코드. 출력은 구조화(JSON 스키마)와 확신도.</li>
+        <li>승인한 힌트만 쓰고, 생성 모델 · 프롬프트 버전 · 코드 해시를 함께 남깁니다.</li>
+        <li>품질 점수(평균, 승인 전 → 후): 생산관리 22 → 70, 힌트를 승인한 서비스 5개 · API 63개 23 → 69.</li>
+      </ul>
+    </div>
+    <div>
+      <figure><div class="shot"><img src="../assets/fig/enrich-detail.png" alt="힌트 생성 검토"></div>
+        <figcaption><b>힌트 생성 · 검토.</b> 참고한 코드(Controller → Service → Mapper → Mapper XML)와 이전 힌트 대비 바뀐 문구를 보고 승인합니다. 이 건은 코드 변경으로 다시 만든 힌트(보류 사유 필수 규칙이 추가됨).</figcaption></figure>
+      <p class="small" style="margin-top:4mm">Gemini 3.1 Flash-Lite 기준 생산관리 API 21개 힌트 생성 약 10초 · 25.8K 토큰, 실패 0. 긴 메서드는 분석기가 흐름만 남겨 줄이고(371줄 → 11줄), 그래도 길면 요약 메모를 만들어 코드 해시로 재사용합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 코드가 바뀌면 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>06 / 11</span></div>
+  <div class="kick">핵심 기술 ③ 코드 변경 추적</div>
+  <h2>커밋 하나에 영향 받는 API만 ‘공사 중’, LLM도 영향받는 API에 대해서만 호출</h2>
+  <div class="body cols c-45-55">
+    <div>
+      <ol class="steps">
+        <li><b>커밋.</b> 변경요청 CR-2026-118: 작업지시를 보류할 때 사유를 필수로 받도록 <code>WorkOrderServiceImpl.holdWorkOrder</code> 수정.</li>
+        <li><b>Jenkins.</b> 빌드 → 배포 → <b>SpecRoute 코드 분석</b>. 분석기가 21개 API의 호출 경로(코드 노드 114개)를 보고서를 보냅니다.</li>
+        <li><b>바뀐 API 찾기.</b> API마다 호출 경로 코드로 해시를 만들어 이전과 비교합니다. 바뀐 것은 작업지시 보류 하나 → 플레이그라운드에 노란 ‘공사 중’.</li>
+        <li><b>힌트 다시 쓰기.</b> “1건을 생성했습니다. 변경 없는 20건은 건너뛰었습니다.” LLM 1회.</li>
+        <li><b>승인.</b> 새 규칙(보류 사유 필수)이 라우팅과 API 가이드의 ‘최근 바뀐 규칙’에 바로 들어갑니다.</li>
+      </ol>
+      <div class="rule"></div>
+      <p class="small"><b>저장소는 읽지 않습니다.</b> 분석은 각 서비스의 CI 안에서 돌고 ApiNavigation은 결과 보고서(JSON)만 받습니다. 저장소 권한과 소스 사본이 한곳에 모이지 않습니다. 보고서를 받으면 명세도 다시 읽어 배포 알림을 겸합니다.</p>
+    </div>
+    <div>
+      <figure><div class="shot"><img src="../assets/fig/jenkins-stage.png" alt="Jenkins Stage View"></div>
+        <figcaption><b>로컬 Jenkins(보안 켬)의 mes-service 작업.</b> 기존 파이프라인에 ‘SpecRoute 코드 분석’ 단계 하나만 더했습니다(1초 안팎). 산출물로 분석 보고서를 보관합니다.</figcaption></figure>
+      <pre style="margin-top:3mm;white-space:pre;font-size:2.3mm">stage('SpecRoute 코드 분석') {
+  steps {
+    sh 'java -jar "$SPECROUTE_ANALYZER" --service mes-service --push "$SPECROUTE_URL"'
+    archiveArtifacts artifacts: 'specroute-analysis.json', allowEmptyArchive: true
+  }
+}
+SpecRoute 분석: mes-service @ c1657b0 — operation 21개, 코드 노드 114개, 603ms
+SpecRoute 전송: HTTP 200 {"operations":21, "matched":21, "unmatched":[] …}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 7 프로파일 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>07 / 11</span></div>
+  <div class="kick">사용자별 활용</div>
+  <h2>같은 API 지도에 쓰는 사람을 프로파일로 더합니다</h2>
+  <p class="lead">프로파일은 대상 서비스 · 질문 문구 · 단일/다중 선택 · 임계값 · 후속 작업 묶음입니다. 새 용도는 코드 수정이나 학습 없이 4단계 마법사로 만듭니다.</p>
+  <div class="body cols c-6-4">
+    <div>
+      <table class="t">
+        <tr><th>누가 · 프로파일</th><th>입력</th><th>선택</th><th>후속 작업</th><th>기존 → 지금</th></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-plan)"></span>기획자<div class="tiny">기존 API 재사용 확인</div></td><td>요구사항 문장</td><td>단일</td><td>재사용 판정, 없으면 신규 개발</td><td class="muted">문서를 뒤지고 물음 → 몇 초, 중복 개발 방지</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-dev)"></span>개발자<div class="tiny">변경요청 영향 분석</div></td><td>변경요청서(CR)</td><td>다중 ≤ 4</td><td>영향 분석 리포트</td><td class="muted">코드와 문서로 범위 파악 → 영향 API를 한 번에</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-if)"></span>연계 담당<div class="tiny">외부 연계 매핑</div></td><td>연계 전문 설명</td><td>단일</td><td>매핑 초안(CSV)</td><td class="muted">담당 개발자와 회의 → 연계 설계 초안이 바로</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-field)"></span>현장 직원<div class="tiny">현장 문의 라우팅</div></td><td>문의</td><td>단일</td><td>티켓 · 웹훅</td><td class="muted">메신저로 묻고 기다림 → 맞는 시스템·담당으로</td></tr>
+        <tr><td class="k"><span class="sw" style="background:var(--p-agent)"></span>AI 에이전트<div class="tiny">도구 라우팅(확장)</div></td><td>작업 지시</td><td>다중</td><td>필요한 API만 도구로</td><td class="muted">API 전체를 도구로 → 필요한 몇 개만</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:3mm">최근 7일 실연동 기록: 기획자 211건 · 현장 직원 217건 · 연계 담당 141건 · 개발자 125건, 자동 처리율은 프로파일 임계값에 따라 35~84%. 나머지는 담당자 확인 · 맞는 API 없음으로 넘어갔습니다.</p>
+    </div>
+    <div>
+      <figure><div class="shot"><img src="../assets/fig/wizard.png" alt="프로파일 마법사"></div>
+        <figcaption><b>새 프로파일 마법사.</b> ① 유스케이스 · 기본 정보 ② 범위 · 질문 ③ 판단 방식 · 엔진(임계값을 움직이면 미리보기 확률이 자동/이관으로 바뀜) ④ 후속 작업.</figcaption></figure>
+      <figure style="margin-top:4mm"><div class="shot"><img src="../assets/fig/profiles.png" alt="프로파일 목록"></div>
+        <figcaption>프로파일 목록. 같은 결정 모델, 다른 질문 · 임계값 · 후속 작업.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8 가이드·수요 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>08 / 11</span></div>
+  <div class="kick">문서와 수요</div>
+  <h2>승인된 힌트로 문서를 만들고, 못 찾은 질문에서 수요를 찾습니다</h2>
+  <div class="body cols c2">
+    <div>
+      <h3>API 가이드 <span class="muted small" style="font-weight:400">LLM 0회</span></h3>
+      <p class="small">승인된 힌트와 코드 분석을 조립해 서비스별 업무 영역 안내서를 만듭니다. 목적 → “한 줄 설명”, 사용 상황 → “이럴 때 씁니다”, 제외 → “이럴 땐 다른 API”, 예시 → “이렇게 물어보면 됩니다”. 코드 변경으로 다시 만든 힌트는 “최근 바뀐 규칙”에 모입니다. PDF · HTML로 내려받아 신규 입사자 안내나 인수인계 자료로 씁니다.</p>
+      <figure><div class="shot" style="height:88mm"><img src="../assets/fig/guide.png" alt="API 가이드"></div>
+        <figcaption>생산관리 API 가이드: 21개 API · 업무 영역 5개 · 최근 바뀐 규칙(작업지시 보류).</figcaption></figure>
+    </div>
+    <div>
+      <h3>개발 수요 <span class="muted small" style="font-weight:400">LLM 1회</span></h3>
+      <p class="small">라우터가 못 찾은 질문(맞는 API 없음 · 담당자 확인)만 개인정보를 가린 문장으로 쌓습니다. 자동 처리된 질문의 원문은 남기지 않습니다. 정리할 때 LLM을 한 번 불러 신규 개발 후보 · 힌트 보강 후보 · 업무 외로 묶고, 건수는 LLM이 아니라 서버가 셉니다.</p>
+      <figure><div class="shot" style="height:88mm"><img src="../assets/fig/demand.png" alt="개발 수요"></div>
+        <figcaption>못 찾은 질문 80건 → LLM 1회(3.5초, 3,298토큰) → 신규 개발 후보 6개. 1위 협력사 납품 일정 조회 25건, 기획자 · 현장 직원 · AI 에이전트가 각자 다른 말로 물었습니다.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9 성과 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>09 / 11</span></div>
+  <div class="kick">성과</div>
+  <h2>화면과 로그에서 잰 숫자</h2>
+  <p class="lead">숫자는 모두 실연동 환경에서 잰 값입니다. 공수 절감 산정 방법과 측정 조건은 성과 증빙자료에 따로 정리했습니다.</p>
+  <div class="body cols c-45-55">
+    <div>
+      <table class="t">
+        <tr><th>질문 1건</th><th class="r">ApiNavigation</th><th class="r">LLM 직접 판단</th></tr>
+        <tr><td class="k">LLM 호출</td><td class="r c-nav">0회</td><td class="r">1회</td></tr>
+        <tr><td class="k">LLM 토큰 · API 21개</td><td class="r c-nav">0</td><td class="r">4,589</td></tr>
+        <tr><td class="k">LLM 토큰 · API 32개</td><td class="r c-nav">0</td><td class="r">6,588</td></tr>
+        <tr><td class="k">LLM 토큰 · API 74개</td><td class="r c-nav">0</td><td class="r">14,047</td></tr>
+        <tr><td class="k">시간 · API 21개</td><td class="r">10.7초</td><td class="r">18.8초</td></tr>
+        <tr><td class="k">시간 · API 32개</td><td class="r">7.4초</td><td class="r">23.0초</td></tr>
+        <tr><td class="k">고른 API · 수주 취소 전문</td><td class="r c-good">작업지시 취소</td><td class="r c-bad">작업지시 보류</td></tr>
+      </table>
+      <p class="tiny" style="margin-top:2mm">같은 로컬 PC: 결정 모델 Kanana-2-v-decide 3B(호출 2회, 생성 없이 확률만), LLM qwen2.5:7b(Ollama). 결정 모델도 입력을 읽습니다(이 예에서 두 단계 합계 3,871토큰, 출력 0).</p>
+    </div>
+    <div class="tiles" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="tile"><div class="big num">1<small> / 21</small></div><div class="c1">코드 변경 뒤 다시 쓴 힌트</div><div class="c2">커밋 1개, 20개 건너뜀</div></div>
+      <div class="tile"><div class="big num">22<small> → </small>70</div><div class="c1">API 설명 품질 점수</div><div class="c2">생산관리 평균, 승인 전후</div></div>
+      <div class="tile"><div class="big num">10<small>초</small></div><div class="c1">API 21개 힌트 초안</div><div class="c2">25.8K 토큰, 실패 0</div></div>
+      <div class="tile"><div class="big num">0<small>회</small></div><div class="c1">API 가이드에 쓴 LLM</div><div class="c2">승인된 힌트로 조립</div></div>
+      <div class="tile"><div class="big num">1<small>회</small></div><div class="c1">못 찾은 질문 80건 정리</div><div class="c2">3.5초, 신규 개발 후보 6개</div></div>
+      <div class="tile"><div class="big num">0.6<small>초</small></div><div class="c1">CI 코드 분석</div><div class="c2">API 21개, 코드 노드 114개</div></div>
+      <div style="grid-column:1 / -1;margin-top:1mm">
+        <div class="small"><b>사용 기록으로 보면</b></div>
+        <p class="small" style="margin-top:1mm">최근 7일 라우팅 <b class="num">694</b>건 동안 라우팅에 쓴 LLM은 <b>0회</b>입니다. 같은 기간을 포함한 최근 30일 LLM 호출 131회는 서비스 6개 · API 74개의 힌트 초안과 코드 변경 재생성에 쓰였습니다. 694건을 LLM 직접 판단으로 처리했다면 API 32개 기준으로만 약 457만 토큰(694 × 6,588)을 읽었을 것입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 확산·보안 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>10 / 11</span></div>
+  <div class="kick">확산 가능성과 보안</div>
+  <h2>서비스 · 사용처 · 엔진을 갈아 끼우며 회사 전체로 넓힙니다</h2>
+  <div class="body cols c-6-4">
+    <div>
+      <div class="spread">
+        <div><div class="k">새 서비스</div><div class="v">명세 주소 하나</div><div class="s">+ Jenkins 분석 단계 1개. 화면에서 등록하면 바로 동기화되고, 5분마다 명세가 바뀌었는지 확인합니다.</div></div>
+        <div><div class="k">새 사용처</div><div class="v">프로파일 하나</div><div class="s">대상 · 질문 · 임계값 · 후속 작업만 정합니다. 학습 데이터가 필요 없습니다.</div></div>
+        <div><div class="k">규모</div><div class="v">API가 증가해도, LLM 0회</div><div class="s">서비스가 늘어나도 요청당 LLM은 0회. 반면, LLM 직접 판단은 비례하여 토큰 수 증가.</div></div>
+        <div><div class="k">다른 언어</div><div class="v">분석기만 추가</div><div class="s">분석 보고서 형식이 언어 중립(JSON 스키마)입니다. 지금 분석기는 Spring + MyBatis.</div></div>
+        <div><div class="k">사내 전환</div><div class="v">엔진 · LLM 주소 교체</div><div class="s">결정 모델은 systemone 형식, LLM은 OpenAI 호환이면 화면에서 등록 · 테스트 · 기본값 지정.</div></div>
+        <div><div class="k">AI 에이전트</div><div class="v">필요한 API만 도구로</div><div class="s">같은 판단으로 에이전트에 줄 도구를 몇 개로 줄입니다(확장 방향).</div></div>
+      </div>
+      <div class="rule"></div>
+      <h3>보안 원칙</h3>
+      <ul class="l small">
+        <li>서비스 저장소 권한이 필요 없습니다. CI가 보낸 분석 보고서만 받고, 수신은 토큰으로 검사합니다.</li>
+        <li>외부로 보내는 엔진은 개인정보 가림을 강제하고 화면에 ‘외부 전송’으로 표시합니다.</li>
+        <li>API 키는 DB에 값이 아니라 환경변수 이름만 둡니다. 화면에는 키가 있는지만 보입니다.</li>
+        <li>자동 처리된 질문의 원문은 저장하지 않습니다. 못 찾은 질문만 가린 문장으로 남깁니다.</li>
+        <li>외부 LLM(Gemini)은 로컬 데모 전용으로 가상 데이터만 보냅니다. 운영은 사내 vLLM입니다.</li>
+      </ul>
+    </div>
+    <div>
+      <figure><div class="shot"><img src="../assets/fig/set-engine.png" alt="판단 엔진 설정"></div>
+        <figcaption><b>설정 · 판단 엔진.</b> 같은 형식의 엔진을 여럿 등록하고 기본 엔진을 고릅니다. 프로파일마다 다른 엔진도 됩니다. 사내망 · 외부 전송 표시.</figcaption></figure>
+      <figure style="margin-top:4mm"><div class="shot"><img src="../assets/fig/set-llm.png" alt="LLM 설정"></div>
+        <figcaption><b>설정 · LLM.</b> 힌트 생성용 기본 LLM과 비교용 LLM을 따로 둡니다. 키는 환경변수 이름만 저장합니다.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11 구현 현황 -->
+<section class="page">
+  <div class="ph"><span><b>ApiNavigation</b> · AX 결과물 설명서</span><span>11 / 11</span></div>
+  <div class="kick">구현 현황과 다음 단계</div>
+  <h2>실제 연동 및 구동 가능</h2>
+  <div class="body cols c-6-4">
+    <div>
+      <table class="t">
+        <tr><th>구성</th><th>기술</th><th>하는 일</th><th class="r">코드</th></tr>
+        <tr><td class="k">백엔드</td><td>Spring Boot 3.5 · Java 17 · H2(PostgreSQL 모드)</td><td>명세 동기화 · 라우팅 · 힌트 생성 · 보고서 수신 · REST API</td><td class="r">4,126줄</td></tr>
+        <tr><td class="k">화면</td><td>React 19 · TypeScript · Vite</td><td>플레이그라운드 · 서비스 · 힌트 · 가이드 · 수요 · 설정 등</td><td class="r">6,040줄</td></tr>
+        <tr><td class="k">CI 분석기</td><td>JavaParser 3.28 · 실행 jar</td><td>호출 경로 · 코드 해시 · AST 축약 · 보고서 전송</td><td class="r">547줄</td></tr>
+        <tr><td class="k">결정 모델</td><td>Kanana-2-v-decide 3B(로컬 PC) · 대체 mock</td><td><code>POST /v1/systemone</code> 확률 판단</td><td class="r">192줄</td></tr>
+        <tr><td class="k">LLM</td><td>OpenAI 호환: Gemini 3.1 Flash-Lite · 사내 vLLM · Ollama</td><td>힌트 초안 · 수요 정리 · 비교 기준선</td><td class="r">—</td></tr>
+        <tr><td class="k">대상 서비스</td><td>가상 MES(Spring Boot + MyBatis) · 가상 5개</td><td>API 21개(실제 서버) + 53개(정적 명세)</td><td class="r">1,047줄</td></tr>
+        <tr><td class="k">CI</td><td>Jenkins LTS(로컬, 보안 켬) · git daemon</td><td>빌드 → 배포 → 코드 분석</td><td class="r">—</td></tr>
+        <tr><td class="k">스크립트 · 영상</td><td>bash · Node · Playwright · ffmpeg</td><td>실행 · 시연 초기화 · 시연 영상 자동 제작</td><td class="r">2,590줄</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:3mm">개발 기간 2026-11-28 ~ 12-06. 설계 결정 · API 계약 · 데이터 모델은 <code>docs/ARCHITECTURE.md</code>, 힌트 운영 규칙(R1~R8)은 <code>docs/routing-hint-rules.md</code>, 사용자 · 개발자 매뉴얼은 <code>docs/manual/</code>.</p>
+    </div>
+    <div>
+      <h3>사내 도입 시 필요한 것</h3>
+      <ul class="l small">
+        <li><b>사내 GPU에 결정 모델 배치</b>와 사내 vLLM으로 힌트 생성 전환(주소만 교체)</li>
+        <li><b>합친 명세 게시</b>: 원본 명세 + 승인된 힌트를 다른 소비자(에이전트 게이트웨이 등)에 제공</li>
+        <li><b>호출 경로 밖 변경</b>: DTO · enum · 상수는 주변 해시로 따로 보고 영향이 있을 때만 재생성</li>
+        <li><b>명세만 있는 서비스</b>의 변경 판정(명세 조각 해시)</li>
+        <li><b>평가셋 회귀 게이트</b>: 담당자가 정답을 지정한 질문으로 정확도 하락을 CI에서 막음</li>
+        <li><b>인증 · 권한</b>: 사내 SSO, 역할별 승인 권한</li>
+        <li><b>AI 에이전트 도구 라우팅</b>(MCP)</li>
+      </ul>
+      <div class="msg" style="margin-top:8mm"><div class="t" style="font-size:4.8mm">요청이 늘어도, API가 늘어도<br>LLM은 <em>코드가 바뀐 곳</em>에만</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var pages = document.querySelectorAll('.page');
+    function fit() { var w = pages[0].offsetWidth, z = Math.min(1, (window.innerWidth - 32) / w); pages.forEach(function (p) { p.style.zoom = z; }); }
+    if (!/[?&]full\b/.test(location.search)) { addEventListener('resize', fit); fit(); }
+    addEventListener('beforeprint', function () { pages.forEach(function (p) { p.style.zoom = 1; }); });
+  })();
+</script>
+</body>
+</html>
