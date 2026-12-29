@@ -164,6 +164,25 @@ public class LlmClient {
     throw new IllegalStateException("LLM 호출 재시도 초과: " + lastError);
   }
 
+  /**
+   * 같은 장비에서 판단 모델과 함께 도는 Ollama(기본 포트 11434)라면 모델을 메모리에서 내린다.
+   * 7B 모델이 올라가 있으면 로컬 PC에서 판단 모델이 3배쯤 느려진다(7초 → 21~28초). 다시 올리는 데는 1초 남짓.
+   * 실패해도 무시한다(다음 호출 때 Ollama 가 알아서 내림).
+   */
+  public void releaseIfLocalOllama(LlmDef d) {
+    String base = d.baseUrl();
+    if (base == null || !base.contains(":11434")) return;
+    String root = base.replaceAll("/v1/?$", "");
+    try {
+      String body = mapper.writeValueAsString(Map.of("model", d.model(), "keep_alive", 0));
+      HttpRequest req = HttpRequest.newBuilder(URI.create(root + "/api/generate")).timeout(Duration.ofSeconds(20))
+          .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8)).build();
+      http.sendAsync(req, HttpResponse.BodyHandlers.discarding());
+    } catch (Exception ignored) {
+      // 내리기는 최선 노력
+    }
+  }
+
   private static String stripFence(String s) {
     String t = s.strip();
     if (t.startsWith("```")) {

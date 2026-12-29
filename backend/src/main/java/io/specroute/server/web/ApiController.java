@@ -105,8 +105,13 @@ public class ApiController {
   }
 
   @DeleteMapping("/services/{id}")
-  public Map<String, String> deleteService(@PathVariable String id) {
+  public Map<String, String> deleteService(@PathVariable String id,
+      @org.springframework.web.bind.annotation.RequestParam(defaultValue = "false") boolean purgeHints) {
+    String key = catalog.service(id).map(st -> st.def().key()).orElse(null);
     catalog.remove(id);
+    if (purgeHints && key != null && !key.isBlank()) {
+      store.purgeHints(key);
+    }
     return Map.of("deleted", id);
   }
 

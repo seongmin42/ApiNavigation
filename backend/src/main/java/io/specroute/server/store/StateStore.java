@@ -258,6 +258,15 @@ public class StateStore {
     reloadCaches();
   }
 
+  /** 서비스를 지울 때 힌트·보강 제안까지 지운다(같은 key 로 다시 등록하면 처음부터 생성). 시연 재촬영용. */
+  @Transactional
+  public synchronized void purgeHints(String serviceKey) {
+    String like = serviceKey + ".%";
+    jdbc.update("DELETE FROM routing_hint WHERE operation_id LIKE ?", like);
+    jdbc.update("DELETE FROM enrichment_proposal WHERE operation_id LIKE ?", like);
+    reloadCaches();
+  }
+
   // ───────────────────────── 내부 ─────────────────────────
   private void reloadCaches() {
     Map<String, HintRecord> m = new HashMap<>();

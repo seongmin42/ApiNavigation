@@ -143,7 +143,7 @@ export default function ProfileWizard() {
             <div className="col" style={{ gap: 8 }}>
               {engines.filter((e) => e.kind === 'systemone' || e.kind === 'mock').map((e) => (
                 <div key={e.id} className={`option-card ${d.engineId === e.id ? 'on' : ''}`} onClick={() => set({ engineId: e.id, masking: e.sendsDataExternally ? true : d.masking })}>
-                  <div className="row"><b>{e.name}</b><NetBadge external={e.sendsDataExternally} /><span className="tiny faint" style={{ marginLeft: 'auto' }}>p50 {e.p50LatencyMs}ms · ₩{e.costPer1kCallsKrw}/1K</span></div>
+                  <div className="row"><b>{e.name}</b><NetBadge external={e.sendsDataExternally} /><span className="tiny faint" style={{ marginLeft: 'auto' }}>p50 {e.p50LatencyMs}ms</span></div>
                   <div className="tiny faint mt-8">{e.vendor} · {e.license}{!e.specVerified && ' · 사양 재확인 필요'}</div>
                 </div>
               ))}

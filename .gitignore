@@ -8,3 +8,4 @@ target/
 backend/data/
 __pycache__/
 *.log
+submission/out/

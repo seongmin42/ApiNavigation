@@ -94,7 +94,7 @@ export default function Enrichment() {
         <div className="row" style={{ gap: 10, margin: '-4px 0 14px' }}>
           <span className="small muted">확신도</span>
           <select className="select" value={bulkMin} onChange={(e) => setBulkMin(+e.target.value)} aria-label="일괄 승인 기준">
-            {[0.9, 0.8, 0.7, 0.6].map((v) => <option key={v} value={v}>{Math.round(v * 100)}% 이상</option>)}
+            {[0.9, 0.8, 0.7, 0.6, 0.5].map((v) => <option key={v} value={v}>{Math.round(v * 100)}% 이상</option>)}
           </select>
           <button className="btn" disabled={bulkReady === 0 || bulking} onClick={approveBulk}><Check size={14} />{bulking ? '승인 중…' : `${bulkReady}건 일괄 승인`}</button>
           {bulkReady < s.pending && <span className="tiny faint">나머지 {s.pending - bulkReady}건은 하나씩 확인하세요.</span>}

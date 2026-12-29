@@ -3,7 +3,7 @@ import { Download, Play, Plus } from 'lucide-react';
 import { api, useApi } from '../api/client';
 import { useAppData } from '../AppData';
 import { HBars, LineChart } from '../components/charts';
-import { Badge, Card, Loading, NetBadge, PageHeader, Seg, Tabs, ago, fmt, krw, pct, useToast } from '../components/ui';
+import { Badge, Card, Loading, NetBadge, PageHeader, Seg, Tabs, ago, fmt, pct, useToast } from '../components/ui';
 
 export default function Evaluation() {
   const { data: sets } = useApi(api.evalSets);
@@ -113,20 +113,17 @@ function Engines() {
   const name = (id: string) => engine(id)?.name ?? id;
   return (
     <div className="col" style={{ gap: 16 }}>
-      <div className="grid g-3">
+      <div className="grid g-2">
         <Card title="정확도 (top-1)" sub={`agent-tools 평가셋 ${data.sampleSize}건`}>
           <HBars rows={rows.map((r) => ({ id: r.engineId, label: name(r.engineId), value: r.accuracy }))} format={(v) => pct(v)} max={1} highlightId="kanana-decide" />
         </Card>
         <Card title="지연 (p50)" sub="낮을수록 좋음">
           <HBars rows={rows.map((r) => ({ id: r.engineId, label: name(r.engineId), value: r.p50LatencyMs }))} format={(v) => `${fmt(v)}ms`} highlightId="kanana-decide" />
         </Card>
-        <Card title="비용 (1천 요청당)" sub="GPU 환산 · 낮을수록 좋음">
-          <HBars rows={rows.map((r) => ({ id: r.engineId, label: name(r.engineId), value: r.costPer1kKrw }))} format={krw} highlightId="kanana-decide" />
-        </Card>
       </div>
       <Card flush title="엔진 비교표" sub="판단 모델 vs 임베딩 검색 vs LLM">
         <table className="table">
-          <thead><tr><th>엔진</th><th>방식</th><th>네트워크</th><th className="num">정확도</th><th className="num">top-3</th><th className="num">p50</th><th className="num">p95</th><th className="num">₩/1천 요청</th><th>비고</th></tr></thead>
+          <thead><tr><th>엔진</th><th>방식</th><th>네트워크</th><th className="num">정확도</th><th className="num">top-3</th><th className="num">p50</th><th className="num">p95</th><th>비고</th></tr></thead>
           <tbody>
             {rows.map((r) => {
               const e = engine(r.engineId);
@@ -139,7 +136,6 @@ function Engines() {
                   <td className="num">{pct(r.top3Recall)}</td>
                   <td className="num">{fmt(r.p50LatencyMs)}ms</td>
                   <td className="num">{fmt(r.p95LatencyMs)}ms</td>
-                  <td className="num">{fmt(r.costPer1kKrw)}</td>
                   <td className="small muted">{r.note}</td>
                 </tr>
               );

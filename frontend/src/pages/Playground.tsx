@@ -15,11 +15,11 @@ import { Card, Loading, Method, NetBadge, PageHeader, Seg, fmt, useToast } from 
  *  - 재생: 다섯 사람의 예시 질문을 섞어 고른 판단 엔진에 실제로 보낸다.
  *  - 아래 접힘: 단계별 확률, 임계값(프로파일에 저장), 요청 상세(마스킹·엔진 호출 원문).
  */
-type Focus = FlowFocus & { input: string; engineId: string; base: LlmBaselineResult | null; baseError: string | null; routeError: string | null; t0: number };
+type Focus = FlowFocus & { input: string; engineId: string; base: LlmBaselineResult | null; baseError: string | null; routeError: string | null; t0: number; baseT0?: number };
 type FeedItem = { key: number; profile: Profile; input: string; route: RouteResult };
 type Agg = { n: number; calls: number; baseN: number; baseTokens: number };
 const ZERO: Agg = { n: 0, calls: 0, baseN: 0, baseTokens: 0 };
-const REPLAY = 20, WORKERS = 4, GAP_MS = 150;
+const REPLAY = 20, WORKERS = 2, GAP_MS = 150; // 판단 엔진(작은 모델 서버)은 한 번에 하나씩 처리한다 — 동시에 많이 보내면 대기열에서 시간 초과
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export default function Playground() {
@@ -85,7 +85,7 @@ export default function Playground() {
     }
   };
 
-  /** 질문 하나: 판단 엔진과 LLM 직접 판단을 동시에 보내고, 먼저 온 쪽부터 보여 준다 */
+  /** 질문 하나: 판단 엔진에 보내고, 비교를 켰으면 이어서 LLM 직접 판단을 보낸다 */
   const ask = (text = input) => {
     if (!text.trim() || playing) return;
     setError(null);
@@ -93,17 +93,21 @@ export default function Playground() {
     const key = ++seq.current, p = profile, eid = engineId;
     const patch = (f: Partial<Focus>) => setFocus((cur) => (cur && cur.key === key ? { ...cur, ...f } : cur));
     setFocus({ key, profile: p, input: text, engineId: eid, route: null, routeError: null, base: null, basePending: compare, baseError: null, t0: performance.now() });
-    api.route({ profileId: p.id, input: text, engineId: eid, options: { explain: true } })
-      .then((route) => { addOurs(route); patch({ route }); flow(p, route, 900); })
-      .catch((e: Error) => patch({ routeError: e.message }));
-    if (compare) {
+    // LLM 직접 판단은 판단 엔진 응답 뒤에 보낸다 — 둘이 같은 장비(로컬 PC)에서 돌 때 서로 느려지지 않게 시간을 따로 잰다
+    const baseline = () => {
+      if (!compare) return;
+      patch({ baseT0: performance.now() });
       api.llmBaseline({ profileId: p.id, input: text, engineId: eid })
         .then((b) => { baseCache.current.set(p.id, b); addBase(b); patch({ base: b, basePending: false }); })
         .catch((e: Error) => patch({ basePending: false, baseError: e.message }));
-    }
+    };
+    api.route({ profileId: p.id, input: text, engineId: eid, options: { explain: true } })
+      .then((route) => { addOurs(route); patch({ route }); flow(p, route, 900); })
+      .catch((e: Error) => patch({ routeError: e.message }))
+      .finally(baseline);
   };
 
-  /** 다섯 사람의 예시 질문을 섞어 고른 판단 엔진에 보낸다(동시 4건). LLM 직접 판단은 사람별 1번 실측값을 건수만큼 센다 */
+  /** 다섯 사람의 예시 질문을 섞어 고른 판단 엔진에 보낸다(동시 2건, 실패하면 한 번 더). LLM 직접 판단은 사람별 1번 실측값을 건수만큼 센다 */
   const run = async () => {
     if (playing) return;
     const pool = sorted.flatMap((p) => (examples[p.id] ?? []).map((ex) => ({ p, input: ex.input })));
@@ -130,7 +134,8 @@ export default function Playground() {
         if (wait > 0) await sleep(wait);
         const j = pool[Math.floor(Math.random() * pool.length)];
         try {
-          const r = await api.route({ profileId: j.p.id, input: j.input, engineId });
+          const r = await api.route({ profileId: j.p.id, input: j.input, engineId })
+            .catch(() => api.route({ profileId: j.p.id, input: j.input, engineId })); // 일시적인 시간 초과는 한 번 더
           done++;
           addOurs(r);
           const b = compare ? baseCache.current.get(j.p.id) : undefined;
@@ -255,6 +260,7 @@ function FocusResult({ f, scopeCount }: { f: Focus; scopeCount: number }) {
   const routePending = !f.route && !f.routeError;
   const now = useNow(routePending || f.basePending);
   const secs = ((now - f.t0) / 1000).toFixed(1);
+  const baseSecs = f.baseT0 ? ((now - f.baseT0) / 1000).toFixed(1) : null;
   const r = f.route;
   const noneLabel = f.profile.useCase === 'api-reuse' ? '신규 개발 필요' : '맞는 API 없음';
   const label = (rr: RouteResult) => (rr.decision.outcome === 'auto' ? rr.decision.selected.map((s) => s.summary).join(', ') : rr.decision.outcome === 'none' ? noneLabel : '담당자 확인');
@@ -299,7 +305,7 @@ function FocusResult({ f, scopeCount }: { f: Focus; scopeCount: number }) {
           <tr>
             <td><b>LLM 직접 판단</b><div className="tiny faint">API {f.base?.apiCount ?? scopeCount}개를 프롬프트에 넣음{f.base ? ` · ${f.base.model}` : ''}{f.base?.estimated ? ' · 추정' : ''}</div></td>
             {f.basePending ? (
-              <td colSpan={4} className="small"><span className="fl-reading">API {scopeCount}개를 읽는 중</span> <span className="num faint">{secs}초</span></td>
+              <td colSpan={4} className="small">{baseSecs ? <><span className="fl-reading">API {scopeCount}개를 읽는 중</span> <span className="num faint">{baseSecs}초</span></> : <span className="faint">판단 모델 다음에 보냅니다</span>}</td>
             ) : f.base ? (
               <>
                 <td className="small">{f.base.selected.length ? f.base.selected.map((s) => s.summary).join(', ') : f.base.none ? noneLabel : '—'}{same === false && <span className="tiny" style={{ color: 'var(--warn-text)' }}> (다름)</span>}</td>

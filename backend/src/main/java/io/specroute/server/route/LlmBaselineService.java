@@ -45,6 +45,8 @@ public class LlmBaselineService {
     this.llm = llm;
   }
 
+  private final java.util.concurrent.atomic.AtomicInteger inflight = new java.util.concurrent.atomic.AtomicInteger();
+
   public Api.LlmBaselineResult run(Api.RouteRequest req) {
     Api.Profile p = config.profile(req.profileId()).orElseThrow(() -> new IllegalArgumentException("프로파일 없음: " + req.profileId()));
     // 비교용 LLM(설정 comparison.llmId). 지정한 LLM 이 지워졌으면 기본 LLM 으로
@@ -56,7 +58,14 @@ public class LlmBaselineService {
       user.append("- id: ").append(o.id()).append(" (").append(o.method()).append(' ').append(o.path()).append(")\n  ")
           .append(routing.opCriterion(o).replace("\n", "\n  ")).append('\n');
     }
-    LlmClient.Result r = llm.completeJson(cfg, SYSTEM, user.toString(), "route_choice", SCHEMA);
+    LlmClient.Result r;
+    inflight.incrementAndGet();
+    try {
+      r = llm.completeJson(cfg, SYSTEM, user.toString(), "route_choice", SCHEMA);
+    } finally {
+      // 비교가 다 끝나면 로컬 Ollama 모델을 내려 판단 모델과 메모리를 다투지 않게 한다
+      if (inflight.decrementAndGet() == 0) llm.releaseIfLocalOllama(cfg);
+    }
     List<Api.OperationRef> selected = new ArrayList<>();
     for (JsonNode id : r.json().path("operationIds")) {
       catalog.op(id.asText()).ifPresent(o -> selected.add(catalog.ref(o)));

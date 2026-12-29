@@ -45,7 +45,7 @@ export default function Demand() {
   const planner = profiles.find((p) => p.useCase === 'api-reuse');
   const firstKind = (['new-api', 'hint-gap', 'out-of-scope'] as DemandKind[]).find((k) => byKind(k).length);
   const runBtn = (
-    <button className="btn primary" disabled={running || data.total === 0} onClick={run}><Sparkles size={14} />{running ? '정리하는 중…' : r ? '다시 정리하기' : '지금 정리하기'}</button>
+    <button className="btn primary" disabled={running || data.total === 0} onClick={run}><Sparkles size={14} />{running ? '정리하는 중…' : r ? '다시 정리하기' : '지금 정리하기오'}</button>
   );
 
   return (

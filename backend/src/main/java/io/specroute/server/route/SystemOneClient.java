@@ -33,7 +33,7 @@ public class SystemOneClient {
     long t0 = System.currentTimeMillis();
     try {
       HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(engine.endpoint()))
-          .timeout(Duration.ofSeconds(20))
+          .timeout(Duration.ofSeconds(120)) // 업무 영역이 많은 프로파일(서비스 6개)은 한 단계에 20초를 넘기고, 여러 건이 몰리면 엔진 대기열에서 더 기다린다
           .header("Content-Type", "application/json");
       if (engine.needsKey()) {
         String key = System.getenv(engine.apiKeyEnv());
