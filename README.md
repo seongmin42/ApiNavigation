@@ -40,7 +40,7 @@ LLM은 요청마다 부르지 않고, 코드가 바뀐 API의 라우팅 힌트�
 
 ## System One(결정 모델)이란
 
-**System One** 은 "고르기"만 하는 작은 결정 모델이다. 글을 생성하지 않고, 입력(`state`)과 질문 · 선택지(`questions`)를 받아 **선택지별 확률**만 돌려준다. ApiNavigation 은 공개 모델 **Kanana-2-v-decide 3B**(`kakaocorp/kanana-2-v-decide-3b-2611`)를 로컬 PC에서 띄우고, 그 서버의 `POST /v1/systemone` 형식을 판단 엔진의 표준 인터페이스로 삼았다.
+**System One** 은 "고르기"만 하는 **트랜스포머 기반**의 작은 결정 모델이다. LLM 과 같은 트랜스포머 구조로 문장의 뜻을 읽지만, 글을 생성하지 않고 입력(`state`)과 질문 · 선택지(`questions`)를 받아 **선택지별 확률**만 돌려준다. ApiNavigation 은 공개 모델 **Kanana-2-v-decide 3B**(`kakaocorp/kanana-2-v-decide-3b-2611`)를 로컬 PC에서 띄우고, 그 서버의 `POST /v1/systemone` 형식을 판단 엔진의 표준 인터페이스로 삼았다.
 
 | | LLM에 직접 묻기 | System One (ApiNavigation) |
 |---|---|---|
