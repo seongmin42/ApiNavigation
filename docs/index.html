@@ -25,11 +25,8 @@
   a { color:var(--fg); text-underline-offset:3px; text-decoration-color:#b9b5ad; }
   a:hover { text-decoration-color:var(--accent); }
   td a + a::before { content:"·"; margin:0 8px; color:#b9b5ad; display:inline-block; }
-  .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-  .nums b { display:block; font-size:30px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:500; color:var(--accent); }
-  .nums span { font-size:14px; color:var(--mut); }
   footer { margin-top:56px; color:var(--mut); font-size:13px; }
-  @media (max-width:640px){ h1{font-size:34px} .nums{grid-template-columns:1fr} td{display:block;width:auto!important;padding:4px 0} td:first-child{padding-top:12px;border:0} }
+  @media (max-width:640px){ h1{font-size:34px} td{display:block;width:auto!important;padding:4px 0} td:first-child{padding-top:12px;border:0} }
 </style>
 </head>
 <body>
@@ -47,12 +44,6 @@
   <p class="cap">9분 23초 · 실제 앱 녹화 · 한국어 자막. 서비스 연결 → 힌트 생성 · 승인 → 프로파일 → 사람마다 질문(LLM 직접 판단과 비교) → 코드 변경(Jenkins) → 개발 수요 → 서비스 범위 넓히기.
     재생이 안 되면 <a href="https://github.com/seongmin42/specroute/releases/download/v1.0/ApiNavigation-demo.mp4">MP4 내려받기</a>.</p>
 
-  <h2>실측</h2>
-  <div class="nums">
-    <div><b>0회</b><span>질문 1건 판단에 쓴 LLM. LLM 직접 판단은 API 21개에 4,589토큰</span></div>
-    <div><b>1 / 21</b><span>코드가 바뀌었을 때 다시 만든 힌트. 나머지 20건은 건너뜀</span></div>
-    <div><b>22 → 70</b><span>API 설명 품질 점수 평균(생산관리)</span></div>
-  </div>
 
   <h2>산출물</h2>
   <table>
