@@ -40,7 +40,13 @@ LLM은 요청마다 부르지 않고, 코드가 바뀐 API의 라우팅 힌트�
 
 ## System One(결정 모델)이란
 
-**System One** 은 "고르기"만 하는 **트랜스포머 기반**의 작은 결정 모델이다. LLM 과 같은 트랜스포머 구조로 문장의 뜻을 읽지만, 글을 생성하지 않고 입력(`state`)과 질문 · 선택지(`questions`)를 받아 **선택지별 확률**만 돌려준다. ApiNavigation 은 공개 모델 **Kanana-2-v-decide 3B**(`kakaocorp/kanana-2-v-decide-3b-2611`)를 로컬 PC에서 띄우고, 그 서버의 `POST /v1/systemone` 형식을 판단 엔진의 표준 인터페이스로 삼았다.
+**System One** 은 "고르기"만 하는 **트랜스포머 기반**의 작은 결정 모델이다. 글을 생성하지 않고, 입력(`state`)과 질문 · 선택지(`questions`)를 받아 **선택지별 확률**만 돌려준다. ApiNavigation 은 공개 모델 **Kanana-2-v-decide 3B**(`kakaocorp/kanana-2-v-decide-3b-2611`)를 로컬 PC에서 띄우고, 그 서버의 `POST /v1/systemone` 형식을 판단 엔진의 표준 인터페이스로 삼았다.
+
+이 모델은 Kanana-2-v-3b(트랜스포머 언어 모델 Kanana-2-3b + 비전 인코더, 3.67B)를 바탕으로 한 **임베딩 결정 모델(Embedding Decision Model)** 이다. 질문(`state` + `question`)은 함께, 선택지는 각각 따로 같은 임베딩 공간(2,560차원)에 넣고, 둘의 코사인 유사도에 softmax 를 적용해 확률을 얻는다. 그래서 선택지 설명(라우팅 힌트)이 좋을수록 판단이 정확해진다.
+
+![System One 구조: 질문과 선택지를 같은 트랜스포머 인코더로 임베딩하고, 코사인 유사도에 softmax 를 적용해 선택지별 확률을 낸다](docs/img/systemone.svg)
+
+<sub>그림: 모델 카드 설명을 바탕으로 직접 그림. 출처 — [kakaocorp/kanana-2-v-decide-3b-2611 모델 카드](https://huggingface.co/kakaocorp/kanana-2-v-decide-3b-2611) (Hugging Face, Kakao Corp., Kanana Open License), [카카오 기술 블로그: AI 에이전트를 위한 멀티모달 의사결정 모델 Kanana-2-v-decide 오픈소스 공개](https://tech.kakao.com/posts/846). 질문과 확률은 ApiNavigation 예시.</sub>
 
 | | LLM에 직접 묻기 | System One (ApiNavigation) |
 |---|---|---|

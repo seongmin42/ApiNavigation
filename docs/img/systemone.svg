@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a877f"/></marker>
+  </defs>
+  <rect width="900" height="380" fill="#fbfaf8"/>
+
+  <!-- column titles -->
+  <g font-size="12" fill="#8a877f" letter-spacing=".04em">
+    <text x="24" y="30">입력</text>
+    <text x="300" y="30">인코더 (같은 가중치)</text>
+    <text x="510" y="30">임베딩 공간</text>
+    <text x="700" y="30">출력: 선택지별 확률</text>
+  </g>
+  <line x1="24" y1="40" x2="876" y2="40" stroke="#e3e1dc"/>
+
+  <!-- query -->
+  <g font-size="13" fill="#1c1b19">
+    <rect x="24" y="62" width="244" height="70" fill="#fff" stroke="#c2551f" stroke-width="1.5"/>
+    <text x="36" y="84" font-weight="600">state + question (함께 인코딩)</text>
+    <text x="36" y="104" fill="#55534e">“수주가 취소돼서 작업지시를</text>
+    <text x="36" y="121" fill="#55534e"> 없애야 해요” · 해결할 API 는?</text>
+
+    <!-- candidates -->
+    <text x="24" y="166" font-size="12" fill="#8a877f">선택지 (각각 따로 인코딩, criteria = 승인된 힌트)</text>
+    <rect x="24" y="176" width="244" height="36" fill="#fff" stroke="#b9b5ad"/>
+    <text x="36" y="199">작업지시 취소 — 목적 · 사용 · 제외</text>
+    <rect x="24" y="220" width="244" height="36" fill="#fff" stroke="#b9b5ad"/>
+    <text x="36" y="243">작업지시 보류 — 목적 · 사용 · 제외</text>
+    <rect x="24" y="264" width="244" height="36" fill="#fff" stroke="#b9b5ad"/>
+    <text x="36" y="287">해당 없음 (none)</text>
+  </g>
+
+  <!-- encoder -->
+  <rect x="300" y="62" width="176" height="238" fill="#f1efea" stroke="#55534e"/>
+  <g font-size="13" fill="#1c1b19" text-anchor="middle">
+    <text x="388" y="150" font-weight="600">트랜스포머 인코더</text>
+    <text x="388" y="172" fill="#55534e">Kanana-2-v-3b 기반</text>
+    <text x="388" y="190" fill="#55534e" font-size="12">언어 모델 3.18B</text>
+    <text x="388" y="207" fill="#55534e" font-size="12">+ 비전 인코더 0.49B</text>
+    <text x="388" y="232" fill="#8a877f" font-size="12">문장 생성 없음</text>
+  </g>
+  <g stroke="#8a877f" fill="none" marker-end="url(#a)">
+    <path d="M268,97 L298,97"/><path d="M268,194 L298,194"/><path d="M268,238 L298,238"/><path d="M268,282 L298,282"/>
+  </g>
+
+  <!-- embedding space -->
+  <circle cx="580" cy="181" r="100" fill="#fff" stroke="#e3e1dc"/>
+  <g stroke="#8a877f" fill="none" marker-end="url(#a)">
+    <path d="M476,97 C510,97 530,120 545,140"/>
+    <path d="M476,194 C510,194 560,200 592,200"/>
+    <path d="M476,238 C520,238 560,240 600,236"/>
+    <path d="M476,282 C520,282 540,262 560,252"/>
+  </g>
+  <circle cx="548" cy="144" r="6" fill="#c2551f"/>
+  <text x="514" y="134" font-size="12" fill="#c2551f">q</text>
+  <circle cx="598" cy="198" r="5" fill="#1c1b19"/>
+  <circle cx="606" cy="236" r="5" fill="#8a877f"/>
+  <circle cx="562" cy="252" r="5" fill="#b9b5ad"/>
+  <g stroke="#c2551f" stroke-dasharray="3 3" stroke-width="1">
+    <line x1="548" y1="144" x2="598" y2="198"/><line x1="548" y1="144" x2="606" y2="236"/><line x1="548" y1="144" x2="562" y2="252"/>
+  </g>
+  <text x="580" y="306" font-size="12" fill="#55534e" text-anchor="middle">2,560차원 · 코사인 유사도</text>
+  <path d="M680,181 L706,181" stroke="#8a877f" marker-end="url(#a)"/>
+  <text x="684" y="170" font-size="11" fill="#8a877f">softmax</text>
+
+  <!-- probabilities -->
+  <g font-size="13" fill="#1c1b19">
+    <text x="712" y="140">작업지시 취소</text>
+    <rect x="712" y="148" width="153" height="12" fill="#c2551f"/><text x="866" y="141" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,monospace">0.93</text>
+    <text x="712" y="192">작업지시 보류</text>
+    <rect x="712" y="200" width="7" height="12" fill="#8a877f"/><text x="866" y="193" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,monospace">0.04</text>
+    <text x="712" y="244">해당 없음</text>
+    <rect x="712" y="252" width="3" height="12" fill="#b9b5ad"/><text x="866" y="245" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,monospace">0.01</text>
+    <text x="712" y="292" font-size="12" fill="#55534e">임계값 이상 → 자동 처리</text>
+  </g>
+
+  <line x1="24" y1="330" x2="876" y2="330" stroke="#e3e1dc"/>
+  <text x="24" y="352" font-size="11.5" fill="#8a877f">구조 출처: Kanana-2-v-decide-3b-2611 모델 카드(kakaocorp, Hugging Face)의 설명을 바탕으로 직접 그림. 질문 · 확률은 ApiNavigation 예시(확률은 일부 선택지만, 합계 1 아님).</text>
+  <text x="24" y="370" font-size="11.5" fill="#8a877f">Embedding Decision Model — state 와 question 을 함께, 선택지는 각각 같은 임베딩 공간에 넣고, 코사인 유사도에 softmax 를 적용해 확률을 얻는다.</text>
+</svg>
