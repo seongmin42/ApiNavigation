@@ -8,13 +8,13 @@ LLM은 요청마다 부르지 않고, 코드가 바뀐 API의 라우팅 힌트�
 
 > LLM 비용은 요청 수가 아니라 코드 변경량을 따라간다.
 
-**소개 페이지: https://seongmin42.github.io/specroute/** (시연 영상 · 산출물 · 매뉴얼을 브라우저에서 바로)
+**소개 페이지: https://seongmin42.github.io/ApiNavigation/** (시연 영상 · 산출물 · 매뉴얼을 브라우저에서 바로)
 
 ## 시연 영상
 
-[![ApiNavigation 시연 영상 — 질문하면 점이 업무 영역과 API로 흘러가며 확률이 쌓이는 플레이그라운드](docs/img/demo-preview.gif)](https://github.com/seongmin42/specroute/releases/download/v1.0/ApiNavigation-demo.mp4)
+[![ApiNavigation 시연 영상 — 질문하면 점이 업무 영역과 API로 흘러가며 확률이 쌓이는 플레이그라운드](docs/img/demo-preview.gif)](https://github.com/seongmin42/ApiNavigation/releases/download/v1.0/ApiNavigation-demo.mp4)
 
-**▶ [시연 영상 보기 (9분 23초, MP4)](https://github.com/seongmin42/specroute/releases/download/v1.0/ApiNavigation-demo.mp4)** · [한국어 자막 (SRT)](https://github.com/seongmin42/specroute/releases/download/v1.0/ApiNavigation-demo.ko.srt) · [릴리스 페이지](https://github.com/seongmin42/specroute/releases/tag/v1.0)
+**▶ [시연 영상 보기 (9분 23초, MP4)](https://github.com/seongmin42/ApiNavigation/releases/download/v1.0/ApiNavigation-demo.mp4)** · [한국어 자막 (SRT)](https://github.com/seongmin42/ApiNavigation/releases/download/v1.0/ApiNavigation-demo.ko.srt) · [릴리스 페이지](https://github.com/seongmin42/ApiNavigation/releases/tag/v1.0)
 
 실제 앱을 녹화했다: 서비스 연결 → 힌트 생성 · 승인 → 프로파일 만들기 → 사람마다 질문(LLM 직접 판단과 비교) → 코드 변경(Jenkins) → 개발 수요 → 서비스 범위 넓히기.
 
@@ -22,15 +22,15 @@ LLM은 요청마다 부르지 않고, 코드가 바뀐 API의 라우팅 힌트�
 
 | 산출물 | 링크 |
 |---|---|
-| 포스터 (A1 세로) | [웹](https://seongmin42.github.io/specroute/deliverables/01-poster-A1.html) · [PDF](docs/deliverables/01-poster-A1.pdf) · [미리보기 PNG](docs/img/poster-preview.png) |
-| AX 결과물 설명서 (A4 가로 11쪽) | [웹](https://seongmin42.github.io/specroute/deliverables/02-description.html) · [PDF](docs/deliverables/02-description.pdf) |
-| 성과 증빙자료 (실측 M1~M12) | [웹](https://seongmin42.github.io/specroute/deliverables/04-evidence.html) · [PDF](docs/deliverables/04-evidence.pdf) |
+| 포스터 (A1 세로) | [웹](https://seongmin42.github.io/ApiNavigation/deliverables/01-poster-A1.html) · [PDF](docs/deliverables/01-poster-A1.pdf) · [미리보기 PNG](docs/img/poster-preview.png) |
+| AX 결과물 설명서 (A4 가로 11쪽) | [웹](https://seongmin42.github.io/ApiNavigation/deliverables/02-description.html) · [PDF](docs/deliverables/02-description.pdf) |
+| 성과 증빙자료 (실측 M1~M12) | [웹](https://seongmin42.github.io/ApiNavigation/deliverables/04-evidence.html) · [PDF](docs/deliverables/04-evidence.pdf) |
 | 사용자 가이드 (실연동 화면) | [PDF](docs/deliverables/05-user-guide.pdf) |
-| 시연 영상 · 자막 | [MP4](https://github.com/seongmin42/specroute/releases/download/v1.0/ApiNavigation-demo.mp4) · [SRT](https://github.com/seongmin42/specroute/releases/download/v1.0/ApiNavigation-demo.ko.srt) |
+| 시연 영상 · 자막 | [MP4](https://github.com/seongmin42/ApiNavigation/releases/download/v1.0/ApiNavigation-demo.mp4) · [SRT](https://github.com/seongmin42/ApiNavigation/releases/download/v1.0/ApiNavigation-demo.ko.srt) |
 | 설계 문서 (설계 결정 · API 계약 · 데이터 모델 · 변경 이력) | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | 라우팅 힌트 운영 규칙 (R1~R8) | [docs/routing-hint-rules.md](docs/routing-hint-rules.md) |
 | 코드 분석 보고서 스키마 (언어 중립) | [docs/analysis-report.schema.json](docs/analysis-report.schema.json) |
-| 매뉴얼 | [사용자](https://seongmin42.github.io/specroute/manual/user.html) · [개발자](https://seongmin42.github.io/specroute/manual/developer.html) |
+| 매뉴얼 | [사용자](https://seongmin42.github.io/ApiNavigation/manual/user.html) · [개발자](https://seongmin42.github.io/ApiNavigation/manual/developer.html) |
 | 시연 시나리오 · 영상 자동 제작 | [docs/demo-scenario.md](docs/demo-scenario.md) · [video/README.md](video/README.md) |
 | 제출물 원본(HTML)과 빌드 스크립트 | [submission/README.md](submission/README.md) |
 

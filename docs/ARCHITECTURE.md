@@ -380,7 +380,7 @@ POST /v1/systemone
 - **다중 선택 확률 설정**: 설정 > 판단 엔진의 "다중 선택 확률" — `independent`(기본, 선택지마다 noul 질문) / `softmax`(choice 질문 한 번, 확률을 나눠 가짐). `decisionEngine.multiSelectMode`.
 - **코드 예산·다른 operation 목록 축소 제거**: 효과에 비해 설명이 어렵다는 판단(사용자 결정). 요약 메모는 유지.
 - **명세 주기 확인 유지**: 배포가 모두 파이프라인을 거치면 끄면 된다(`spec-poll-minutes: 0`). 파이프라인 밖 배포(롤백 도구, 운영 서버 직접 교체, 재빌드 없는 환경 승격, 분석 단계 실패)를 잡는 안전망.
-- **git**: SpecRoute 본체 `seongmin42/specroute`(비공개), 데모 서비스 `seongmin42/specroute-demo-mes`(비공개, 본체의 서브모듈 `demo/mes-service`).
+- **git**: SpecRoute 본체 `seongmin42/specroute`(비공개, 2026-12-30 `seongmin42/ApiNavigation` 으로 이름 변경 · 공개), 데모 서비스 `seongmin42/specroute-demo-mes`(2026-12-30 공개, 본체의 서브모듈 `demo/mes-service`).
 
 ### 8.8 확신도·일괄 승인, 프로파일 임계값, 화면 문구 (2026-11-29)
 
